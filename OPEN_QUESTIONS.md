@@ -13,6 +13,10 @@ These are decisions not yet made. Comment on the matching issue, or open one. Ea
    - The Yale 5-lever sashlock, Chubb 110 and other 5-lever false-gate locks all score 26. Chubb Definitive now scores 36 (detector).
    - At rank 7 a lever lock's score depends almost only on lever count, rows and blockers. Differs, tolerances, curtains and materials don't move it.
    - Is that acceptable, or is a sourced lever-quality input needed (certification class, differs)? See `research/lever_research.md`.
+   - **Proposal, not applied.** Add an optional input, `cert`, only when a document names the class for that entry.
+     - Source, in order: the certificate, then the maker's datasheet stating BS 3621 or an EN 12209 grade. An LPU belt is not a certificate.
+     - Map, added to W after the blocker and before the LDS round: no cited class → +0; BS 3621, or EN 12209 grade 3 to 5 → **+1 bit**; EN 12209 grade 6 or 7 → **+2 bits**. One bit is 5 LDS points (`round(100 / 20)`).
+     - Effect on the locks now tied at 26: a 5-lever false-gate lock with no cited class stays **26** (the Yale 5-lever sashlock, if it stays uncertified). The same geometry with BS 3621 would score **31**. Grade 6–7 would score **36**, level with today's Chubb Definitive, which already has a detector and would not also take the class bonus unless someone later decides the two stack. Names that already say "BS" (ASEC BS sash, Legge BS sash) are the ones a source could move first. This is not in the scorer.
 4. **Ranges in LPU counts.**
    - Many entries give ranges ("7-8 unmastered", "≥17 pins", "2-3 mastered") or formats with different counts (Abloy Protec/Exec/Sentry 9 or 11 discs).
    - These stay UNSCORED. Options: score each bound and publish a range, or score the lower bound only.

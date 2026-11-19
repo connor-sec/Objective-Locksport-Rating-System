@@ -1,0 +1,114 @@
+# OLRS rules (canonical spec)
+
+Version **3.0.0**. These are the v3 rules as applied on 2026-11-11, packaged for audit on 2026-11-19. They do not change a score. The scorer is `src/olrs.py`. The numbers it publishes are `data/olrs_scores.csv` and `data/olrs_scores_other_belts.csv`.
+
+Each rule has a stable id. A dispute cites the id (`AUDIT.md`).
+
+Where `README.md`, `src/olrs.py`, and `CHANGELOG.md` do not say the same thing, the conflict is written here as **DISAGREEMENT** and is not resolved. The published scores are whatever `src/olrs.py` writes. Open decisions from `OPEN_QUESTIONS.md` are marked **OPEN** at the rule they affect.
+
+The Grandmaster threshold (760) and the "max 2 per product line" cap are summary statistics. They are not inputs to a lock's LDS.
+
+## What enters the formula
+
+**R1. No estimate.** Every input that determines a score has to cite a source. If any input is unknown, the lock is **UNSCORED** and that missing input is named. Nothing is filled in by guesswork. LPU variants are scored as separate rows.
+
+**R2. Active parts, n.** For each row, n is the active parts in that row minus the mastered parts, and n is at least 1.
+
+**R3. Mastered count.** A stated exact count is used. "Unmastered", "no mastered", or "zero mastered" means 0. Mastering not mentioned means 0, and the score file says `(none stated)`. If the page says master or VPI but the count is missing or not a single integer, the lock is UNSCORED.
+
+**R4. Positions per part, s.** The table value is used unless R5 overrides it.
+
+| kind | pin | dimple | lever | disc | slider | wafer | pump | magnetic | rotary tumbler (MIWA) |
+|---|---|---|---|---|---|---|---|---|---|
+| s | 6 | 5 | 5 | 6 | 4 | 5 | 4 | 2 | 4 |
+
+Sidepins use the slider row (s = 4). `src/olrs.py` maps LPU "Sidepins" to slider.
+
+**R5. Manufacturer override of s.** A table value is replaced only by a cited manufacturer figure for that lock. A teardown depth count is not a manufacturer figure. The Western Electric 30C keeps table s = 5; Matt Blaze's 6 depths are not used.
+
+**R6. Shape rank and feedback f.** The worst sourced shape in the row sets the rank. f is the decimal literal in `src/olrs.py` and in the README table (not a repeating fraction):
+
+| rank | shape | f |
+|---|---|---|
+| 1 | standard | 1.000 |
+| 2 | serrated | 0.833 |
+| 3 | spool | 0.667 |
+| 4 | T-pin / T-spool | 0.500 |
+| 5 | barrel or gin drivers with matched countermilling | 0.333 |
+| 6 | false gate | 0.167 |
+| 7 | reached only through adjustments; magnetic is always 7 | 0 |
+
+**R7. A shape has to be stated.** The scorer does not assume standard pins. "All standard", "standard pins", "standard drivers", or "regular pins" must appear. Magnetic is always rank 7. Barrel or gin without matched countermilling is not in the table, so the lock is UNSCORED. A disc with no false-gate statement still takes the rank-6 floor (R13).
+
+## Formula
+
+**R8. One row.** Let f be the value from R6, s the value from R4 or R5, and n the value from R2.
+
+- q = (1 + f) / 2
+- c = s^(1 − f) · (log2 s)^f
+- if f = 1, P_row = c · n
+- otherwise P_row = c · (1 − q^n) / (q^n · (1 − q))
+
+**R9. More than one row.** The scorer multiplies. P = P_row1 · P_row2 · … . Separate sidebars and rows that are released together are entered as separate rows and multiplied.
+
+**DISAGREEMENT (merge).** The README also says rows that can be held set independently are merged by adding their n and treating them as one row. `src/olrs.py` has no merge operation. It always multiplies the rows it is given. Where a published score is a single row (both NATO Mersey entries are one lever row, not two), that is how the input was entered. This spec does not pick a side. `--verify` multiplies the rows in `data/inputs.csv`, which are the rows the scorer used.
+
+**R10. Blocker.** A blocker is a part that gives no feedback until everything else is set. It multiplies P by 4. On an LPU page, the tags "Disc controller" and "Interactive element" count as a blocker. No such tag means no blocker, unless R17 applies to that lock. The tag is not inferred from the brand.
+
+**R11. The score.** W = log2(P). LDS = round(100 · (W − 3) / 20), then clamped to 0–100. The `bits` column is W rounded to two decimal places for display. The LDS uses the unrounded W. `round` is Python's round.
+
+## Adjustments
+
+Adjustments change the rank (or, for R18, the kind and s) before R8 runs. In `data/inputs.csv` the `rank` value is the rank that enters R8, after these adjustments. The `adjustment` rows name the rules. `--verify` does not apply them a second time.
+
+**R12. Lever +1.** A lever row's rank is increased by 1, then capped at 7. A false-gated lever row is rank 7.
+
+**R13. Disc floor.** A disc-detainer row's rank is at least 6.
+
+**R14. Protec-type +1.** LPU feature "Disc blocker system" adds 1 to the disc rank, then the rank is capped at 7. This is separate from the R10 blocker tag "Disc controller". Abloy Protec2 has both: rank 7 and a blocker.
+
+**R15. Three or more dimple rows.** A dimple lock needs a stated row count. If that count is 3 or more, rank increases by 1 (the restricted-keyway adjustment), then capped at 7. The v2.3 broader keyway rule ("more than one wall", plus tool and exit-cut tests) was not adopted. See CHANGELOG v2.
+
+**R16. A sourced input replaces a check value.** The eight reference checks are formula tests. If a published source disagrees with a check example, the score uses the source and the check is re-based. Checks are not kept by fiat. The v3 re-bases are ASSA Twin 6000 (serrated side pins, check 55 → 40) and Fichet 450 (2 × 5 wafers, no fence blocker, check 52 → 57).
+
+**R17. Detector or lever-freeze.** A documented detector or lever-freeze is an R10 blocker (×4), and only for the lock a patent or a teardown documents. It is never inferred from the brand. Applied in v3:
+
+- Chubb "Definitive" (detector, 1847 design)
+- NATO Mersey 10-lever (bolt block, Lockwiki)
+- Western Electric 30C (serrated tumbler lock, Matt Blaze teardown)
+
+**R18. MIWA rotary tumblers.** MIWA U9 and MIWA PR are rotary tumblers, not levers. s = 4 from the MIWA catalogue (a manufacturer figure, R5). The lever +1 (R12) is not applied. The rank comes only from a source. U9 uses the LPU false-gate tag, so rank 6. PR has no shape source, so it is UNSCORED.
+
+## Unranked shapes and UNSCORED
+
+**R19. Outside the rank table.** A shape the rank table does not name makes the lock UNSCORED. The scorer does not force it into a nearby rank.
+
+Sprung sliders are unranked. **OPEN** (`OPEN_QUESTIONS.md` question 1). The proposal to rank them by gate shape is not applied. BiLock stays UNSCORED under this rule. The BiLock 12 unmastered reference check (62) is a formula check only.
+
+**DISAGREEMENT (which strings count).** The README list is: torpedo, shark-fin, Magic DOM, interlocking, tree and tapered drivers, trampoline, mushroom, bottlenose, forked, graduated spools, rotating gated or finger pins, sprung sliders, opposing overset, pyramid, trap elements, butterfly and profile discs, active elements.
+
+The scorer's `UNRANKED` list also matches these strings, which the README does not name: recessed, anti-bump pin, as pins, pfaffenhain, dom torpedos, trap pin. It matches `shark fin` with a space, not the hyphenated `shark-fin`. It matches `finger pin` and `fingerpin` even when the word "rotating" is absent.
+
+**DISAGREEMENT (finger pins).** The README puts finger pins in the unranked list. CHANGELOG v3 and the scorer score ASSA Twin v10's non-rotating finger pins as false-gated sliders (LDS 55). The code note says they are treated as sliders, the same policy as other sidepins (R4). This spec does not pick a side. The published score is the one in the CSV.
+
+**R20. Other reasons a row is UNSCORED.** Any one of these is enough. The score file names one missing input.
+
+- Locking mechanism not listed, or the mechanism has no row in the s table.
+- More than one mechanism and the per-row counts or the row relationship is not sourced.
+- Pin-in-pin inner and outer counts are not both sourced.
+- n is missing, ambiguous, or a range, including "or more", "up to", a plus, or an inequality. **OPEN** (`OPEN_QUESTIONS.md` question 4): bounded ranges are not scored; both "score both bounds" and "score the lower bound only" are undecided.
+- Dimple row count not stated (R15).
+- Barrel or gin without countermilling (R7).
+- Slider, lever, wafer, or pump shape not stated (R7).
+
+**R23. LPU page text is a source today.** The README allows the LPU lock page or version text, a manufacturer document, a patent, or a published teardown. **OPEN** (`OPEN_QUESTIONS.md` question 5): framework v2 says LPU tags may not supply inputs. This spec does not pick which rule wins. The published scores use LPU text where the sources column says so.
+
+**DISAGREEMENT (sources the README does not name).** CHANGELOG v2 adopted author-worksheet inputs. v1–v3 cite Lockwiki. Neither a worksheet nor a wiki is in the README's sourcing sentence. Those inputs stay labeled as `author worksheet` or `wiki` in `data/inputs.csv`. They are not relabeled.
+
+**R24. NATO Mersey 14 blocker. OPEN** (`OPEN_QUESTIONS.md` question 2). Lockwiki describes a bolt-locking mechanism on the family and says the 14-lever lacks the extra mechanism of the later 10-lever. The published score does not apply a blocker to the 14-lever. The 10-lever blocker is R17, not this open question. If the 14-lever's mechanism were counted, the check would move 72 → 82. It has not moved.
+
+**R25. Lever ties. OPEN** (`OPEN_QUESTIONS.md` question 3). There is no lever-quality input. At rank 7 a lever lock's LDS moves with lever count, with the number of rows, and with a blocker, and almost nothing else. Differs, tolerances, curtains, and materials are not inputs. Whether that is acceptable is undecided. It is not a term in the formula.
+
+## Reference checks
+
+The eight v3 checks, and the two superseded v1 checks, live in `README.md` and in `REFS` / `REFS_V1` in `src/olrs.py`. `python3 src/olrs.py --check` must reproduce them. They are tests of R8–R11 and of the re-based inputs in R16. A check example is not, by itself, a source for a different lock (R16).

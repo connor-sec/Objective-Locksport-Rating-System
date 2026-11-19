@@ -4,6 +4,7 @@
 |---|---|
 | `olrs_scores.csv` | v3 scores, Black 1–5 and Red belt LPU entries (175) |
 | `olrs_scores_other_belts.csv` | v3 scores, all other belts (687) |
+| `inputs.csv` | Audit ledger. One row per input per scored lock, and one row for each UNSCORED lock naming the missing input. Columns: `lpu_id, lock, row, input, value, rule_id, source_url, source_quote_or_locator, source_type, archive_url, date_accessed`. |
 | `blackbelt_part_counts.csv` | sourced part counts for Black-belt locks (lpu_id, lock, input, value, source_url, source_type, confidence_note) |
 | `history/` | v1 and v2 versions of both score files |
 | `lpu_snapshot.json` | input for `src/olrs.py` |

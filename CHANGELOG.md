@@ -2,6 +2,24 @@
 
 All score changes are listed as old → new. Summary lines use the same rules each time: 55+/68+ counts and the top 15 with max 2 per product line. Old summaries were reported against the threshold of the time (920). The threshold is now 760.
 
+From 3.0.0 onward the version numbers are semantic versions. A rule change is a minor version. A data correction is a patch. The v1, v2, and v3 headings below are the pre-semver series.
+
+## 3.0.0: 2026-11-19, audit package of the v3 scores
+
+No score changes. No rule changes. The v3 rules and both score files are the ones dated 2026-11-11.
+
+- `RULES.md` is the numbered spec. Open decisions are marked OPEN there. Disagreements between the README, `src/olrs.py`, and this changelog are written in that file and were not resolved by picking a side.
+- `data/inputs.csv` is the input ledger: one row per input per scored lock, and one row naming the missing input for each UNSCORED lock. `archive_url` is an archive.org snapshot when one was available, otherwise `none`.
+- `python3 src/olrs.py --verify` rebuilds LDS, bits, status, and blocker from the ledger and diffs them against the score files.
+- `.github/workflows/olrs.yml` runs pytest, `--check`, `--verify`, and `src/blockers.py` on pull requests, and fails if regenerating the score CSVs changes them. Python is pinned at 3.12.3.
+- `AUDIT.md` is the auditor's procedure. `VERSION` is 3.0.0. `CITATION.cff` names Connor Haft.
+- The score-correction issue template now asks for `lpu_id`, the input, `rule_id`, the proposed value, and the source.
+- A personal email address in `archive/OLRS_framework_v2.md` was replaced with `[redacted]`. Framework v2 and `lds_v22.py` moved to `archive/`.
+- Code (`src/`, `tests/`) is MIT. Data and docs are CC BY 4.0. See `LICENSE` and `LICENSE-DATA`. The author should confirm that split.
+- `docs/index.html` is a static searchable score table. GitHub Pages is not enabled.
+
+Tag this commit `v3.0.0` after merge. The summary is unchanged from v3: 22 SCORED / 153 UNSCORED; 55+: 7, 68+: 2; top 15 = **808** (≥ 760). Other belts 29 / 658.
+
 ## v3: 2026-11-11, approved decisions
 
 The author approved these decisions after the lever and circular-source research:

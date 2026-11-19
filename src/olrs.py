@@ -5,6 +5,7 @@ One file: formula, reference checks, LPU-tag reader, per-lock sourced overrides 
 
 Usage (from the repo root):
     python3 src/olrs.py --check                 # reference checks only
+    python3 src/olrs.py --verify                # rebuild scores from data/inputs.csv and diff; does not write
     python3 src/olrs.py                         # rescore -> data/olrs_scores.csv, data/olrs_scores_other_belts.csv
     python3 src/olrs.py --data PATH --out DIR   # other LPU snapshot / output folder
 Needs Python 3.8+, standard library only.
@@ -316,13 +317,108 @@ def summary(A,B,br,threshold=760):
     sb=sum(r['status']=='SCORED' for r in B)
     out.append(f"Other belts: SCORED {sb} / UNSCORED {len(B)-sb}")
     return out, top
+def _prow_s(n, s, rank):
+    """Same arithmetic as prow(), with s given instead of looked up. Used by --verify."""
+    f=F[min(int(rank),7)]; q=(1+f)/2
+    c=s**(1-f)*math.log2(s)**f
+    if f==1: return c*n
+    return c*(1-q**n)/(q**n*(1-q))
+def _score_rows(formula_rows, blocker):
+    P=1
+    for n,s,rank in formula_rows: P*=_prow_s(n,s,rank)
+    if blocker: P*=4
+    W=math.log2(P)
+    return f'{W:.2f}', max(0,min(100,round(100*(W-3)/20)))
+def verify_ledger(ledger_path, score_paths, verbose=True):
+    """Rebuild LDS, bits, status and blocker from the ledger and diff the score CSVs.
+
+    rank in the ledger is the rank that enters the formula (adjustments already applied).
+    n is already net of mastered. Rows are multiplied. A blocker value of y multiplies by 4.
+    Does not write the score files.
+    """
+    with open(ledger_path, newline='', encoding='utf-8') as f:
+        ledger=list(csv.DictReader(f))
+    by=collections.defaultdict(list)
+    locks_order=[]
+    for row in ledger:
+        if row['lpu_id'] not in by: locks_order.append(row['lpu_id'])
+        by[row['lpu_id']].append(row)
+    committed={}
+    for path in score_paths:
+        with open(path, newline='', encoding='utf-8') as f:
+            for r in csv.DictReader(f):
+                committed[r['lpu_id']]=r
+    mismatches=[]
+    n_scored=0
+    for lid in locks_order:
+        rows=by[lid]
+        got=committed.get(lid)
+        if got is None:
+            mismatches.append(f'{lid}: in the ledger, not in the score files')
+            continue
+        formula={}
+        blocker=None
+        missing=None
+        for r in rows:
+            if r['input']=='n' and re.fullmatch(r'\d+', (r['value'] or '').strip()):
+                formula.setdefault(r['row'], {})['n']=int(r['value'])
+            elif r['input']=='s' and re.fullmatch(r'\d+', (r['value'] or '').strip()):
+                formula.setdefault(r['row'], {})['s']=int(r['value'])
+            elif r['input']=='rank' and re.fullmatch(r'\d+', (r['value'] or '').strip()):
+                formula.setdefault(r['row'], {})['rank']=int(r['value'])
+            elif r['input']=='blocker':
+                blocker=r['value'].strip().lower() in ('y','yes','true','1')
+            elif r['input'] not in ('s','rank','n','mastered','blocker','adjustment'):
+                missing=r['value']
+            elif r['input'] in ('n','rank','s') and not re.fullmatch(r'\d+', (r['value'] or '').strip()):
+                missing=r['value']
+        complete = formula and all(k in rec for rec in formula.values() for k in ('n','s','rank'))
+        if complete and missing is None:
+            order=sorted(formula, key=lambda x: int(re.match(r'\d+', x).group()) if re.match(r'\d+', x or '') else 0)
+            bits, lds = _score_rows([(formula[i]['n'], formula[i]['s'], formula[i]['rank']) for i in order], bool(blocker))
+            n_scored += 1
+            problems=[]
+            if str(got['LDS'])!=str(lds): problems.append(f'LDS ledger {lds} csv {got["LDS"]!r}')
+            if str(got['bits'])!=str(bits): problems.append(f'bits ledger {bits} csv {got["bits"]!r}')
+            if got['status']!='SCORED': problems.append(f'status ledger SCORED csv {got["status"]}')
+            csv_blk = got['blocker'].strip().lower()=='y'
+            if bool(blocker)!=csv_blk: problems.append(f'blocker ledger {blocker} csv {got["blocker"]!r}')
+            if problems:
+                mismatches.append(lid+' '+got['lock']+': '+'; '.join(problems))
+        else:
+            miss_rows=[r for r in rows if r['input'] not in ('mastered','blocker','adjustment') or not re.fullmatch(r'\d+', (r.get('value') or '').strip())]
+            # UNSCORED ledger rows store the missing text in value
+            stated=rows[0]['value'] if len(rows)==1 else missing
+            problems=[]
+            if got['status']!='UNSCORED': problems.append(f'status ledger UNSCORED csv {got["status"]}')
+            if (got.get('LDS') or '')!='': problems.append(f'LDS expected blank, csv {got["LDS"]!r}')
+            if stated!=(got.get('missing_input') or ''): problems.append('missing_input does not match the ledger value')
+            if problems:
+                mismatches.append(lid+' '+(got.get('lock') or '')+': '+'; '.join(problems))
+    extra=sorted(set(committed)-set(by))
+    for lid in extra:
+        mismatches.append(f'{lid}: in the score files, not in the ledger')
+    if verbose:
+        print(f'verify: ledger locks {len(by)}, score-file locks {len(committed)}, scored from ledger {n_scored}')
+        if mismatches:
+            print(f'VERIFY FAIL: {len(mismatches)}')
+            for m in mismatches[:50]:
+                print(' ', m)
+        else:
+            print('verify OK')
+    return not mismatches
 def main():
     global d
     ap=argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--data',default=os.path.join(ROOT,'data','lpu_snapshot.json'))
     ap.add_argument('--out',default=os.path.join(ROOT,'data'))
     ap.add_argument('--check',action='store_true',help='run reference checks only')
+    ap.add_argument('--verify',action='store_true',help='rebuild scores from data/inputs.csv and diff; do not write')
     a=ap.parse_args()
+    if a.verify:
+        scores=[os.path.join(a.out,'olrs_scores.csv'), os.path.join(a.out,'olrs_scores_other_belts.csv')]
+        ledger=os.path.join(ROOT,'data','inputs.csv')
+        sys.exit(0 if verify_ledger(ledger, scores) else 1)
     ok=check_refs()
     if a.check: sys.exit(0 if ok else 1)
     d=json.load(open(a.data,encoding='utf-8'))

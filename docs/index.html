@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OLRS scores</title>
+<style>
+  :root { --ink:#1c1915; --muted:#6b645c; --line:#e4dfd6; --paper:#f6f4ef; --card:#fff; --mark:#8a1c14; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); background: var(--paper); }
+  header { padding: 22px 24px 8px; max-width: 1200px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  p { margin: 0 0 8px; color: var(--muted); }
+  a { color: var(--mark); }
+  .bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding: 0 24px 12px; max-width: 1200px; margin: 0 auto; }
+  input[type="search"] { flex: 1; min-width: 220px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: var(--card); }
+  label { font-size: 13px; color: var(--muted); }
+  .wrap { overflow: auto; max-width: 1200px; margin: 0 auto 40px; padding: 0 24px; }
+  table { border-collapse: collapse; width: 100%; background: var(--card); font-size: 13px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; white-space: nowrap; }
+  th { cursor: pointer; position: sticky; top: 0; background: #fbfaf7; }
+  td.wrap { white-space: normal; min-width: 220px; }
+  tr.range td { background: #fff6e8; }
+  tr.provisional td { box-shadow: inset 3px 0 0 #c47b12; }
+  tr.unscored { color: var(--muted); }
+  .flag { display: inline-block; border-radius: 4px; padding: 0 5px; font-size: 11px; background: #f3e3c3; }
+  #msg { color: var(--mark); }
+</style>
+</head>
+<body>
+<header>
+  <h1>OLRS scores</h1>
+  <p>Searchable table of <code>data/olrs_scores.csv</code> and <code>data/olrs_scores_other_belts.csv</code>. The rules are in <a href="../RULES.md">RULES.md</a>. This page is a static file. It is not published with GitHub Pages.</p>
+  <p id="msg">Loading the CSVs… Open this repo through a local static server (the page fetches the files next to it). A <code>file://</code> open cannot read them.</p>
+</header>
+<div class="bar">
+  <input id="q" type="search" placeholder="Search lock, belt, status, missing input" aria-label="Search scores">
+  <label><input id="scored" type="checkbox"> scored only</label>
+  <span id="count"></span>
+</div>
+<div class="wrap">
+  <table id="t">
+    <thead></thead>
+    <tbody></tbody>
+  </table>
+</div>
+<script>
+const PREFERRED = ['belt','lock','status','LDS','LDS_low','LDS_high','bits','blocker','lpu_only','provisional','rows','mastered','adjustments','missing_input','lpu_id'];
+
+function parseCsv(text) {
+  const rows = [];
+  let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { cur += '"'; i++; }
+        else q = false;
+      } else cur += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') { row.push(cur); cur = ''; }
+    else if (c === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+    else if (c !== '\r') cur += c;
+  }
+  if (cur.length || row.length) { row.push(cur); rows.push(row); }
+  const head = rows.shift();
+  return rows.filter(r => r.length > 1).map(r => Object.fromEntries(head.map((h, i) => [h, r[i] || ''])));
+}
+
+let data = [], cols = [], sortKey = 'LDS', sortDir = -1;
+
+function visibleCols() {
+  const have = new Set(Object.keys(data[0] || {}));
+  const cols = PREFERRED.filter(c => have.has(c));
+  for (const c of have) if (!cols.includes(c) && c !== 'sources') cols.push(c);
+  return cols;
+}
+
+function shown() {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const only = document.getElementById('scored').checked;
+  return data.filter(r => {
+    if (only && r.status === 'UNSCORED') return false;
+    if (!q) return true;
+    return (r.lock + ' ' + r.belt + ' ' + r.status + ' ' + (r.missing_input || '') + ' ' + (r.lpu_id || '')).toLowerCase().includes(q);
+  });
+}
+
+function draw() {
+  cols = visibleCols();
+  const head = document.querySelector('#t thead');
+  const body = document.querySelector('#t tbody');
+  head.innerHTML = '<tr>' + cols.map(c => `<th data-k="${c}">${c}${sortKey===c ? (sortDir<0?' ↓':' ↑') : ''}</th>`).join('') + '</tr>';
+  const rows = shown().slice().sort((a, b) => {
+    const av = a[sortKey] ?? '', bv = b[sortKey] ?? '';
+    const an = Number(av), bn = Number(bv);
+    let cmp;
+    if (av !== '' && bv !== '' && !Number.isNaN(an) && !Number.isNaN(bn)) cmp = an - bn;
+    else cmp = String(av).localeCompare(String(bv));
+    return cmp * sortDir;
+  });
+  body.innerHTML = rows.map(r => {
+    const cls = [r.status === 'UNSCORED' ? 'unscored' : '', r.status === 'SCORED_RANGE' ? 'range' : '', r.provisional === 'yes' ? 'provisional' : ''].filter(Boolean).join(' ');
+    const tds = cols.map(c => {
+      let v = r[c] ?? '';
+      if (c === 'provisional' && v === 'yes') v = '<span class="flag">provisional</span>';
+      if (c === 'lpu_only' && v === 'yes') v = '<span class="flag">lpu only</span>';
+      const wrap = (c === 'lock' || c === 'missing_input' || c === 'rows' || c === 'adjustments') ? ' class="wrap"' : '';
+      return `<td${wrap}>${v}</td>`;
+    }).join('');
+    return `<tr class="${cls}">${tds}</tr>`;
+  }).join('');
+  document.getElementById('count').textContent = rows.length + ' of ' + data.length;
+}
+
+document.getElementById('q').addEventListener('input', draw);
+document.getElementById('scored').addEventListener('change', draw);
+document.querySelector('#t thead').addEventListener('click', ev => {
+  const th = ev.target.closest('th');
+  if (!th) return;
+  const k = th.dataset.k;
+  if (sortKey === k) sortDir *= -1;
+  else { sortKey = k; sortDir = (k === 'lock' || k === 'belt' || k === 'status') ? 1 : -1; }
+  draw();
+});
+
+Promise.all([
+  fetch('../data/olrs_scores.csv'),
+  fetch('../data/olrs_scores_other_belts.csv'),
+]).then(async rs => {
+  if (rs.some(r => !r.ok)) throw new Error('fetch failed');
+  const texts = await Promise.all(rs.map(r => r.text()));
+  data = texts.flatMap(parseCsv);
+  document.getElementById('msg').textContent = '';
+  draw();
+}).catch(() => {
+  document.getElementById('msg').textContent = 'Could not load the CSVs. Serve the repository root and open docs/index.html from there. This page does not use GitHub Pages.';
+});
+</script>
+</body>
+</html>

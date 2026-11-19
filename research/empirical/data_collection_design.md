@@ -38,3 +38,12 @@ so the data can show where LDS is wrong.
 - Pilot: 15-20 pickers x 10 locks (6 lever + 4 anchors) x up to 2 attempts = about 300-400 attempts, about 150-250 picker-hours.
 - Ranking all ~1,100 LPU entries this way is not realistic; use the bench data to calibrate the LDS, then use logs (section 1)
   to move individual locks.
+
+## TOOOL collection note
+
+TOOOL is the natural host for the log and the bench, and nothing here has been started with them.
+
+- A meetup is enough for the pilot: one bench set, a visible timer, and the attempt row in section 1 filled before the lock is handed on. Failures are the point of the sheet.
+- Picker ids stay pseudonymous. Do not collect legal names, email addresses, or Discord handles in the log.
+- The anchor locks (Yale 5-lever, a BS 3621 5-lever, Chubb Definitive if one can be borrowed, plus one Yellow, Blue, Brown, and Black 1) are what put different pickers on one scale. Without those anchors the LDS correlation cannot be re-estimated.
+- Publish the rows. The credibility gap is the missing failures, not another fit to the public success list (Spearman 0.12, interval crossing zero).
