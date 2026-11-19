@@ -5,7 +5,9 @@ on:
 
 jobs:
   olrs:
-    runs-on: ubuntu-latest
+    # ubuntu-latest is 26.04, which has no CPython 3.12.3 build. Pin the
+    # runner so the Python pin below can be installed.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
