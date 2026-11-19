@@ -6,19 +6,19 @@ OLRS gives a lock a **Lock Difficulty Score (LDS, 0–100)**. The score is compu
 > On the public LPU evidence that exists, the correlation between the fitted difficulty and the LDS is **0.12**, and the 95% interval **−0.08 to 0.34** crosses zero (`research/empirical/results.md`). That check does not support the score.
 > The bench study in `research/empirical/data_collection_design.md` is the main step from here to a credible number. Treat every score as a draft and challenge it.
 
-Current version: **3.0.0** (2026-11-19), the audit package of the v3 rules. The scores are the v3 scores of 2026-11-11. No score and no rule changed in this package. History is in `CHANGELOG.md` and open decisions are in `OPEN_QUESTIONS.md`. The rules themselves are in `RULES.md`.
+Current version: **3.1.0** (decisions 2026-11-18). 3.0.0 was the audit package of the unmodified v3 scores. History is in `CHANGELOG.md`. Open decisions that remain are in `OPEN_QUESTIONS.md`. The rules are in `RULES.md`.
 
 ## Current numbers (v3)
 
 | | |
 |---|---|
-| Black + Red belt locks (175 LPU entries) | **22 SCORED / 153 UNSCORED** |
-| SCORED at LDS 55+ / 68+ | **7 / 2** |
-| Sum of top 15 SCORED (max 2 per product line) | **808** |
-| Grandmaster threshold | **760** (fixed for now, revisable). Reached. |
-| Other belts (687 entries) | **29 SCORED / 658 UNSCORED** |
+| Black + Red belt locks (175 LPU entries) | **24 SCORED / 6 SCORED_RANGE / 145 UNSCORED** |
+| SCORED at LDS 55+ / 68+ | **9 / 2** (exact scores only; a range is not in this count) |
+| Sum of top 15 SCORED (max 2 per product line) | **862** |
+| Grandmaster threshold | **760** (fixed, revisable). Reached. |
+| Other belts (687 entries) | **28 SCORED / 6 SCORED_RANGE / 653 UNSCORED** |
 
-The top 15 are NATO Mersey 14 (72), Abloy Protec2 (68), NATO Mersey 10 (62), EVVA 3KS (62), Fichet 450 0-mastered (57), Abloy Disklock Pro (56), ASSA Twin v10 (55), Fichet 450 1-mastered (53), Western Electric 30C (52), Tann 10-lever (52), ASSA dp2400 (51), Abloy Disklock (46), DOM Diamant (42), ASSA Twin 6000 ×2 (40, 40).
+The top 15 exact scores are NATO Mersey 14 (82), Abloy Protec2 (68), NATO Mersey 10 (62), BiLock 12 unmastered (62), EVVA Dual 0-mastered (62), EVVA 3KS (62), Fichet 450 0-mastered (57), Abloy Disklock Pro (56), ASSA Twin v10 (55), Fichet 450 1-mastered (53), Western Electric 30C (52), Tann 10-lever (52), ASSA dp2400 (51), Abloy Disklock (46), DOM Diamant (42).
 
 ## Repository layout
 
@@ -35,7 +35,7 @@ The top 15 are NATO Mersey 14 (72), Abloy Protec2 (68), NATO Mersey 10 (62), EVV
 | `research/` | Lever research, sprung-slider sources, source index, empirical study (pre-registration, results, design). |
 | `user-files/` | The author's original OLRS framework documents and scripts. |
 | `docs/index.html` | Static searchable score table. Not published with GitHub Pages. |
-| `VERSION`, `CITATION.cff` | 3.0.0. Author Connor Haft. |
+| `VERSION`, `CITATION.cff` | 3.1.0. Author Connor Haft. |
 | `LICENSE`, `LICENSE-DATA` | MIT for `src/` and `tests/`. CC BY 4.0 for data and docs. |
 
 Run it:
@@ -50,7 +50,7 @@ python3 src/olrs.py            # rescore and rewrite data/olrs_scores*.csv
 
 Everything that determines a score is in [`RULES.md`](RULES.md): the formula, the s table, the f/rank table, how rows and blockers combine, the v3 adjustments, and the UNSCORED conditions. Open decisions are marked OPEN there. How to audit a row is in [`AUDIT.md`](AUDIT.md).
 
-Sprung sliders are **still unranked**. See the open proposal below.
+Sprung sliders are ranked by gate shape, and that rule is **provisional**. See below.
 
 ## Reference checks
 
@@ -63,15 +63,15 @@ The formula reproduces all of these exactly (`python3 src/olrs.py --check`).
 | Kaba Penta | 17 dimple, rank 4. **Formula check only.** No scored row uses 17. | 39 | **39** |
 | Fichet 450 | v1: 8 lever r7 + blocker → v3: **2 × 5 wafers, false gate, released together, no blocker** | 52 | **57** |
 | ASSA Twin 6000 | v1: 6 pin r5 × 5 slider false gate → v3: **6 pin r5 × 5 serrated side pins** | 55 | **40** |
-| BiLock 12 unmastered | 2 × 6 slider false gate. Lockwiki and *Beating the BiLock* state this geometry. The lock itself is UNSCORED in 3.0.0 (sprung sliders unranked). The number 62 is the formula on those inputs. | 62 | **62** |
+| BiLock 12 unmastered | 2 × 6 slider false gate. Lockwiki and *Beating the BiLock* state this geometry. The lock is scored **62**, `provisional=yes`. | 62 | **62** |
 | Abloy Protec2 | 11 disc r7 + blocker | 68 | **68** |
-| NATO Mersey 14 | 14 lever r7 | 72 | **72** |
+| NATO Mersey 14 | 14 lever r7 + bolt-lock blocker. **3.1.0 changed the expected value from 72 to 82.** | 72 | **82** |
 
 Why the two changed:
 - **Twin 6000:** Lockwiki (citing US 4,393,673) says the side pins are serrated above and below the true gate, not false-gated.
 - **Fichet 450:** Lockwiki *Fichet 480* and protectvol.online.fr say 10 wafers, 5 per side, each side with its own sidebar. Neither describes a fence blocker.
 
-## Open proposal: rank sprung sliders as false gate
+## Sprung sliders (provisional, applied in 3.1.0)
 
 Datagram & Jon King, *Beating the BiLock* (2010–11), https://www.lockpickingforensics.com/articles/bilock.pdf:
 - Each BiLock chamber holds "a single spring-biased pin".
@@ -81,7 +81,7 @@ Datagram & Jon King, *Beating the BiLock* (2010–11), https://www.lockpickingfo
 
 LPU's Path to Black (Dynamic) says the same in practice: BiLock sliders "are sprung and work like normal pins… will bind up… you need to scrub the pins".
 
-**Proposal:** rank sprung sliders by their gate shape (false gate = rank 6), like other sliders. That would score BiLock 12 unmastered at 62, the existing check value. **Not applied**; it needs a decision. Sources are in `research/sprung_sliders.md`.
+**Applied in 3.1.0, and marked provisional.** A sprung slider takes the rank of its gate. A false gate is rank 6. BiLock 12 unmastered and EVVA Dual 0-mastered score 62. Those rows have `provisional=yes` until the bench test of whether the spring removes feedback or only changes it. Sources are in `research/sprung_sliders.md`. Trap at rank 6 is also provisional and is not applied.
 
 ## How to give feedback
 

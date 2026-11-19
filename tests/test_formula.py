@@ -60,7 +60,7 @@ def test_eight_reference_checks():
         'ASSA Twin 6000': 40,
         'BiLock 12 unmastered': 62,
         'Abloy Protec2': 68,
-        'NATO Mersey 14': 72,
+        'NATO Mersey 14': 82,
     }
     for name, rows, blocker, exp in olrs.REFS:
         assert expected[name] == exp

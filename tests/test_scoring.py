@@ -57,19 +57,20 @@ def test_stated_standard_pins_score():
     assert out['status'] == 'SCORED'
     assert out['LDS'] == 2
 
-def test_part_count_range_is_unscored():
-    out = olrs.generic(entry(version='7-8 pins', features=['Spool']))
-    assert out['status'] == 'UNSCORED'
-    assert 'range' in out['missing']
+def test_bounded_part_count_scores_both_ends():
+    out = olrs.build([entry(id='range-pin', version='7-8 pin', features=['Spool'])])[0]
+    assert out['status'] == 'SCORED_RANGE'
+    assert out['LDS'] == out['LDS_low']
+    assert out['LDS_high'] > out['LDS_low']
 
 def test_open_ended_count_is_unscored():
-    out = olrs.generic(entry(version='≥13 pins', features=['Spool']))
+    out = olrs.build([entry(id='open-pin', version='≥13 pins', features=['Spool'])])[0]
     assert out['status'] == 'UNSCORED'
 
-def test_mastered_range_is_unscored():
-    out = olrs.generic(entry(version='8 sliders, 1-3 mastered', lockingMechanisms=['Slider'], features=['False gates']))
-    assert out['status'] == 'UNSCORED'
-    assert 'mastered' in out['missing']
+def test_bounded_mastered_range_scores_both_ends():
+    out = olrs.build([entry(id='range-m', version='8 sliders, 1-3 mastered', lockingMechanisms=['Slider'], features=['False gates'])])[0]
+    assert out['status'] == 'SCORED_RANGE'
+    assert out['provisional'] == 'no'
 
 def test_multi_mechanism_without_per_row_counts_is_unscored():
     out = olrs.generic(entry(version='6 pin 4 slider', lockingMechanisms=['Pin-tumbler', 'Slider']))
@@ -86,10 +87,11 @@ def test_unranked_shape_is_unscored():
     assert out['status'] == 'UNSCORED'
     assert 'rank table' in out['missing']
 
-def test_sprung_slider_is_unscored_in_3_0_0():
-    out = olrs.generic(entry(
-        version='12 sliders, 0 mastered', lockingMechanisms=['Slider'],
+def test_sprung_slider_false_gate_is_provisional():
+    out = olrs.build([entry(
+        id='sprung-test', version='12 sliders, 0 mastered', lockingMechanisms=['Slider'],
         features=['False gates', 'Sprung sliders', 'Active sidebar'],
-    ))
-    assert out['status'] == 'UNSCORED'
-    assert 'sprung' in out['missing']
+    )])[0]
+    assert out['status'] == 'SCORED'
+    assert out['provisional'] == 'yes'
+    assert out['_rows'] == [(12, 'slider', 6)]

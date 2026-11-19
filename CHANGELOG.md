@@ -4,6 +4,39 @@ All score changes are listed as old → new. Summary lines use the same rules ea
 
 From 3.0.0 onward the version numbers are semantic versions. A rule change is a minor version. A data correction is a patch. The v1, v2, and v3 headings below are the pre-semver series.
 
+## 3.1.0: 2026-11-18, four rule decisions
+
+No hand-edited scores. `python3 src/olrs.py` regenerated both CSVs. Decisions are dated 2026-11-18 in `OPEN_QUESTIONS.md`.
+
+1. **Sprung sliders, provisional.** Ranked by gate shape. A false gate is rank 6. Rows that use the rule have `provisional=yes`. Trap at rank 6 stays unapplied, and is named provisional in `RULES.md` for the same flag when a later decision uses it.
+2. **NATO Mersey 14 bolt lock is a ×4 blocker.** The reference check changed from 72 to 82. `--check` prints that note.
+3. **Bounded ranges.** Both ends are scored. `LDS` is the lower score. Status is `SCORED_RANGE`. Open-ended ranges stay UNSCORED. Mastered parts come off the first row, then the next, and each row stays at least 1.
+4. **LPU last.** An LPU page is used only when no manufacturer, patent, teardown, or wiki states that input. `lpu_only=yes` on the input and on any score that depends on one.
+
+8-slider BiLock entries have no sourced row split, so they are one row. 12-slider BiLock and EVVA Dual use the sourced 2 × 6 sidebar split.
+
+| LPU id | Lock | Old | New |
+|---|---|---|---|
+| f29a212f | NATO Mersey 14 | 72 | 82 |
+| ab1e901f | BiLock 12, 0 mastered | UNSCORED | 62 provisional |
+| 533c7408 | EVVA Dual, 0 mastered | UNSCORED | 62 provisional |
+| 735439dd | Abloy Protec | UNSCORED | 58–68 |
+| e3058619 | BiLock 12, 1–2 mastered | UNSCORED | 54–58 provisional |
+| 1e197456 | EVVA Dual, 1–4 mastered | UNSCORED | 44–58 provisional |
+| 5b60be8a | BiLock 12, 3–4 mastered | UNSCORED | 44–49 provisional |
+| fc627b17 | Abloy Exec | UNSCORED | 38–46 |
+| 2ae6a691 | Abloy Sentry | UNSCORED | 38–46 |
+| 9ed006d4 | BiLock 12, 5–6 mastered | UNSCORED | 32–37 provisional |
+| 0b1a28ce | BiLock 8, 0–2 mastered | UNSCORED | 24–31 provisional |
+| f70b9b33 | BiLock 12, 7–8 mastered | UNSCORED | 24–28 provisional |
+| da09d849 | Abloy Classic | 38 | 22–46 (manufacturer 5 to 11; the check value 9 is formula-check only) |
+| dbc1279d | An Jia Bao / HPP / Ming Gao 5–6 disc | UNSCORED | 22–26 (disc floor, rank 6) |
+| 1ca633a8 | BiLock 8, 3–4 mastered | UNSCORED | 15–19 provisional |
+
+**Summary 3.1.0:** Black+Red 24 SCORED / 6 SCORED_RANGE / 145 UNSCORED; exact scores at 55+: 9, at 68+: 2. Top 15 SCORED (max 2 per product line) = **862** (≥ 760). Ranges are not in that top 15. Other belts 28 SCORED / 6 SCORED_RANGE / 653 UNSCORED.
+
+Tag the 3.0.0 commit `v3.0.0` and this commit `v3.1.0` after merge.
+
 ## 3.0.0: 2026-11-19, audit package of the v3 scores
 
 No score changes. No rule changes. The v3 rules and both score files are the ones dated 2026-11-11.

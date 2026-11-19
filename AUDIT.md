@@ -1,6 +1,6 @@
 # Auditing an OLRS score
 
-Version 3.0.0. The rules are `RULES.md`. The inputs are `data/inputs.csv`. The scores are `data/olrs_scores.csv` (Black and Red, 175 rows) and `data/olrs_scores_other_belts.csv` (other belts, 687 rows).
+Version 3.1.0. The rules are `RULES.md`. The inputs are `data/inputs.csv`. The scores are `data/olrs_scores.csv` (Black and Red, 175 rows) and `data/olrs_scores_other_belts.csv` (other belts, 687 rows). A `SCORED_RANGE` row publishes `LDS_low` and `LDS_high`; `LDS` is the lower one. `lpu_only=yes` means the score uses an input that only an LPU page states. `provisional=yes` means the score uses the sprung-slider rule, which is waiting on a bench test.
 
 ## Check one row
 
@@ -35,7 +35,7 @@ Prefer the source that states the input, in this order. The order matches the ru
 2. **Patent**.
 3. **Published teardown** (a disassembly that states a count, a shape, or a blocker, including a TOOOL technical PDF used that way).
 4. **Wiki** (Lockwiki). Used for many v3 inputs. The README's sourcing sentence does not name wikis (**DISAGREEMENT**, R23). Labeled `wiki`. A wiki citation is not relabeled as the patent it mentions unless that patent is the source URL.
-5. **LPU page** (the lock page or its version text). The README allows it. **OPEN** whether framework v2's ban on LPU tags wins instead (R23).
+5. **LPU page** (the lock page or its version text). **Last** (R23, resolved 2026-11-18). Allowed only when nothing above states that input. `lpu_only=yes`.
 6. **Author worksheet** (`archive/lds_v22.py`, `user-files/mk_worksheets.py`). Used where CHANGELOG v2 says so. Not in the README's sourcing sentence. Labeled `author worksheet`.
 7. **Check example** (the OLRS task-spec reference inputs). Kept only where no source above conflicts (R16). Labeled `check example`.
 
@@ -77,7 +77,7 @@ Tag the release that matches `VERSION` after it is merged. 3.0.0 is the audit pa
 
 These are limits of the v3 scores, not things this package fixed.
 
-- **Coverage.** Black and Red: 22 scored / 175. Other belts: 29 scored / 687. Most rows are UNSCORED because a count or a shape was not sourced.
+- **Coverage.** Black and Red: 24 exact scores, 6 ranges, 145 unscored, out of 175. Other belts: 28 exact, 6 ranges, 653 unscored, out of 687. Most rows are still UNSCORED because a count or a shape was not sourced.
 - **Lever ties.** At rank 7, lever locks with the same count and no blocker share one LDS. The Yale 5-lever sashlock and the Chubb 110 both score 26. R25 is OPEN. Differs, gate tolerances, curtains, and materials do not move the score. See `research/lever_research.md`.
-- **Circular sources.** Abloy Classic n = 9 is **formula check only**. Abloy's page says "Asymmetrical 5 to 11 Disc", and Lockwiki says 5 to 11. Neither says this entry is 9. The Kaba Penta check (17 dimple, rank 4, LDS 39) is **formula check only**; no scored row uses 17. Master Lock #5 "standard" pins are cited to LockEpedia ("the W1 cylinder, which contains 4 standard pins"); the manufacturer page confirms the 4-pin W1 count and does not say "standard". BiLock's 2 × 6 false-gate geometry is stated by Lockwiki and by Datagram & King, *Beating the BiLock*; the 62 is the formula on those inputs, and the lock stays UNSCORED in 3.0.0 because sprung sliders are unranked. Rows that rest on the author's worksheet rather than a manufacturer, patent, teardown, or wiki: ASSA 700 (n = 7), ABUS 55/30, American 1100, PACLOCK 90A, PACLOCK 90A Pro, ABUS C83. The ledger labels these `author worksheet`.
+- **Circular sources.** The Abloy Classic check (n = 9, LDS 38) is **formula check only**. The lock is scored as the manufacturer's range, 5 to 11 discs (LDS 22–46). Abloy's page says "Asymmetrical 5 to 11 Disc", and Lockwiki says 5 to 11. The Kaba Penta check (17 dimple, rank 4, LDS 39) is **formula check only**; no scored row uses 17. Master Lock #5 "standard" pins are cited to LockEpedia ("the W1 cylinder, which contains 4 standard pins"); the manufacturer page confirms the 4-pin W1 count and does not say "standard". BiLock's 2 × 6 false-gate geometry is stated by Lockwiki and by Datagram & King, *Beating the BiLock*; the 62 is the formula on those inputs, and the lock is scored 62 with `provisional=yes`. Rows that rest on the author's worksheet rather than a manufacturer, patent, teardown, or wiki: ASSA 700 (n = 7), ABUS 55/30, American 1100, PACLOCK 90A, PACLOCK 90A Pro, ABUS C83. The ledger labels these `author worksheet`.
 - **No outcome validation.** The public comparison that does exist does not support the score. Spearman correlation of the fitted difficulty with the LDS is **0.12** (32 scored locks), and the 95% interval **−0.08 to 0.34** crosses zero (`research/empirical/results.md`). There is still no usable public record of failed attempts. The bench study in `research/empirical/data_collection_design.md` is the main step from here to a credible number. Treat every score as a draft.

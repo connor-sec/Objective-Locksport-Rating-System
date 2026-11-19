@@ -1,6 +1,6 @@
 # OLRS rules (canonical spec)
 
-Version **3.0.0**. These are the v3 rules as applied on 2026-11-11, packaged for audit on 2026-11-19. They do not change a score. The scorer is `src/olrs.py`. The numbers it publishes are `data/olrs_scores.csv` and `data/olrs_scores_other_belts.csv`.
+Version **3.1.0** (decisions dated 2026-11-18). The scorer is `src/olrs.py`. The numbers it publishes are `data/olrs_scores.csv` and `data/olrs_scores_other_belts.csv`. 3.0.0 was the audit package of the unmodified v3 scores. 3.1.0 changes four rules. Those changes are marked below.
 
 Each rule has a stable id. A dispute cites the id (`AUDIT.md`).
 
@@ -83,7 +83,9 @@ Adjustments change the rank (or, for R18, the kind and s) before R8 runs. In `da
 
 **R19. Outside the rank table.** A shape the rank table does not name makes the lock UNSCORED. The scorer does not force it into a nearby rank.
 
-Sprung sliders are unranked. **OPEN** (`OPEN_QUESTIONS.md` question 1). The proposal to rank them by gate shape is not applied. BiLock stays UNSCORED under this rule. The BiLock 12 unmastered reference check (62) is a formula check only.
+**Sprung sliders are ranked by gate shape. PROVISIONAL** (resolved 2026-11-18, `OPEN_QUESTIONS.md` question 1). A false gate is rank 6. The score rows that use this rule have `provisional=yes`. It waits on the bench test of interactive-element feedback (does the spring remove feedback, or only change it to a scrub). Until that test, treat those LDS numbers as provisional.
+
+**Trap at rank 6 is PROVISIONAL and is not applied.** v2.3 put trap at rank 6 until a stack-reset test. v3 and 3.1.0 still leave trap outside the rank table, so no score row carries the flag for trap. The same `provisional` column is what will carry it if a later decision applies trap = 6.
 
 **DISAGREEMENT (which strings count).** The README list is: torpedo, shark-fin, Magic DOM, interlocking, tree and tapered drivers, trampoline, mushroom, bottlenose, forked, graduated spools, rotating gated or finger pins, sprung sliders, opposing overset, pyramid, trap elements, butterfly and profile discs, active elements.
 
@@ -96,18 +98,20 @@ The scorer's `UNRANKED` list also matches these strings, which the README does n
 - Locking mechanism not listed, or the mechanism has no row in the s table.
 - More than one mechanism and the per-row counts or the row relationship is not sourced.
 - Pin-in-pin inner and outer counts are not both sourced.
-- n is missing, ambiguous, or a range, including "or more", "up to", a plus, or an inequality. **OPEN** (`OPEN_QUESTIONS.md` question 4): bounded ranges are not scored; both "score both bounds" and "score the lower bound only" are undecided.
+- n is missing or ambiguous. A **bounded** range is scored under R26. An open-ended count (`>=`, `<=`, "or more", "up to", a trailing plus) stays UNSCORED.
 - Dimple row count not stated (R15).
 - Barrel or gin without countermilling (R7).
 - Slider, lever, wafer, or pump shape not stated (R7).
 
-**R23. LPU page text is a source today.** The README allows the LPU lock page or version text, a manufacturer document, a patent, or a published teardown. **OPEN** (`OPEN_QUESTIONS.md` question 5): framework v2 says LPU tags may not supply inputs. This spec does not pick which rule wins. The published scores use LPU text where the sources column says so.
+**R23. Source order. Resolved 2026-11-18** (`OPEN_QUESTIONS.md` question 5). An input is taken from the first of these that states it: manufacturer document, patent, published teardown, wiki. An LPU page is allowed only when none of those exists for that input. Every input that is only from an LPU page has `source_type` `LPU page` and `lpu_only=yes` in `data/inputs.csv`. A score row that depends on any such input has `lpu_only=yes` in the score CSV. Author worksheets and check examples stay labeled as such. They are not upgraded. A check example does not survive a conflict with a source above it (R16).
 
 **DISAGREEMENT (sources the README does not name).** CHANGELOG v2 adopted author-worksheet inputs. v1–v3 cite Lockwiki. Neither a worksheet nor a wiki is in the README's sourcing sentence. Those inputs stay labeled as `author worksheet` or `wiki` in `data/inputs.csv`. They are not relabeled.
 
-**R24. NATO Mersey 14 blocker. OPEN** (`OPEN_QUESTIONS.md` question 2). Lockwiki describes a bolt-locking mechanism on the family and says the 14-lever lacks the extra mechanism of the later 10-lever. The published score does not apply a blocker to the 14-lever. The 10-lever blocker is R17, not this open question. If the 14-lever's mechanism were counted, the check would move 72 → 82. It has not moved.
+**R24. NATO Mersey 14 blocker. Resolved 2026-11-18** (`OPEN_QUESTIONS.md` question 2). Lockwiki describes the bolt-locking mechanism as common to the family. 3.1.0 counts it as an R17 blocker on the 14-lever as well as the 10-lever. The reference check moved 72 → 82. `--check` prints that note.
 
 **R25. Lever ties. OPEN** (`OPEN_QUESTIONS.md` question 3). There is no lever-quality input. At rank 7 a lever lock's LDS moves with lever count, with the number of rows, and with a blocker, and almost nothing else. Differs, tolerances, curtains, and materials are not inputs. Whether that is acceptable is undecided. It is not a term in the formula.
+
+**R26. Bounded ranges.** When the part count or the mastered count is a range with both ends stated, score both ends. `LDS_low` is the lower score, `LDS_high` is the higher score, and `LDS` is `LDS_low`. Status is `SCORED_RANGE` when the two scores differ. Mastered parts are removed from the first row, then the next, and each row stays at least 1 (the same subtraction already used for the Fichet 1-mastered row). An open-ended range stays UNSCORED (R20). Abloy Protec, Exec, and Sentry (9 or 11 discs) are scored this way. Abloy Classic is scored on the manufacturer's "5 to 11", not on the formula-check value 9.
 
 ## Reference checks
 

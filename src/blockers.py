@@ -17,7 +17,7 @@ import olrs
 def norm(value):
     v = ' '.join((value or '').split())
     cuts = (
-        'n (LPU gives a range)',
+        'n (LPU gives a range',
         'n (part count not stated)',
         'mastered count is a range',
         'shape not in rank table',
@@ -42,7 +42,10 @@ def norm(value):
                 if c == 'shape of ':
                     return v.split('(')[0].strip().rstrip(':')
                 return head[:90]
-            return c.rstrip(':')
+            label = c.rstrip(':')
+            if label == 'n (LPU gives a range':
+                return 'n (LPU gives a range)'
+            return label
     return v[:110]
 
 def main():
