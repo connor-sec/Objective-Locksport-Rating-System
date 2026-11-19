@@ -6,13 +6,13 @@ OLRS gives a lock a **Lock Difficulty Score (LDS, 0–100)**. The score is compu
 > On the public LPU evidence that exists, the correlation between the fitted difficulty and the LDS is **0.12**, and the 95% interval **−0.08 to 0.34** crosses zero (`research/empirical/results.md`). That check does not support the score.
 > The bench study in `research/empirical/data_collection_design.md` is the main step from here to a credible number. Treat every score as a draft and challenge it.
 
-Current version: **3.1.0** (decisions 2026-11-18). 3.0.0 was the audit package of the unmodified v3 scores. History is in `CHANGELOG.md`. Open decisions that remain are in `OPEN_QUESTIONS.md`. The rules are in `RULES.md`.
+Current version: **3.2.0** (decisions 2026-11-19). 3.1.0 ranked sprung sliders, the Mersey 14 blocker, and bounded ranges. History is in `CHANGELOG.md`. Open decisions that remain are in `OPEN_QUESTIONS.md`. The rules are in `RULES.md`.
 
 ## Current numbers (v3)
 
 | | |
 |---|---|
-| Black + Red belt locks (175 LPU entries) | **26 SCORED / 6 SCORED_RANGE / 143 UNSCORED** |
+| Black + Red belt locks (175 LPU entries, 176 score rows after the Disklock split) | **26 SCORED / 6 SCORED_RANGE / 144 UNSCORED** |
 | SCORED at LDS 55+ / 68+ | **10 / 3** (exact scores only; a range is not in this count) |
 | Sum of top 15 SCORED (max 2 per product line) | **903** |
 | Grandmaster threshold | **760** (fixed, revisable). Reached. |

@@ -134,7 +134,7 @@ The top 15, in order:
 - 62 — EVVA Dual (0 (zero) mastered elements)
 - 62 — EVVA 3KS / EVVA 3KS+ (false gates and no mastered sliders)
 - 57 — Fichet 450 / Fichet 484 (w/ False gates, 0 mastered levers)
-- 56 — Abloy Disklock Pro / Abloy Novel
+- 56 — Abloy Disklock Pro
 - 55 — ASSA Twin v10 (gin drivers, 6 stacks with 5 side pins)
 - 53 — Fichet 450 / Fichet 484 (false gates, 1 mastered lever)
 - 52 — Western Electric 30C
@@ -192,8 +192,8 @@ Not fixed. Listed because the retest walked into them.
 1. **Merge is described and not implemented.** `RULES.md` R9 still records the disagreement: the README adds n for rows that can be held set, and `olrs.py` only multiplies. The worksheet pack's "holdable — merged" sheets are one row in v3.1 where they are scored at all. No score was edited to pick a side.
 2. **Appendix D's all-Black sidebar rate is 27%; this snapshot is 28/101.** Per-band rates round to the same figures D printed. One lock, or a tag we are not counting, separates them.
 3. **Appendix D says 12 of 31 curtain locks are Yellow, Orange or Green. This snapshot has 11.** The belt list in D.3 does not add to 12 from the belts it names (Yellow 3, Orange 3, Green 5).
-4. **`data/blackbelt_part_counts.csv` says the Western Electric 30C would be 53 if the lever-freeze is a blocker. The score is 52.** The lock is one of the 31 curtain locks and is SCORED at 52. The curtain tag is not what moves it.
-5. **ASSA Twin v10 finger pins are scored as sliders.** That disagreement is older than this retest and is still in `RULES.md` R19. The Twin 6000 sheet is the barrel row, not the v10 row.
+4. **`data/blackbelt_part_counts.csv` used to say the Western Electric 30C would be 53 if the lever-freeze is a blocker. The score is 52, and 3.2.0 corrected the note.** The lock is one of the 31 curtain locks and is SCORED at 52. The curtain tag is not what moves it.
+5. **ASSA Twin v10 finger pins are scored as sliders (55).** R27 (2026-11-19) ranks rotating finger pins the same way, provisional. The rotating Black rows are still UNSCORED because a gate shape or another input is missing. The Twin 6000 sheet is the barrel row, not the v10 row.
 6. **8-slider BiLock rows are one row.** The 12-slider sheet is 2×6 because Lockwiki says so. Nothing in the repo says the 8-slider locks are two sidebars, so they were not split. This retest does not change them.
 7. **Kaba 8 still has a combined "2 row and 3 row" entry** (`5c2f5101`) beside a separate 3-row entry. Addendum A-1.2 is still true of the combined row.
 

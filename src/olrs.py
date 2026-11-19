@@ -189,7 +189,7 @@ OV = {
  '735439dd': lambda L: from_bounds([[(9,'disc',7)],[(11,'disc',7)]],'9 or 11 disc false gate','0 (none stated)','disc floor 6; disc-blocking +1 -> 7',True,
      L+'; https://www.assaabloy.com/nz/en/solutions/products/keying-systems-and-cylinders/keying-platforms/abloy-protec ("9 or 11 Disc")', 'bounded disc count, both ends scored'),
  '1a7a23d4': lambda L: S([(11,'disc',6)],'11 disc false gate','0 (none stated)','disc floor 6',True,
-     L+' (False gates, Disc controller); n=11 (9 code + 2 zero discs) for Disklock Pro: '+TOOOL2, 'Novel (padlock) disc count not separately sourced; Disklock Pro figure used'),
+     L+' (False gates, Disc controller); n=11 (9 code + 2 zero discs) for Disklock Pro: '+TOOOL2),
  '87eaa964': lambda L: S([(11,'disc',6)],'11 disc false gate','0 (none stated)','disc floor 6',False, L+' (False gates); n=11: '+TOOOL2),
  'fc627b17': lambda L: from_bounds([[(9,'disc',6)],[(11,'disc',6)]],'9 or 11 disc false gate','0 (none stated)','disc floor 6',False,
      L+'; '+TOOOL2+'; https://www.lockwiki.com/index.php/Abloy_Exec', 'bounded disc count, both ends scored'),
@@ -355,7 +355,7 @@ V3 = {
      L+' (gin drivers, undercut milling, 6 stacks, 5 side pins); side pins serrated: '+TWIN6),
  'c8694f3a': lambda L: S([(6,'pin',5),(5,'slider',6)],'6 pin gin+undercut milling x 5 finger pin (slider) false gate','0 (none stated)','none',False,
      L+' (gin drivers, undercut milling, 6 stacks, 5 side pins); finger pins with false gates above and below true gate: '+LW2+'ASSA_Twin_V-10',
-     'non-rotating finger pins treated as sliders (same policy as other sidepins)'),
+     'non-rotating finger pins treated as sliders. R27 (2026-11-19) uses the same treatment for rotating finger pins and marks those scores provisional. This row predates R27 and stays 55.'),
  '340154fa': lambda L: S([(5,'wafer',6),(5,'wafer',6)],'5 wafer false gate x 5 wafer false gate (2 sidebars)','0','none',False,
      L+' (False gates, 0 mastered); 2x5 wafers, 2 sidebars, no fence blocker documented: '+FICH),
  '4abcb403': lambda L: S([(4,'wafer',6),(5,'wafer',6)],'4 wafer false gate x 5 wafer false gate (10 - 1 mastered)','1','none',False,
@@ -457,6 +457,37 @@ BLACK_DEEP = {
      'https://www.kk-alpha.com/lock/security/'),
 }
 OV.update(BLACK_DEEP)
+# R27 (2026-11-19): rotating finger pins are sliders. Score only when every other input is sourced.
+TWIN_COMBI='https://web.archive.org/web/20250815130350/https://lockwiki.com/index.php/ASSA_Twin_Combi'
+TOOOL_CUT='https://toool.nl/images/f/f9/Cutaway1.pdf'
+R27 = {
+ '7168d463': lambda L: U('shape of slider row not stated (R27). Lockwiki: 6 pin-tumblers, spool drivers and counter-milling, and 5 rotating finger pins. The finger pins are serrated, not false-gated. Serrations are not a slider rank.',
+     TWIN_COMBI),
+ '63a9a2b1': lambda L: U('shape of slider row not stated (R27). LPU version: 6 pins and 5 finger pins, barrel drivers, serrated/threaded milling. No source states a false gate on these finger pins. The Twin Combi Lockwiki count was not copied onto this row.',
+     L),
+ '108549ba': lambda L: U('shape not in rank table: tapered drivers. R27 would rank the finger pins as sliders. Counts conflict: LPU version is 6 pins and 5 finger pins; the TOOOL wave-type SK6 cutaway is 5 pin pairs and 4 finger pins with false grooves. Not scored.',
+     L+'; '+TOOOL_CUT),
+ 'fb51b475': lambda L: U('n (pin count and finger-pin count not stated). R27 would rank the rotating finger pins as sliders. The version only says gin drivers. The Twin Combi 6+5 figure is the spool Combi, not this gin row.',
+     L),
+}
+OV.update(R27)
+
+def append_disklock_novel(rows):
+    """Split LPU 1a7a23d4. Pro keeps the teardown score. Novel is its own row."""
+    out=[]
+    for r in rows:
+        if r['lpu_id']!='1a7a23d4':
+            out.append(r); continue
+        pro=dict(r)
+        pro['lock']='Abloy Disklock Pro'
+        out.append(pro)
+        out.append(dict(lpu_id='1a7a23d4-novel', belt=r['belt'], lock='Abloy Novel',
+            rows='', mastered='', adjustments='', blocker='n', bits='', LDS='', LDS_low='', LDS_high='',
+            status='UNSCORED',
+            missing_input='n: sources conflict (Lockwiki: Novel cylinders use 11 or 9 discs; a gallery image is a 6-disc Novel). Padlocks on the same name do not use the disc controller. No single count. Not scored.',
+            sources='https://www.lockwiki.com/index.php/Abloy_Novel',
+            lpu_only='no', provisional='no'))
+    return out
 
 # ---------------- main ----------------
 ORDER={'Black 5':0,'Black 4':1,'Black 3':2,'Black 2':3,'Black 1':4,'Red':5,'Brown':6,'Purple':7,'Blue':8,'Green':9,'Orange':10,'Yellow':11,'White':12}
@@ -606,7 +637,7 @@ def main():
     br=[x for x in d if x['belt'].startswith('Black') or x['belt']=='Red']
     ot=[x for x in d if x['belt'] in ORDER and x not in br]
     for E in (br,ot): E.sort(key=lambda x:(ORDER[x['belt']],name(x).lower()))
-    A=build(br); B=build(ot)
+    A=append_disklock_novel(build(br)); B=build(ot)
     os.makedirs(a.out,exist_ok=True)
     write(os.path.join(a.out,'olrs_scores.csv'),A); write(os.path.join(a.out,'olrs_scores_other_belts.csv'),B)
     lines,top=summary(A,B,br)
