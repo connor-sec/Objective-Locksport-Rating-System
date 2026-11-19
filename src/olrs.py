@@ -231,7 +231,8 @@ NOTES = {'68b5a797':'(spec reference Kaba Penta n=17 -> 39 lies in this range bu
 _OPEN_COUNT=re.compile(r'[<>≥≤]|\bor more\b|\bor fewer\b|\bup to\b|\d+\+|\busually\b', re.I)
 _BOUND_N=re.compile(r'(\d+)\s*(?:-|–|to|or)\s*(\d+)\s*(pins?|pin stacks|stacks|levers?|sliders?|discs?|wafers?)', re.I)
 _BOUND_M=re.compile(r'(\d+)\s*(?:-|–|to)\s*(\d+)\s*mastered', re.I)
-NOT_LPU_ONLY={'c800618f','c7d2eca1','2ae1e0b8','8ad36e8a','fb5a9eb7','85d93eb1','ef4e0295','f7452b9f'}
+NOT_LPU_ONLY={'c800618f','c7d2eca1','2ae1e0b8','8ad36e8a','fb5a9eb7','85d93eb1','ef4e0295','f7452b9f',
+ '5a4310d5'}  # 30C: n, false gate, and lever-freeze are all in the Blaze teardown
 PROVISIONAL_IDS={'533c7408','1e197456'}
 def _sprung(x):
     t=(' '.join([x.get('version') or '']+list(x.get('features') or [])+[x.get('notes') or ''])).lower().replace('unsprung slider','')
