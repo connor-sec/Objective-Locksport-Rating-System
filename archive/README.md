@@ -2,6 +2,8 @@
 
 These are historical author files, superseded by the current formula and data in `src/`, `data/`, and `research/`. They are kept so earlier wording and checks can be compared. Do not use them to score locks.
 
+`v2.3-research/` holds historical v2.3-era author research (worksheets, censuses, and lock lists). It is not the current rules.
+
 | File | Description |
 |---|---|
 | `OLRS_LDS_v2.3.md` | Author's Section 3 — Lock Difficulty Score (LDS) v2.3, which supersedes v2.2. This is one of the author files previously listed as never received. |

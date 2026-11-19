@@ -4,6 +4,10 @@ All score changes are listed as old → new. Summary lines use the same rules ea
 
 From 3.0.0 onward the version numbers are semantic versions. A rule change is a minor version. A data correction is a patch. The v1, v2, and v3 headings below are the pre-semver series.
 
+## Unreleased
+
+- Docs only: added `archive/v2.3-research/`, the historical v2.3-era author research (worksheets, censuses, lock lists). Not current rules. No score changes.
+
 ## 3.1.0: 2026-11-18, four rule decisions
 
 No hand-edited scores. `python3 src/olrs.py` regenerated both CSVs. Decisions are dated 2026-11-18 in `OPEN_QUESTIONS.md`.

@@ -1,0 +1,122 @@
+[
+ {
+  "id": "c1026783",
+  "belt": "Black 1",
+  "name": "ALPHA Frost",
+  "version": ""
+ },
+ {
+  "id": "3f73d2ce",
+  "belt": "Black 1",
+  "name": "ASSA Twin Maximum, Twin Pro, Twin v10, Twin 2, Twin Global",
+  "version": "barrel driver, 6 stacks with 5 side pins"
+ },
+ {
+  "id": "4abcb403",
+  "belt": "Black 1",
+  "name": "Fichet 450, 484",
+  "version": "false gates, 1 mastered lever"
+ },
+ {
+  "id": "7e967792",
+  "belt": "Black 1",
+  "name": "IKON WSW",
+  "version": "5 sliders"
+ },
+ {
+  "id": "0082fa4c",
+  "belt": "Black 1",
+  "name": "JPM Surf / Ruko Combi Plus",
+  "version": "6 pin with 5 side pins with 3 possible heights each"
+ },
+ {
+  "id": "71c7270b",
+  "belt": "Black 1",
+  "name": "MIWA U9",
+  "version": "8 unmastered elements, barred False gates (old shallow False gates counts as Red Belt)"
+ },
+ {
+  "id": "ae7d3780",
+  "belt": "Black 1",
+  "name": "Mottura Champions C43, Champions C43 Plus, Champions C44, Champions C48, Champions C9P",
+  "version": ""
+ },
+ {
+  "id": "63a9a2b1",
+  "belt": "Black 1",
+  "name": "Ruko Combi 2, Garant 10 / FAB Variant",
+  "version": "6 pin with 5 finger pins"
+ },
+ {
+  "id": "e4bb0668",
+  "belt": "Black 1",
+  "name": "UrbanAlps Stealth Key SK1",
+  "version": ""
+ },
+ {
+  "id": "8ea170d2",
+  "belt": "Black 2",
+  "name": "EVVA ICS",
+  "version": "0 (zero) mastered elements"
+ },
+ {
+  "id": "340154fa",
+  "belt": "Black 2",
+  "name": "Fichet 450, 484",
+  "version": "w/ False gates, 0 mastered levers"
+ },
+ {
+  "id": "c9494ee8",
+  "belt": "Black 2",
+  "name": "IKON WSW",
+  "version": "7 sliders, upgrade of WSW with 5 sliders"
+ },
+ {
+  "id": "10968d37",
+  "belt": "Black 2",
+  "name": "Kaba Quattro, experT",
+  "version": "21 or more pins"
+ },
+ {
+  "id": "dfa88b94",
+  "belt": "Black 2",
+  "name": "Kaba Star",
+  "version": "\u2265 5 rows, 21 or more pins"
+ },
+ {
+  "id": "284bf0b0",
+  "belt": "Black 2",
+  "name": "UrbanAlps Stealth Key SK2",
+  "version": ""
+ },
+ {
+  "id": "10ab07eb",
+  "belt": "Black 3",
+  "name": "Fichet 787",
+  "version": "no blocker"
+ },
+ {
+  "id": "91f40022",
+  "belt": "Black 3",
+  "name": "MIWA PR",
+  "version": "11 unmastered elements"
+ },
+ {
+  "id": "362d0dee",
+  "belt": "Black 4",
+  "name": "Chubb 6K174 Isolator",
+  "version": ""
+ },
+ {
+  "id": "e718b140",
+  "belt": "Black 5",
+  "name": "Western Electric 30B",
+  "version": ""
+ },
+ {
+  "id": "0b604114",
+  "belt": "Black 5",
+  "name": "Yuema 750 series / Forte Enigma",
+  "version": ""
+ }
+]

@@ -1,0 +1,86 @@
+[
+ {
+  "id": "b29a8b44",
+  "belt": "Red",
+  "name": "ABUS EC700, EC800",
+  "version": ""
+ },
+ {
+  "id": "3af2407a",
+  "belt": "Red",
+  "name": "BKS Janus",
+  "version": "< 13 pins"
+ },
+ {
+  "id": "937eb7a8",
+  "belt": "Red",
+  "name": "GOAL Z",
+  "version": "2 or more standard drivers"
+ },
+ {
+  "id": "eed91da5",
+  "belt": "Red",
+  "name": "Kaba 20 / MIWA JN / Kaba Star",
+  "version": "4 directions, < 15 pins"
+ },
+ {
+  "id": "cc8cfd45",
+  "belt": "Red",
+  "name": "MIWA/Anker 3800",
+  "version": ""
+ },
+ {
+  "id": "2d1adbaf",
+  "belt": "Red",
+  "name": "Maglok ",
+  "version": ""
+ },
+ {
+  "id": "696d5f2c",
+  "belt": "Red",
+  "name": "Mauer Crypto",
+  "version": ""
+ },
+ {
+  "id": "169b80e3",
+  "belt": "Red",
+  "name": "Mauer Praetor B (70079)",
+  "version": "11 lever"
+ },
+ {
+  "id": "9c5f4539",
+  "belt": "Red",
+  "name": "Picard Vigie / Heracles Pericles",
+  "version": "7 pins, euro profile"
+ },
+ {
+  "id": "9da7a5f2",
+  "belt": "Red",
+  "name": "Robur 2391 Safe Deposit Lock",
+  "version": "barrels \u2265 3 chambers with matched milling"
+ },
+ {
+  "id": "112d0034",
+  "belt": "Red",
+  "name": "Robur 2391 Safe Deposit Lock",
+  "version": "gins \u2265 3 chambers with matched milling"
+ },
+ {
+  "id": "4a7db3c6",
+  "belt": "Red",
+  "name": "Rosengrens 32A, 32A8",
+  "version": "thin round center posts, few or no False gates"
+ },
+ {
+  "id": "131732a0",
+  "belt": "Red",
+  "name": "Winkhaus X-Tra",
+  "version": "9-13 pins"
+ },
+ {
+  "id": "6708838f",
+  "belt": "Red",
+  "name": "Xylok ",
+  "version": ""
+ }
+]

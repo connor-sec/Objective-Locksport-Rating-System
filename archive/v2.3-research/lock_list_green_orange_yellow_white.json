@@ -1,0 +1,325 @@
+{
+ "Green": [
+  {
+   "id": "e8bc5023",
+   "name": "ABUS A90, C95",
+   "belt": "Green"
+  },
+  {
+   "id": "9da8ebe0",
+   "name": "ABUS Brady 71/40 LOTO (Lock Out Tag Out)",
+   "belt": "Green"
+  },
+  {
+   "id": "2484ce70",
+   "name": "ABUS EC 75/30",
+   "belt": "Green"
+  },
+  {
+   "id": "304df868",
+   "name": "ABUS W14",
+   "belt": "Green"
+  },
+  {
+   "id": "200605b9",
+   "name": "ACE Laminated padlock",
+   "belt": "Green"
+  },
+  {
+   "id": "6f954c60",
+   "name": "American Lock 700 / A700",
+   "belt": "Green"
+  },
+  {
+   "id": "135ef1c0",
+   "name": "BKS 88",
+   "belt": "Green"
+  },
+  {
+   "id": "14f021bb",
+   "name": "Burg W\u00e4chter Atlantic",
+   "belt": "Green"
+  },
+  {
+   "id": "bd9dc1e4",
+   "name": "Burg W\u00e4chter Karat",
+   "belt": "Green"
+  },
+  {
+   "id": "dd155241",
+   "name": "Burg W\u00e4chter Profi 116",
+   "belt": "Green"
+  },
+  {
+   "id": "73a718cb",
+   "name": "Corbin Russwin Master Ring",
+   "belt": "Green"
+  },
+  {
+   "id": "9bf13231",
+   "name": "ERA Invincible",
+   "belt": "Green"
+  },
+  {
+   "id": "cd0c2ff9",
+   "name": "FAB 200RS",
+   "belt": "Green"
+  },
+  {
+   "id": "e98b5ae7",
+   "name": "Federal Lock 6Y3110",
+   "belt": "Green"
+  },
+  {
+   "id": "07151e91",
+   "name": "GTV APS / EMR APS",
+   "belt": "Green"
+  },
+  {
+   "id": "3129ee7e",
+   "name": "Gege AP 1000 / Alfa \"AP 1000\"",
+   "belt": "Green"
+  },
+  {
+   "id": "3316c7d0",
+   "name": "Guett Dern ",
+   "belt": "Green"
+  },
+  {
+   "id": "b25e23fd",
+   "name": "IKON N1",
+   "belt": "Green"
+  },
+  {
+   "id": "9a972905",
+   "name": "IKON P031",
+   "belt": "Green"
+  },
+  {
+   "id": "95902951",
+   "name": "ISEO MC5",
+   "belt": "Green"
+  },
+  {
+   "id": "62f3dc5c",
+   "name": "Kale Kilit 164 CE",
+   "belt": "Green"
+  },
+  {
+   "id": "5f0834f5",
+   "name": "Lockwood 120/40",
+   "belt": "Green"
+  },
+  {
+   "id": "66f5175a",
+   "name": "Morgan Non British Standard",
+   "belt": "Green"
+  },
+  {
+   "id": "3700d537",
+   "name": "Mottura Champions C30, Champions C31, Champions C39",
+   "belt": "Green"
+  },
+  {
+   "id": "abf55188",
+   "name": "Mul-T-Lock 7X7",
+   "belt": "Green"
+  },
+  {
+   "id": "8ad36e8a",
+   "name": "PACLOCK 90A",
+   "belt": "Green"
+  },
+  {
+   "id": "31d68cd1",
+   "name": "PACLOCK 95G",
+   "belt": "Green"
+  },
+  {
+   "id": "736386f4",
+   "name": "Wilka 3600",
+   "belt": "Green"
+  },
+  {
+   "id": "7dd6dfc2",
+   "name": "Wilka PR100 Series, TH6, SI6",
+   "belt": "Green"
+  },
+  {
+   "id": "efca4bf9",
+   "name": "Yale 1000, 1500",
+   "belt": "Green"
+  }
+ ],
+ "Orange": [
+  {
+   "id": "632f4069",
+   "name": "ABUS 55/40",
+   "belt": "Orange"
+  },
+  {
+   "id": "afd3e51d",
+   "name": "ABUS C51",
+   "belt": "Orange"
+  },
+  {
+   "id": "e10b4a20",
+   "name": "ASSA H5, H7",
+   "belt": "Orange"
+  },
+  {
+   "id": "46ec197e",
+   "name": "BASI AS",
+   "belt": "Orange"
+  },
+  {
+   "id": "8ee515bb",
+   "name": "Burg W\u00e4chter Karat",
+   "belt": "Orange"
+  },
+  {
+   "id": "1a8afeac",
+   "name": "CES KB",
+   "belt": "Orange"
+  },
+  {
+   "id": "b7b0fdbd",
+   "name": "CISA 220/50",
+   "belt": "Orange"
+  },
+  {
+   "id": "b5e210ec",
+   "name": "FAB Control",
+   "belt": "Orange"
+  },
+  {
+   "id": "5802cfb9",
+   "name": "Fanal 5-pin padlock",
+   "belt": "Orange"
+  },
+  {
+   "id": "ed0e0d36",
+   "name": "GTV Padlock",
+   "belt": "Orange"
+  },
+  {
+   "id": "9bc8809e",
+   "name": "Kasp 160 series Diskus",
+   "belt": "Orange"
+  },
+  {
+   "id": "a5a164ad",
+   "name": "Lockwood 110/40",
+   "belt": "Orange"
+  },
+  {
+   "id": "b8e2aa32",
+   "name": "Lockwood 120/30",
+   "belt": "Orange"
+  },
+  {
+   "id": "380aeb89",
+   "name": "Mailboss \"12\" wafer mailbox camlock",
+   "belt": "Orange"
+  },
+  {
+   "id": "74f65a9c",
+   "name": "SIB ",
+   "belt": "Orange"
+  },
+  {
+   "id": "98a2ba2d",
+   "name": "Yale Y110 series brass padlock",
+   "belt": "Orange"
+  }
+ ],
+ "Yellow": [
+  {
+   "id": "ecb469c3",
+   "name": "ABUS 45/30, 45/35",
+   "belt": "Yellow"
+  },
+  {
+   "id": "693abee0",
+   "name": "ABUS 64Ti/30",
+   "belt": "Yellow"
+  },
+  {
+   "id": "1ce31c29",
+   "name": "ABUS 65/35",
+   "belt": "Yellow"
+  },
+  {
+   "id": "805fc883",
+   "name": "ABUS 84/35",
+   "belt": "Yellow"
+  },
+  {
+   "id": "a0d1bf97",
+   "name": "American Lock 5200",
+   "belt": "Yellow"
+  },
+  {
+   "id": "aa15b066",
+   "name": "BASI CO",
+   "belt": "Yellow"
+  },
+  {
+   "id": "4d7dd1a0",
+   "name": "Burg W\u00e4chter \"Alutitan\" 770 40",
+   "belt": "Yellow"
+  },
+  {
+   "id": "7f56acb9",
+   "name": "Burg W\u00e4chter \"Look\" 402 40",
+   "belt": "Yellow"
+  },
+  {
+   "id": "9a5b3f53",
+   "name": "Burg W\u00e4chter \"Yacht\" 460 Ni 40",
+   "belt": "Yellow"
+  },
+  {
+   "id": "ba5584ca",
+   "name": "Generic/Unknown 3 Lever Cabinet lock",
+   "belt": "Yellow"
+  },
+  {
+   "id": "8824c0e5",
+   "name": "Multi XL ",
+   "belt": "Yellow"
+  },
+  {
+   "id": "40f7d7c7",
+   "name": "Schlage Original Commercial/Residential",
+   "belt": "Yellow"
+  },
+  {
+   "id": "4b32e9dd",
+   "name": "Wolfdog ",
+   "belt": "Yellow"
+  }
+ ],
+ "White": [
+  {
+   "id": "5dc117cd",
+   "name": "Generic/Unknown 1 or 2 Lever Cabinet lock",
+   "belt": "White"
+  },
+  {
+   "id": "4bbeeb48",
+   "name": "Master Lock #7",
+   "belt": "White"
+  },
+  {
+   "id": "79adf554",
+   "name": "Master Lock #8",
+   "belt": "White"
+  },
+  {
+   "id": "2201a1b1",
+   "name": "Tri-Nine Brass Padlock",
+   "belt": "White"
+  }
+ ]
+}
