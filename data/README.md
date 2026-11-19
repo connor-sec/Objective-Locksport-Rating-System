@@ -11,4 +11,6 @@
 
 CSV columns: `lpu_id, belt, lock, rows, mastered, adjustments, blocker, bits, LDS, status, missing_input, sources`.
 
+One LPU row can be split when its models do not share a sourced count. The original id stays on the model the source actually counts. The other model gets that id plus a suffix, so the LPU row is still traceable. `1a7a23d4` is Abloy Disklock Pro (TOOOL, 11 discs, LDS 56). `1a7a23d4-novel` is Abloy Novel and is UNSCORED: Lockwiki says cylinders use 11 or 9 discs, and a gallery image is a 6-disc Novel.
+
 `lpu_snapshot.json` is a trimmed copy of the LPU belt-explorer `data.json` (Lockpickers-United/lpu-belt-explorer, `apps/web/src/data/data.json`, fetched 2026-11-10). It keeps only `id, belt, makeModels, version, lockingMechanisms, features, notes` for the 1,124 entries. The full file is 2.8 MB, sha256 `f40a21dfb705091bb8017d6b05d1d80cf3347446d2469e8095bd677e098bd11c`. The LPU repo is released under the Unlicense. To rescore against newer LPU data, download a new `data.json` and run `python3 src/olrs.py --data path/to/data.json`.

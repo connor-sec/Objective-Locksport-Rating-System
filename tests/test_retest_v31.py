@@ -19,10 +19,10 @@ def test_worksheet_arithmetic_and_current_top15():
     assert sum(sorted(scores, reverse=True)[:15]) == 622
     total, picked = retest_v31.top15_sum(retest_v31.load_scores(), retest_v31.load_snapshot())
     assert len(picked) == 15
-    assert total == 862
+    assert total == 903
     text = (ROOT / 'research' / 'v31_retest.md').read_text(encoding='utf-8')
     assert '622' in text
-    assert '862' in text
+    assert '903' in text
     assert 'f29a212f' in text
 
 

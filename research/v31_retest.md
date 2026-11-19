@@ -118,29 +118,29 @@ In the snapshot as Unranked, and not in the score files: `c1c7e9d2` (Unranked, c
 
 Section 4 says the 16 scored locks total 622 across a best 15, and that International Master (720) and Grandmaster (920) cannot be earned yet. The best 15 of those worksheet scores is **622**, which matches 622. 622 is below 920, so that claim was true of the worksheet set under the old threshold.
 
-v3.1 uses a fixed Grandmaster threshold of **760**, not 920. Exact SCORED locks now: **52**. Sum of every exact LDS: **1744**. Top 15 exact scores, max 2 per product line: **862**. Locks at 55+: **9**. Locks at 68+: **2**.
+v3.1 uses a fixed Grandmaster threshold of **760**, not 920. Exact SCORED locks now: **54**. Sum of every exact LDS: **1873**. Top 15 exact scores, max 2 per product line: **903**. Locks at 55+: **10**. Locks at 68+: **3**.
 
-The published top 15 is 862, which is above 760 and above 720. The point gates in the old title table that can be checked from scores — 3 locks at 55+, 1 lock at 68+, and a best-15 total — are met by the corpus. The claim that Grandmaster is unreachable on points does **not** hold under v3.1. Whether any one picker has the opens is not in this repo, so the "cannot be earned yet" sentence about people can't be tested.
+The published top 15 is 903, which is above 760 and above 720. The point gates in the old title table that can be checked from scores — 3 locks at 55+, 1 lock at 68+, and a best-15 total — are met by the corpus. The claim that Grandmaster is unreachable on points does **not** hold under v3.1. Whether any one picker has the opens is not in this repo, so the "cannot be earned yet" sentence about people can't be tested.
 
 Ranges are left out of the top 15, which is the rule `olrs.summary` uses. Counting a range at its lower bound would be a different rule and is not done here.
 
 The top 15, in order:
 
 - 82 — NATO Mersey (14 lever)
+- 78 — MIWA WR
 - 68 — Abloy Protec2
 - 62 — NATO Mersey (10 lever)
 - 62 — Australian Lock Co. BiLock (12 sliders, 0 mastered)
 - 62 — EVVA Dual (0 (zero) mastered elements)
 - 62 — EVVA 3KS / EVVA 3KS+ (false gates and no mastered sliders)
 - 57 — Fichet 450 / Fichet 484 (w/ False gates, 0 mastered levers)
-- 56 — Abloy Disklock Pro / Abloy Novel
+- 56 — Abloy Disklock Pro
 - 55 — ASSA Twin v10 (gin drivers, 6 stacks with 5 side pins)
 - 53 — Fichet 450 / Fichet 484 (false gates, 1 mastered lever)
 - 52 — Western Electric 30C
 - 52 — Tann (10 lever)
+- 51 — MIWA LB
 - 51 — ASSA dp2400 / ASSA dp10 / TrioVing System 10 / Ruko DP2 (6 pin 4 slider)
-- 46 — Abloy Disklock
-- 42 — DOM Diamant
 
 Section 4's catalogue sizes (pin 438, dimple 251, lever 109, slider 74, disc 37, wafer 24) are not the counts in this snapshot:
 
@@ -155,7 +155,7 @@ Section 4's catalogue sizes (pin 438, dimple 251, lever 109, slider 74, disc 37,
 | Wafer | 28 |
 | Pump/push | 43 |
 
-Wafer and disc are still the thin classes. The specific catalogue numbers do not hold. "Scoreable from published detail" was their browser census, not a list we can rerun. Current exact scores plus ranges are 64 locks, not their pin-80 / dimple-63 / lever-46 figures.
+Wafer and disc are still the thin classes. The specific catalogue numbers do not hold. "Scoreable from published detail" was their browser census, not a list we can rerun. Current exact scores plus ranges are 66 locks, not their pin-80 / dimple-63 / lever-46 figures.
 
 ## e. Addendum A-1 corrections
 
@@ -169,7 +169,7 @@ Wafer and disc are still the thin classes. The specific catalogue numbers do not
 | 5. UrbanAlps SK1/SK2 are high belt with almost no shape tags | holds | Features now: SK1 ['Partial gut']; SK2 ['Partial gut', 'Flickr Update']. Both UNSCORED — n (part count not stated) / UNSCORED — n (part count not stated). |
 | 5. Keep both Fichet 450 mastered variants | holds, with a rebased mechanism | 0 mastered `340154fa` is 57. 1 mastered `4abcb403` is 53. They are wafers, not the 8-lever sheet. |
 | 5. Do not give Fichet 787 a blocker against the version string "no blocker" | holds | `10ab07eb` is UNSCORED — per-row part counts / row relationship for multi-mechanism lock (Pump/push+Lever/sidebar). |
-| 5. Do not reserve headroom for Yuema 750 until it is coded | holds | `0b604114` is UNSCORED — n (part count not stated). It is not in the top 15. |
+| 5. Do not reserve headroom for Yuema 750 until it is coded | holds | `0b604114` is UNSCORED — shape of slider row not stated (2 rows of 6 sliders; video title on The Lock Sportscast ep. 79). No false-gate statement.. It is not in the top 15. |
 | 5. The second sample lock is Wilka PR100, not "Winkhaus-class" | holds | `7dd6dfc2` is Green and UNSCORED — n (part count not stated). |
 | 5. Pump/push count is 6, not 5 | changed | The snapshot lists Pump/push on 43 locks. |
 | 6. No rank yet for torpedo, Magic DOM, or trampoline | holds | Those strings are still in `UNRANKED` in `src/olrs.py`. |
@@ -181,7 +181,7 @@ Wafer and disc are still the thin classes. The specific catalogue numbers do not
 
 **Holds.** Protec2 is still 68. EVVA 3KS is still 62. Chubb 110 is still 26. ASSA 700 Red is still 24 and the Blue spool variant is still 14. BiLock 12 unmastered is still 62, now provisional. Black 4–5 still has no Active sidebar (0 of 13). Disc blocker system and Disc controller are still 3 each. Curtain is still 31 tags, Under Review is still 64, and the exact "Sprung sliders" tag is still 23. The curtain rule is still not in the formula. Fichet 787 still has no invented blocker. Yuema 750, Kaba Micro, and the Kaba range picks are still unscored.
 
-**Changed.** Mersey 14 is 82, not 72. Fichet 450 with 0 mastered is 57 on two wafer rows, not 52 on 8 levers plus a fence. Twin 6000 (barrel) is 40 on serrated side pins, not 55 on false-gated side pins. Abloy Classic is the range 22–46, not the check value 38. The best-15 point total is 862, which clears the fixed threshold 760, so Grandmaster is no longer out of reach on points. Black gating on this snapshot is 28/101, not 50% and not exactly 27%. Pump/push is 43 locks, not 6. Trap is unranked, not rank 6. Yellow/Orange/Green curtains are 11, not 12.
+**Changed.** Mersey 14 is 82, not 72. Fichet 450 with 0 mastered is 57 on two wafer rows, not 52 on 8 levers plus a fence. Twin 6000 (barrel) is 40 on serrated side pins, not 55 on false-gated side pins. Abloy Classic is the range 22–46, not the check value 38. The best-15 point total is 903, which clears the fixed threshold 760, so Grandmaster is no longer out of reach on points. Black gating on this snapshot is 28/101, not 50% and not exactly 27%. Pump/push is 43 locks, not 6. Trap is unranked, not rank 6. Yellow/Orange/Green curtains are 11, not 12.
 
 **Can't be tested.** The Kwikset/Schlage 5-pin sheet names a class, not a lock. Appendix D's 24% shape-term rate has no published tag list. The live-site total of 964 cannot be checked against this snapshot. Whether a person has earned a title cannot be checked: there is no picker log. The interactive-element bench test (28 versus 19) has no outcome in the repo.
 
@@ -192,8 +192,8 @@ Not fixed. Listed because the retest walked into them.
 1. **Merge is described and not implemented.** `RULES.md` R9 still records the disagreement: the README adds n for rows that can be held set, and `olrs.py` only multiplies. The worksheet pack's "holdable — merged" sheets are one row in v3.1 where they are scored at all. No score was edited to pick a side.
 2. **Appendix D's all-Black sidebar rate is 27%; this snapshot is 28/101.** Per-band rates round to the same figures D printed. One lock, or a tag we are not counting, separates them.
 3. **Appendix D says 12 of 31 curtain locks are Yellow, Orange or Green. This snapshot has 11.** The belt list in D.3 does not add to 12 from the belts it names (Yellow 3, Orange 3, Green 5).
-4. **`data/blackbelt_part_counts.csv` says the Western Electric 30C would be 53 if the lever-freeze is a blocker. The score is 52.** The lock is one of the 31 curtain locks and is SCORED at 52. The curtain tag is not what moves it.
-5. **ASSA Twin v10 finger pins are scored as sliders.** That disagreement is older than this retest and is still in `RULES.md` R19. The Twin 6000 sheet is the barrel row, not the v10 row.
+4. **`data/blackbelt_part_counts.csv` used to say the Western Electric 30C would be 53 if the lever-freeze is a blocker. The score is 52, and 3.2.0 corrected the note.** The lock is one of the 31 curtain locks and is SCORED at 52. The curtain tag is not what moves it.
+5. **ASSA Twin v10 finger pins are scored as sliders (55).** R27 (2026-11-19) ranks rotating finger pins the same way, provisional. The rotating Black rows are still UNSCORED because a gate shape or another input is missing. The Twin 6000 sheet is the barrel row, not the v10 row.
 6. **8-slider BiLock rows are one row.** The 12-slider sheet is 2×6 because Lockwiki says so. Nothing in the repo says the 8-slider locks are two sidebars, so they were not split. This retest does not change them.
 7. **Kaba 8 still has a combined "2 row and 3 row" entry** (`5c2f5101`) beside a separate 3-row entry. Addendum A-1.2 is still true of the combined row.
 

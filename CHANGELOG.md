@@ -4,10 +4,23 @@ All score changes are listed as old → new. Summary lines use the same rules ea
 
 From 3.0.0 onward the version numbers are semantic versions. A rule change is a minor version. A data correction is a patch. The v1, v2, and v3 headings below are the pre-semver series.
 
+## 3.2.0: 2026-11-19, rotating finger pins
+
+Approved by Connor. A rule change, so the minor version moves 3.1.0 → 3.2.0.
+
+1. **R27.** A rotating finger pin is a slider, same as Twin v10's non-rotating finger pins, and a score that uses the rule is provisional. A false gate is rank 6. If the gate shape or any other input is missing, the lock stays UNSCORED. None of the Black rotating-finger rows had every other input, so no new score. Twin v10 stays 55.
+2. **Disklock split (data).** `1a7a23d4` is Abloy Disklock Pro only and stays 56. `1a7a23d4-novel` is Abloy Novel, UNSCORED: Lockwiki says 11 or 9 discs, and a gallery image is a 6-disc Novel.
+3. **Western Electric 30C note (data).** `data/blackbelt_part_counts.csv` now says the score is 52. It used to say 53.
+4. **Recorded, not applied as scores.** MIWA PR stays UNSCORED (a video title is not a source). Kromer Protector paired wafers stay UNSCORED. Anti-picking pins stay unranked. Stealth Key SK1/SK2, BiLock Exclusive, WEST 941, and Opnus Memolis stay UNSCORED.
+
+No earlier LDS moved. Top 15 stays 903. Grandmaster threshold 760 stays reached.
+
 ## Unreleased
 
 - Docs only: added `archive/v2.3-research/`, the historical v2.3-era author research (worksheets, censuses, lock lists). Not current rules. No score changes.
 - Research: `research/v31_retest.md` retests those v2.3 claims against the v3.1 scores. No score changes. `src/retest_v31.py` regenerates the report.
+- Black-belt audit: `research/audit_black.md`. No score changed in the first pass. Western Electric 30C `lpu_only` cleared because the Blaze teardown already states n, the false gate, and the lever-freeze.
+- Black deep search of the 37 locks with no part count. MIWA LB scores 51 (13 sliders, false-gate groove). MIWA WR scores 78 provisional (2 rows of 8 sprung sliders). Top 15 goes from 862 to 903. No other score moved.
 
 ## 3.1.0: 2026-11-18, four rule decisions
 

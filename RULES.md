@@ -89,9 +89,13 @@ Adjustments change the rank (or, for R18, the kind and s) before R8 runs. In `da
 
 **DISAGREEMENT (which strings count).** The README list is: torpedo, shark-fin, Magic DOM, interlocking, tree and tapered drivers, trampoline, mushroom, bottlenose, forked, graduated spools, rotating gated or finger pins, sprung sliders, opposing overset, pyramid, trap elements, butterfly and profile discs, active elements.
 
-The scorer's `UNRANKED` list also matches these strings, which the README does not name: recessed, anti-bump pin, as pins, pfaffenhain, dom torpedos, trap pin. It matches `shark fin` with a space, not the hyphenated `shark-fin`. It matches `finger pin` and `fingerpin` even when the word "rotating" is absent.
+The scorer's `UNRANKED` list also matches these strings, which the README does not name: recessed, anti-bump pin, as pins, pfaffenhain, dom torpedos, trap pin. It matches `shark fin` with a space, not the hyphenated `shark-fin`. It matches `finger pin` and `fingerpin` even when the word "rotating" is absent. R27 overrides that token: those pins are sliders, not an unranked shape.
 
-**DISAGREEMENT (finger pins).** The README puts finger pins in the unranked list. CHANGELOG v3 and the scorer score ASSA Twin v10's non-rotating finger pins as false-gated sliders (LDS 55). The code note says they are treated as sliders, the same policy as other sidepins (R4). This spec does not pick a side. The published score is the one in the CSV.
+**R27. Rotating finger pins. Resolved 2026-11-19, approved by Connor.** A rotating finger pin is a slider, the same treatment already used for ASSA Twin v10's non-rotating finger pins. The rank is the slider gate rank: a stated false gate is rank 6. A score that uses this rule is `provisional=yes`. If the gate shape is not stated, or any other input is not sourced, the lock stays UNSCORED and the missing input is named. Rotating gated pins (Medeco) are not this rule. Anti-picking pins stay outside the rank table.
+
+On 2026-11-19 the Black rows that name rotating finger pins (ASSA Twin Combi, Ruko Combi, IKON SK6) did not have every other input. Twin Combi's finger pins are serrated, which is not a slider rank. The gin-driver Twin Combi row has no pin count. IKON SK6's drivers are tapered, which stays unranked, and the published counts conflict. None of them received a score. Twin v10 stays 55 and is not marked provisional. That score predates R27.
+
+**Finger pins, resolved.** The README list put finger pins with the unranked shapes. R27 picks the slider side. The other strings in that disagreement are unchanged.
 
 **R20. Other reasons a row is UNSCORED.** Any one of these is enough. The score file names one missing input.
 

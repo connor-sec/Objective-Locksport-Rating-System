@@ -189,7 +189,7 @@ OV = {
  '735439dd': lambda L: from_bounds([[(9,'disc',7)],[(11,'disc',7)]],'9 or 11 disc false gate','0 (none stated)','disc floor 6; disc-blocking +1 -> 7',True,
      L+'; https://www.assaabloy.com/nz/en/solutions/products/keying-systems-and-cylinders/keying-platforms/abloy-protec ("9 or 11 Disc")', 'bounded disc count, both ends scored'),
  '1a7a23d4': lambda L: S([(11,'disc',6)],'11 disc false gate','0 (none stated)','disc floor 6',True,
-     L+' (False gates, Disc controller); n=11 (9 code + 2 zero discs) for Disklock Pro: '+TOOOL2, 'Novel (padlock) disc count not separately sourced; Disklock Pro figure used'),
+     L+' (False gates, Disc controller); n=11 (9 code + 2 zero discs) for Disklock Pro: '+TOOOL2),
  '87eaa964': lambda L: S([(11,'disc',6)],'11 disc false gate','0 (none stated)','disc floor 6',False, L+' (False gates); n=11: '+TOOOL2),
  'fc627b17': lambda L: from_bounds([[(9,'disc',6)],[(11,'disc',6)]],'9 or 11 disc false gate','0 (none stated)','disc floor 6',False,
      L+'; '+TOOOL2+'; https://www.lockwiki.com/index.php/Abloy_Exec', 'bounded disc count, both ends scored'),
@@ -231,8 +231,10 @@ NOTES = {'68b5a797':'(spec reference Kaba Penta n=17 -> 39 lies in this range bu
 _OPEN_COUNT=re.compile(r'[<>≥≤]|\bor more\b|\bor fewer\b|\bup to\b|\d+\+|\busually\b', re.I)
 _BOUND_N=re.compile(r'(\d+)\s*(?:-|–|to|or)\s*(\d+)\s*(pins?|pin stacks|stacks|levers?|sliders?|discs?|wafers?)', re.I)
 _BOUND_M=re.compile(r'(\d+)\s*(?:-|–|to)\s*(\d+)\s*mastered', re.I)
-NOT_LPU_ONLY={'c800618f','c7d2eca1','2ae1e0b8','8ad36e8a','fb5a9eb7','85d93eb1','ef4e0295','f7452b9f'}
-PROVISIONAL_IDS={'533c7408','1e197456'}
+NOT_LPU_ONLY={'c800618f','c7d2eca1','2ae1e0b8','8ad36e8a','fb5a9eb7','85d93eb1','ef4e0295','f7452b9f',
+ '5a4310d5',  # 30C: n, false gate, and lever-freeze are all in the Blaze teardown
+ 'a2bd7f1e','ccdbffbf'}  # MIWA LB and WR: count and false-gate groove are in the MIWA catalogues
+PROVISIONAL_IDS={'533c7408','1e197456','ccdbffbf'}  # WR tumblers are sprung (catalogue: tumbler springs)
 def _sprung(x):
     t=(' '.join([x.get('version') or '']+list(x.get('features') or [])+[x.get('notes') or ''])).lower().replace('unsprung slider','')
     return 'sprung slider' in t
@@ -353,7 +355,7 @@ V3 = {
      L+' (gin drivers, undercut milling, 6 stacks, 5 side pins); side pins serrated: '+TWIN6),
  'c8694f3a': lambda L: S([(6,'pin',5),(5,'slider',6)],'6 pin gin+undercut milling x 5 finger pin (slider) false gate','0 (none stated)','none',False,
      L+' (gin drivers, undercut milling, 6 stacks, 5 side pins); finger pins with false gates above and below true gate: '+LW2+'ASSA_Twin_V-10',
-     'non-rotating finger pins treated as sliders (same policy as other sidepins)'),
+     'non-rotating finger pins treated as sliders. R27 (2026-11-19) uses the same treatment for rotating finger pins and marks those scores provisional. This row predates R27 and stays 55.'),
  '340154fa': lambda L: S([(5,'wafer',6),(5,'wafer',6)],'5 wafer false gate x 5 wafer false gate (2 sidebars)','0','none',False,
      L+' (False gates, 0 mastered); 2x5 wafers, 2 sidebars, no fence blocker documented: '+FICH),
  '4abcb403': lambda L: S([(4,'wafer',6),(5,'wafer',6)],'4 wafer false gate x 5 wafer false gate (10 - 1 mastered)','1','none',False,
@@ -401,6 +403,91 @@ V3 = {
 }
 OV.update(V3)
 NOTES.pop('ab1e901f',None)
+# Black-belt deep search (2026-11-19). Counts below are published. A missing shape, an open end, or a conflict stays unscored.
+MIWA_LB='https://online.flipbuilder.com/bnqk/lhtg/files/basic-html/page72.html'
+MIWA_WR=('https://www.miwa-lock.co.jp/miwa_smartphone/tec/products/webcatalog.html/search/displayimage'
+    '?download_name=WR%E3%82%B7%E3%83%AA%E3%83%B3%E3%82%BF%E3%82%99%E3%83%BC202504.pdf'
+    '&f=%2F2025-04-01%2Fbc8416c39192ec5f28b67cca196a70ecc5b1105b.pdf')
+BLACK_DEEP = {
+ 'a2bd7f1e': lambda L: S([(13,'slider',6)],'13 slider false gate','0 (none stated)','none',False,
+     MIWA_LB+' (MIWA catalogue p72: 13 columns, 13 tumblers; grooved anti-pick tumblers, true notch hard to distinguish; two locking bars)'),
+ 'ccdbffbf': lambda L: S([(8,'slider',6),(8,'slider',6)],'8 slider false gate x 8 slider false gate','0 (none stated)',
+     'sprung slider ranked by gate shape (provisional)',False,
+     MIWA_WR+' (MIWA WR catalogue: 8 columns x 2 rows = 16 tumblers; anti-pick groove drawn apart from the notch; tumbler springs; two locking bars)',
+     'PROVISIONAL. Two rows multiplied. Sprung, ranked by the gate groove.'),
+ '00cf7717': lambda L: U('pin/dimple shape not stated (n=12 in 3 rows; Sargent Keso F1 catalogue). No driver shape.',
+     'https://zensupply.com/content/sargent/sargent_keso_f1_key_system_catalog.pdf'),
+ '33056c0f': lambda L: U('shape of pump row not stated (n=6 round tumblers; TOOOL F3D). "Round" is not a rank.',
+     'https://toool.nl/images/f/fe/The_Fichet_F3D_High_Security_Lock_Mechanism.pdf'),
+ 'c0af45f4': lambda L: U('shape of pump row not stated (n=6 round tumblers; TOOOL F3D). Indoor and outside are not given separate shapes.',
+     'https://toool.nl/images/f/fe/The_Fichet_F3D_High_Security_Lock_Mechanism.pdf'),
+ '362d0dee': lambda L: U('shape of lever row not stated (n=8, forum "8 gorges"). No false-gate statement for this lock.',
+     'https://forum.serrurerie.info/les-coffres-forts/coffre-fort-chubb/30/'),
+ '7ea33803': lambda L: U('pin/dimple shape not stated (n=18 pin tumblers; dealer states Q-18 is the 18-tumbler predecessor of F-22). Anti-pick pins are not a rank. Direction count on the same page conflicts (4 and 5).',
+     'https://mazken.jp/mazken/goods/shibutani/q_18.htm'),
+ '234a8ca8': lambda L: U('n: sources conflict (dealer and locksmith pages: 5 directions, 22 pin tumblers; one gut write-up: 4 directions, 18 pins populated). Anti-pick pins are not a rank.',
+     'https://mazken.jp/mazken/goods/shibutani/index.htm'),
+ '78336fc0': lambda L: U('pin/dimple shape not stated (n=5 for the door/deadbolt; Bowley Kickstarter. The 9-pin figure is the later padlock core, a different product).',
+     'https://www.kickstarter.com/projects/2136537678/bowley-lock-company-inc-high-security-padlock-mode'),
+ '3c73c705': lambda L: U('n: sources conflict (Lockwiki teardown: 9 keypins in 2 rows; DOM brochure: 10 pin tumblers plus 1 locking-shaft tumbler, 11 active). Shark-fin and torpedo keypins are not in the rank table.',
+     'https://www.dom-security.com/uk/en/-/media/DOM/DOM-Global/Files/DOM-ix-TwinStar/broschure_TwinStar_EN.pdf'),
+ '23437955': lambda L: U('pin/dimple shape not stated (n=20, 3 directions; WEST 917 manufacturer page). Anti-picking pins are not a rank.',
+     'https://west-lock.co.jp/products/dimplecylinder/dimple_cylinder_917'),
+ 'ca6c2e4c': lambda L: U('n: sources conflict (WEST 941 product page: 32 pins in 5 directions; WEST news page: up to 32 pins). Anti-picking pins are not a rank. Open-ended end is not scored.',
+     'https://west-lock.co.jp/products/dimplecylinder/dimple_cylinder_941'),
+ 'e8c7dd5b': lambda L: U('shape not in rank table: torpedo keypins (n=15, 3 rows; Hori: the 14-million differs are the 15-pin case). "Special pins" are not a rank. T-spool is the LPU version, not a non-LPU shape source.',
+     'https://hori-locks.co.jp/products/products_cylinder.html'),
+ '051aa1ac': lambda L: U('pin/dimple shape not stated (n=23; gut write-up: "23 pins, all security key pins, all security drivers"). "Security" is not a rank. Row count not stated.',
+     'https://www.reddit.com/r/lockpicking/comments/1m3mdus/gsk_x24_picked/'),
+ '3ca098da': lambda L: U('n (open-ended: GOAL catalogue, up to 24 pins, up to 5 depths, 3 directions). Anti-picking upper pins are not a rank.',
+     'http://www.goal-lock.com/wp/wp-content/uploads/2019/10/GA-28_P.37-GVcylinder.pdf'),
+ '6c0ec943': lambda L: U('shape of lever row not stated (n=14 levers, 12 rekeyable; Lockwiki). The article text does not say false gates.',
+     'https://www.lockwiki.com/index.php/Opnus_Memolis'),
+ 'e151c916': lambda L: U('shape of lever row not stated (n=14; pick write-up title "14 levers"). No false-gate sentence for the MMXII. Memolis is a different LPU row.',
+     'https://www.reddit.com/r/lockpicking/comments/13hzx4j/opnus_mmxii_picked_14_levers_of_hell/'),
+ '0b604114': lambda L: U('shape of slider row not stated (2 rows of 6 sliders; video title on The Lock Sportscast ep. 79). No false-gate statement.',
+     'https://www.thelocksportscast.com/79'),
+ '2181e10d': lambda L: U('n: sources conflict (Science Museum: one Invincible with the keyway cut in eight levers; another Invincible is a six-lever double-bolt). Neither object is identified as this single-bitted row, and neither states false gates.',
+     'https://collection.sciencemuseumgroup.org.uk/objects/co50270/chatwood-invincible-patent-pivoted-stump-safe-lock'),
+ 'f87db705': lambda L: U('wafer pair interaction not in rank table (gut write-up: 16 independent wafer elements, 12 in left/right pairs, plus two curtains, in a 12-high stack). Not scored.',
+     'https://www.reddit.com/r/lockpicking/comments/1bjsv6l/kromer_protector_bp55k_pick_gut/'),
+ '6d2555aa': lambda L: U('n: sources conflict (Lockwiki: 12 sliders; Australian Lock Company: a 14th and a 15th element added to the 16.8-million-combination BiLock). The extra elements are not stated as sliders in the two rows.',
+     'https://www.australianlock.com.au/bilock_exclusive'),
+ 'c1026783': lambda L: U('n (open-ended, and the bounds conflict: locksmith pages "up to 19 pins"; ALPHA page for the Forst cylinder "up to 22 pins"). Anti-picking pins are not a rank.',
+     'https://www.kk-alpha.com/lock/security/'),
+}
+OV.update(BLACK_DEEP)
+# R27 (2026-11-19): rotating finger pins are sliders. Score only when every other input is sourced.
+TWIN_COMBI='https://web.archive.org/web/20250815130350/https://lockwiki.com/index.php/ASSA_Twin_Combi'
+TOOOL_CUT='https://toool.nl/images/f/f9/Cutaway1.pdf'
+R27 = {
+ '7168d463': lambda L: U('shape of slider row not stated (R27). Lockwiki: 6 pin-tumblers, spool drivers and counter-milling, and 5 rotating finger pins. The finger pins are serrated, not false-gated. Serrations are not a slider rank.',
+     TWIN_COMBI),
+ '63a9a2b1': lambda L: U('shape of slider row not stated (R27). LPU version: 6 pins and 5 finger pins, barrel drivers, serrated/threaded milling. No source states a false gate on these finger pins. The Twin Combi Lockwiki count was not copied onto this row.',
+     L),
+ '108549ba': lambda L: U('shape not in rank table: tapered drivers. R27 would rank the finger pins as sliders. Counts conflict: LPU version is 6 pins and 5 finger pins; the TOOOL wave-type SK6 cutaway is 5 pin pairs and 4 finger pins with false grooves. Not scored.',
+     L+'; '+TOOOL_CUT),
+ 'fb51b475': lambda L: U('n (pin count and finger-pin count not stated). R27 would rank the rotating finger pins as sliders. The version only says gin drivers. The Twin Combi 6+5 figure is the spool Combi, not this gin row.',
+     L),
+}
+OV.update(R27)
+
+def append_disklock_novel(rows):
+    """Split LPU 1a7a23d4. Pro keeps the teardown score. Novel is its own row."""
+    out=[]
+    for r in rows:
+        if r['lpu_id']!='1a7a23d4':
+            out.append(r); continue
+        pro=dict(r)
+        pro['lock']='Abloy Disklock Pro'
+        out.append(pro)
+        out.append(dict(lpu_id='1a7a23d4-novel', belt=r['belt'], lock='Abloy Novel',
+            rows='', mastered='', adjustments='', blocker='n', bits='', LDS='', LDS_low='', LDS_high='',
+            status='UNSCORED',
+            missing_input='n: sources conflict (Lockwiki: Novel cylinders use 11 or 9 discs; a gallery image is a 6-disc Novel). Padlocks on the same name do not use the disc controller. No single count. Not scored.',
+            sources='https://www.lockwiki.com/index.php/Abloy_Novel',
+            lpu_only='no', provisional='no'))
+    return out
 
 # ---------------- main ----------------
 ORDER={'Black 5':0,'Black 4':1,'Black 3':2,'Black 2':3,'Black 1':4,'Red':5,'Brown':6,'Purple':7,'Blue':8,'Green':9,'Orange':10,'Yellow':11,'White':12}
@@ -550,7 +637,7 @@ def main():
     br=[x for x in d if x['belt'].startswith('Black') or x['belt']=='Red']
     ot=[x for x in d if x['belt'] in ORDER and x not in br]
     for E in (br,ot): E.sort(key=lambda x:(ORDER[x['belt']],name(x).lower()))
-    A=build(br); B=build(ot)
+    A=append_disklock_novel(build(br)); B=build(ot)
     os.makedirs(a.out,exist_ok=True)
     write(os.path.join(a.out,'olrs_scores.csv'),A); write(os.path.join(a.out,'olrs_scores_other_belts.csv'),B)
     lines,top=summary(A,B,br)
