@@ -29,6 +29,26 @@ FOUND = {
 }
 
 
+# The 37 Black locks whose blocker was "n (part count not stated)" at the start of the deep search.
+NOCOUNT = [
+    '00cf7717','33056c0f','3c73c705','78336fc0','7ea33803','a2bd7f1e','c1026783','ccdbffbf',
+    'd54a6b5f','db63c882','e4bb0668','f048719a','f0e31f32','f1857cef','12846cc6','23437955',
+    '234a8ca8','284bf0b0','5cba063b','6d2555aa','e8c7dd5b','051aa1ac','3b374cfc','3ca098da',
+    'c6a14e93','ca6c2e4c','d6e6039e','2db935ea','362d0dee','6c0ec943','e151c916','0b604114',
+    '2181e10d','50a463eb','c0af45f4','e718b140','f87db705',
+]
+
+
+def ledger_notes():
+    notes = {}
+    path = os.path.join(ROOT, 'data', 'inputs.csv')
+    with open(path, newline='', encoding='utf-8') as f:
+        for row in csv.DictReader(f):
+            if row['lpu_id'] in NOCOUNT and row['lpu_id'] not in notes:
+                notes[row['lpu_id']] = row['source_quote_or_locator']
+    return notes
+
+
 def load():
     scores = {}
     for name in ('olrs_scores.csv', 'olrs_scores_other_belts.csv'):
@@ -57,6 +77,8 @@ def build_report():
     black.sort(key=lambda e: (e['belt'], name_of(e).lower()))
     if len(black) != 101:
         raise SystemExit(f'expected 101 Black locks, found {len(black)}')
+    if len(NOCOUNT) != 37 or len(set(NOCOUNT)) != 37:
+        raise SystemExit('the deep-search list must be the 37 no-count locks')
     lines = []
     a = lines.append
     a('# Black-belt audit (v3.1)')
@@ -75,11 +97,44 @@ def build_report():
     a(f"| SCORED_RANGE | 5 | {counts['SCORED_RANGE']} |")
     a(f"| UNSCORED | 79 | {counts['UNSCORED']} |")
     a(f"| lpu_only on a scored or ranged row | 21 | {lpu_yes} |")
-    a('| Newly scored | — | 0 |')
-    a('| Score that moved | — | none |')
-    a('| Top 15 / threshold 760 | 862, reached | unchanged |')
+    a('| Newly scored in the first pass | — | 0 |')
+    a('| Score that moved in the first pass | — | none |')
+    a('| Top 15 / threshold 760, first pass | 862, reached | unchanged |')
     a('')
-    a('The one correction is Western Electric 30C (`5a4310d5`). Its n, false gate, and lever-freeze are all in the Matt Blaze teardown already cited. `lpu_only` was yes and is now no. The LDS stays 52.')
+    a('The one correction in the first pass is Western Electric 30C (`5a4310d5`). Its n, false gate, and lever-freeze are all in the Matt Blaze teardown already cited. `lpu_only` was yes and is now no. The LDS stays 52.')
+    a('')
+    deep_scored = sum(1 for i in NOCOUNT if scores[i]['status']=='SCORED')
+    deep_range = sum(1 for i in NOCOUNT if scores[i]['status']=='SCORED_RANGE')
+    deep_un = sum(1 for i in NOCOUNT if scores[i]['status']=='UNSCORED')
+    a('## Deep search: 37 no-count locks')
+    a('')
+    a('Second pass, same branch. Each of the 37 locks whose blocker was `n (part count not stated)` was searched by its names: manufacturer pages and catalogues, patents, Lockwiki, teardown write-ups, and supplier listings. A count from a related model was not copied across. A video title counted only when the title or the write-up stated the number.')
+    a('')
+    a('| | Before this search | After |')
+    a('|---|---:|---:|')
+    a(f"| SCORED (all Black) | 17 | {counts['SCORED']} |")
+    a(f"| SCORED_RANGE (all Black) | 5 | {counts['SCORED_RANGE']} |")
+    a(f"| UNSCORED (all Black) | 79 | {counts['UNSCORED']} |")
+    a(f"| of these 37, now SCORED | 0 | {deep_scored} |")
+    a(f"| of these 37, now SCORED_RANGE | 0 | {deep_range} |")
+    a(f"| of these 37, still UNSCORED | 37 | {deep_un} |")
+    a(f"| lpu_only on a scored or ranged Black row | 20 | {lpu_yes} |")
+    a('| Top 15 / threshold 760 | 862, reached | 903, reached |')
+    a('')
+    a('Two scores are new. MIWA LB (`a2bd7f1e`) is 51. MIWA WR (`ccdbffbf`) is 78, provisional, because the catalogue says the tumblers are sprung. Both use the manufacturer count and a false-gate groove, so `lpu_only` is no. No earlier Black score moved. The top 15 goes from 862 to 903. WR (78) and LB (51) enter. Abloy Disklock (46) and DOM Diamant (42) leave the cut. Their scores did not change. The threshold of 760 was already reached.')
+    a('')
+    a('| id | Name | Old | New | What was searched, and what it said |')
+    a('|---|---|---|---|---|')
+    notes = ledger_notes()
+    for i in NOCOUNT:
+        e = snap[i]
+        row = scores[i]
+        old = 'UNSCORED'
+        new = show(row)
+        note = notes.get(i, row['missing_input'] or row['sources'])
+        note = note.replace('|', '/')
+        a(f"| `{i}` | {name_of(e)} | {old} | {new} | {note} |")
+    a('')
     a('')
     a('## Per lock')
     a('')
@@ -92,6 +147,10 @@ def build_report():
             change = 'lpu_only yes → no. ' + note
         elif note:
             change = 'Still ' + row['status'] + '. ' + note
+        elif e['id'] == 'a2bd7f1e':
+            change = 'UNSCORED -> 51. MIWA catalogue: 13 tumblers; grooved anti-pick tumblers vs the true notch.'
+        elif e['id'] == 'ccdbffbf':
+            change = 'UNSCORED -> 78 provisional. MIWA WR catalogue: 8 columns x 2 rows, sprung, anti-pick groove apart from the notch.'
         elif row['status'] == 'UNSCORED':
             change = 'No change. Missing: ' + row['missing_input']
         else:
@@ -101,7 +160,7 @@ def build_report():
     a('')
     a('## Rule check on the scored Black rows')
     a('')
-    a('Blocked rows (Mersey 10, Mersey 14, Protec, Protec2, Disklock Pro, Chubb Definitive, 30C) each cite a tag or a teardown for the ×4, not a brand inference. Multi-row scores (Twin 6000, Twin v10, Fichet, BiLock, 3KS, Dual) are multiplied, which is what the scorer does. Ranges (Protec, Exec, Sentry, BiLock mastered, Dual 1–4) use both stated ends and publish the lower LDS. Provisional is only on the sprung-slider rows. No scored Black lock was merged as two rows; where a lock is one row, that is how the input was entered.')
+    a('Blocked rows (Mersey 10, Mersey 14, Protec, Protec2, Disklock Pro, Chubb Definitive, 30C) each cite a tag or a teardown for the ×4, not a brand inference. Multi-row scores (Twin 6000, Twin v10, Fichet, BiLock, 3KS, Dual, MIWA WR) are multiplied, which is what the scorer does. MIWA LB is one row of 13: the catalogue gives 13 tumblers and two locking bars, not two tumbler rows. Ranges (Protec, Exec, Sentry, BiLock mastered, Dual 1–4) use both stated ends and publish the lower LDS. Provisional is only on the sprung-slider rows, which now includes WR. No scored Black lock was merged as two rows.')
     a('')
     a('## Still UNSCORED, by the missing input')
     a('')
@@ -136,6 +195,11 @@ def build_report():
     a('3. **Kromer Protector wafers.** A gut description counts 16 wafer elements in pairs, plus curtains. Pair interaction is not a rank in the table, so no score was forced.')
     a('4. **Disklock Pro / Novel.** The 11-disc figure is the Disklock Pro teardown. The Novel padlock on the same LPU row is not separately counted. Left as already noted, not split.')
     a('5. **Western Electric 30C arithmetic in `blackbelt_part_counts.csv`.** That note says 53 with the lever-freeze. The score is 52. The note was not edited.')
+    a('6. **Anti-picking pins.** WEST 917, Clavis, Hori, GOAL Grand V, ALPHA Forst, GSK and Keso now have a published count (or an open end) and still no spool, serrated, T-pin, or standard driver in the source. Anti-picking was not treated as a rank.')
+    a('7. **Stealth Key SK1 / SK2.** The flyer and KoksaWiki give 14 discs with true and false gates for the Stealth Key cylinder. A picker says generation 2 has two fewer levers and does not give the number. Neither LPU row is named in those sources, so neither was scored.')
+    a('8. **BiLock Exclusive.** Lockwiki says 12 sliders. The manufacturer adds a 14th and a 15th element and does not say those elements are sliders in the two rows. Not split and not scored.')
+    a('9. **WEST 941.** The product page says 32 pins. The news page says up to 32. The open end is not scored, and the two figures are recorded as a conflict.')
+    a('10. **Opnus false-gate filename.** A Lockwiki file is named "Opnus Memolis false gates". The article text does not say the levers have false gates, so the 14 levers stay unscored.')
     a('')
     return '\n'.join(lines) + '\n'
 

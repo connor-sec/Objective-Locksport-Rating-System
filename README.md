@@ -12,13 +12,13 @@ Current version: **3.1.0** (decisions 2026-11-18). 3.0.0 was the audit package o
 
 | | |
 |---|---|
-| Black + Red belt locks (175 LPU entries) | **24 SCORED / 6 SCORED_RANGE / 145 UNSCORED** |
-| SCORED at LDS 55+ / 68+ | **9 / 2** (exact scores only; a range is not in this count) |
-| Sum of top 15 SCORED (max 2 per product line) | **862** |
+| Black + Red belt locks (175 LPU entries) | **26 SCORED / 6 SCORED_RANGE / 143 UNSCORED** |
+| SCORED at LDS 55+ / 68+ | **10 / 3** (exact scores only; a range is not in this count) |
+| Sum of top 15 SCORED (max 2 per product line) | **903** |
 | Grandmaster threshold | **760** (fixed, revisable). Reached. |
 | Other belts (687 entries) | **28 SCORED / 6 SCORED_RANGE / 653 UNSCORED** |
 
-The top 15 exact scores are NATO Mersey 14 (82), Abloy Protec2 (68), NATO Mersey 10 (62), BiLock 12 unmastered (62), EVVA Dual 0-mastered (62), EVVA 3KS (62), Fichet 450 0-mastered (57), Abloy Disklock Pro (56), ASSA Twin v10 (55), Fichet 450 1-mastered (53), Western Electric 30C (52), Tann 10-lever (52), ASSA dp2400 (51), Abloy Disklock (46), DOM Diamant (42).
+The top 15 exact scores are NATO Mersey 14 (82), MIWA WR (78), Abloy Protec2 (68), NATO Mersey 10 (62), BiLock 12 unmastered (62), EVVA Dual 0-mastered (62), EVVA 3KS (62), Fichet 450 0-mastered (57), Abloy Disklock Pro (56), ASSA Twin v10 (55), Fichet 450 1-mastered (53), Western Electric 30C (52), Tann 10-lever (52), MIWA LB (51), ASSA dp2400 (51).
 
 ## Repository layout
 

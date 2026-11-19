@@ -22,4 +22,10 @@ def test_all_black_locks_are_listed_and_30c_flag_only():
     assert set(ids) == {e['id'] for e in black}
     assert scores['5a4310d5']['lpu_only'] == 'no'
     assert scores['5a4310d5']['LDS'] == '52'
-    assert 'Score that moved | — | none |' in text
+    assert scores['a2bd7f1e']['LDS'] == '51'
+    assert scores['a2bd7f1e']['lpu_only'] == 'no'
+    assert scores['ccdbffbf']['LDS'] == '78'
+    assert scores['ccdbffbf']['provisional'] == 'yes'
+    assert scores['ccdbffbf']['lpu_only'] == 'no'
+    assert len(audit_black.NOCOUNT) == 37
+    assert '903, reached' in text

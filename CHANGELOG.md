@@ -8,7 +8,8 @@ From 3.0.0 onward the version numbers are semantic versions. A rule change is a 
 
 - Docs only: added `archive/v2.3-research/`, the historical v2.3-era author research (worksheets, censuses, lock lists). Not current rules. No score changes.
 - Research: `research/v31_retest.md` retests those v2.3 claims against the v3.1 scores. No score changes. `src/retest_v31.py` regenerates the report.
-- Black-belt audit: `research/audit_black.md`. No score changed. Western Electric 30C `lpu_only` cleared because the Blaze teardown already states n, the false gate, and the lever-freeze.
+- Black-belt audit: `research/audit_black.md`. No score changed in the first pass. Western Electric 30C `lpu_only` cleared because the Blaze teardown already states n, the false gate, and the lever-freeze.
+- Black deep search of the 37 locks with no part count. MIWA LB scores 51 (13 sliders, false-gate groove). MIWA WR scores 78 provisional (2 rows of 8 sprung sliders). Top 15 goes from 862 to 903. No other score moved.
 
 ## 3.1.0: 2026-11-18, four rule decisions
 

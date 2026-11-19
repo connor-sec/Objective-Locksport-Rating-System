@@ -8,22 +8,80 @@ Reproduction: `python3 src/olrs.py --verify` checks every lock in the ledger, in
 
 | | Before this pass | After |
 |---|---:|---:|
-| SCORED | 17 | 17 |
+| SCORED | 17 | 19 |
 | SCORED_RANGE | 5 | 5 |
-| UNSCORED | 79 | 79 |
+| UNSCORED | 79 | 77 |
 | lpu_only on a scored or ranged row | 21 | 20 |
-| Newly scored | — | 0 |
-| Score that moved | — | none |
-| Top 15 / threshold 760 | 862, reached | unchanged |
+| Newly scored in the first pass | — | 0 |
+| Score that moved in the first pass | — | none |
+| Top 15 / threshold 760, first pass | 862, reached | unchanged |
 
-The one correction is Western Electric 30C (`5a4310d5`). Its n, false gate, and lever-freeze are all in the Matt Blaze teardown already cited. `lpu_only` was yes and is now no. The LDS stays 52.
+The one correction in the first pass is Western Electric 30C (`5a4310d5`). Its n, false gate, and lever-freeze are all in the Matt Blaze teardown already cited. `lpu_only` was yes and is now no. The LDS stays 52.
+
+## Deep search: 37 no-count locks
+
+Second pass, same branch. Each of the 37 locks whose blocker was `n (part count not stated)` was searched by its names: manufacturer pages and catalogues, patents, Lockwiki, teardown write-ups, and supplier listings. A count from a related model was not copied across. A video title counted only when the title or the write-up stated the number.
+
+| | Before this search | After |
+|---|---:|---:|
+| SCORED (all Black) | 17 | 19 |
+| SCORED_RANGE (all Black) | 5 | 5 |
+| UNSCORED (all Black) | 79 | 77 |
+| of these 37, now SCORED | 0 | 2 |
+| of these 37, now SCORED_RANGE | 0 | 0 |
+| of these 37, still UNSCORED | 37 | 35 |
+| lpu_only on a scored or ranged Black row | 20 | 20 |
+| Top 15 / threshold 760 | 862, reached | 903, reached |
+
+Two scores are new. MIWA LB (`a2bd7f1e`) is 51. MIWA WR (`ccdbffbf`) is 78, provisional, because the catalogue says the tumblers are sprung. Both use the manufacturer count and a false-gate groove, so `lpu_only` is no. No earlier Black score moved. The top 15 goes from 862 to 903. WR (78) and LB (51) enter. Abloy Disklock (46) and DOM Diamant (42) leave the cut. Their scores did not change. The threshold of 760 was already reached.
+
+| id | Name | Old | New | What was searched, and what it said |
+|---|---|---|---|---|
+| `00cf7717` | Sargent Keso | UNSCORED | UNSCORED | pin/dimple shape not stated (n=12 in 3 rows; Sargent Keso F1 catalogue). No driver shape. |
+| `33056c0f` | Fichet F3D | UNSCORED | UNSCORED | shape of pump row not stated (n=6 round tumblers; TOOOL F3D). "Round" is not a rank. |
+| `3c73c705` | DOM ix Twinstar | UNSCORED | UNSCORED | n: sources conflict (Lockwiki teardown: 9 keypins in 2 rows; DOM brochure: 10 pin tumblers plus 1 locking-shaft tumbler, 11 active). Shark-fin and torpedo keypins are not in the rank table. |
+| `78336fc0` | Bowley Door Lock | UNSCORED | UNSCORED | pin/dimple shape not stated (n=5 for the door/deadbolt; Bowley Kickstarter. The 9-pin figure is the later padlock core, a different product). |
+| `7ea33803` | Clavis Q-18 | UNSCORED | UNSCORED | pin/dimple shape not stated (n=18 pin tumblers; dealer states Q-18 is the 18-tumbler predecessor of F-22). Anti-pick pins are not a rank. Direction count on the same page conflicts (4 and 5). |
+| `a2bd7f1e` | MIWA LB | UNSCORED | 51 | MIWA catalogue p72: 13 columns, 13 variable tumblers. Grooved anti-pick tumblers make the true notch (正規切欠) hard to distinguish. Two locking bars, scored as one slider row. |
+| `c1026783` | ALPHA Frost | UNSCORED | UNSCORED | n (open-ended, and the bounds conflict: locksmith pages "up to 19 pins"; ALPHA page for the Forst cylinder "up to 22 pins"). Anti-picking pins are not a rank. |
+| `ccdbffbf` | MIWA WR | UNSCORED | 78 | MIWA WR catalogue: 8 columns x 2 rows = 16 tumblers. Diagram labels an anti-pick groove apart from the notch (切欠). Tumbler springs. Two locking bars. |
+| `d54a6b5f` | Kaba Titan / Kaba Aura / Kaba Titancombi | UNSCORED | UNSCORED | Kaba mechanik catalogue lists Kaba 8, Kaba 20 and Kaba star pin positions. Titan, Aura and Titancombi are not given a pin count. |
+| `db63c882` | Rosengrens 32A81S / Rosengrens 32C81P | UNSCORED | UNSCORED | TOOOL progressive-disc note uses six code discs as a practice stack in a 32A81, not the lock's own count. Pick-and-gut titles for 32A81S and 32C81P do not state a disc count. |
+| `e4bb0668` | UrbanAlps Stealth Key SK1 | UNSCORED | UNSCORED | KoksaWiki and the Stealth Key flyer state 14 discs with true and false gates for the Stealth Key cylinder. They do not name SK1. A picker comment says gen 2 has two fewer levers, with no absolute count. Not assigned to this row. |
+| `f048719a` | Fichet-Bauche M2B / Fichet-Bauche M3B | UNSCORED | UNSCORED | A locksmith tool listing sells an M3B key blank "7 rampes" and an M2B/M3B decoder. That is a key-blank description, not a stated lever or bascule count. The MxB brochure gives 10 million differs, not a part count. |
+| `f0e31f32` | MIWA LS10 | UNSCORED | UNSCORED | MIWA cylinder index lists U9, PR, LB and WR with counts. LS10 is not given a slider or tumbler count on the manufacturer pages searched, nor in a teardown that states one. |
+| `f1857cef` | Lockman Megacross | UNSCORED | UNSCORED | Lockman: Mega Cross SP has 5 rows of flat pins and 4 rows of diagonal pins. Pins per row are not stated, so this is not an element count. The purple 9-pin mushroom variant is a different LPU row. Pyramid drivers are not a rank. |
+| `12846cc6` | Australian Lock Co. Bilock (SCEC approved; formerly known as ASIO) | UNSCORED | UNSCORED | SCEC/ASIO BiLock write-up: two false gates per pin, one face pin instead of two, staggered sidebars. It does not state the slider total. The 12-slider figure and the 14th/15th elements belong to other BiLock rows. |
+| `23437955` | WEST 917 | UNSCORED | UNSCORED | pin/dimple shape not stated (n=20, 3 directions; WEST 917 manufacturer page). Anti-picking pins are not a rank. |
+| `234a8ca8` | Clavis F-22 | UNSCORED | UNSCORED | n: sources conflict (dealer and locksmith pages: 5 directions, 22 pin tumblers; one gut write-up: 4 directions, 18 pins populated). Anti-pick pins are not a rank. |
+| `284bf0b0` | UrbanAlps Stealth Key SK2 | UNSCORED | UNSCORED | Same 14-disc Stealth Key specification. A picker comment on a gen-1 gut says gen 2 has two fewer levers and does not give the number. SK2 is not scored from the family figure. |
+| `5cba063b` | Robur Disc Detainer Safe Deposit Lock | UNSCORED | UNSCORED | Robur disc-detainer safe-deposit pick-and-gut titles do not state a disc count. No manufacturer sheet with a disc count was found. |
+| `6d2555aa` | Australian Lock Co. BiLock Exclusive | UNSCORED | UNSCORED | n: sources conflict (Lockwiki: 12 sliders; Australian Lock Company: a 14th and a 15th element added to the 16.8-million-combination BiLock). The extra elements are not stated as sliders in the two rows. |
+| `e8c7dd5b` | Hori Trident | UNSCORED | UNSCORED | shape not in rank table: torpedo keypins (n=15, 3 rows; Hori: the 14-million differs are the 15-pin case). "Special pins" are not a rank. T-spool is the LPU version, not a non-LPU shape source. |
+| `051aa1ac` | GSK X24 | UNSCORED | UNSCORED | pin/dimple shape not stated (n=23; gut write-up: "23 pins, all security key pins, all security drivers"). "Security" is not a rank. Row count not stated. |
+| `3b374cfc` | Fichet-Bauche MPX | UNSCORED | UNSCORED | Fichet-Bauche Complice sheet: MPX is the key lock, associated with a 3-tube combination. No wafer count. The older MPx line says 10 million keys and floating bascules, which is not a part count. |
+| `3ca098da` | GOAL Grand V | UNSCORED | UNSCORED | n (open-ended: GOAL catalogue, up to 24 pins, up to 5 depths, 3 directions). Anti-picking upper pins are not a rank. |
+| `c6a14e93` | CAWI 7113 / CAWI 7123 | UNSCORED | UNSCORED | CAWI appears in safe-key services as a Protector-type wafer lock. No 7113 or 7123 wafer count was found in a catalogue, patent, or gut write-up. |
+| `ca6c2e4c` | WEST 941 | UNSCORED | UNSCORED | n: sources conflict (WEST 941 product page: 32 pins in 5 directions; WEST news page: up to 32 pins). Anti-picking pins are not a rank. Open-ended end is not scored. |
+| `d6e6039e` | Fichet-Bauche M2i | UNSCORED | UNSCORED | An M2i key blank is listed as "7 rampes". That is not a stated tumbler count. The M2i brochure does not give a bascule count. |
+| `2db935ea` | Chubb "Definitive" | UNSCORED | UNSCORED | Chubb heritage notes 4-lever and 5-lever Definitive detector locks. Those are other locks. No lever count was found for the jewelry-box, comb-leaf, pin-or-pipe-key version. |
+| `362d0dee` | Chubb 6K174 Isolator | UNSCORED | UNSCORED | shape of lever row not stated (n=8, forum "8 gorges"). No false-gate statement for this lock. |
+| `6c0ec943` | Opnus Memolis | UNSCORED | UNSCORED | shape of lever row not stated (n=14 levers, 12 rekeyable; Lockwiki). The article text does not say false gates. |
+| `e151c916` | Opnus MMXII | UNSCORED | UNSCORED | shape of lever row not stated (n=14; pick write-up title "14 levers"). No false-gate sentence for the MMXII. Memolis is a different LPU row. |
+| `0b604114` | Yuema 750 series / Forte Enigma | UNSCORED | UNSCORED | shape of slider row not stated (2 rows of 6 sliders; video title on The Lock Sportscast ep. 79). No false-gate statement. |
+| `2181e10d` | Chatwood Invincible | UNSCORED | UNSCORED | n: sources conflict (Science Museum: one Invincible with the keyway cut in eight levers; another Invincible is a six-lever double-bolt). Neither object is identified as this single-bitted row, and neither states false gates. |
+| `50a463eb` | Kromer Protector (Non-BP55K) | UNSCORED | UNSCORED | Wikipedia: the historical Kromer Protector has eleven wafers, some in two pieces. It does not name the non-BP55K row. The BP55K gut's 16 elements are not applied to this row. |
+| `c0af45f4` | Fichet F3D | UNSCORED | UNSCORED | shape of pump row not stated (n=6 round tumblers; TOOOL F3D). Indoor and outside are not given separate shapes. |
+| `e718b140` | Western Electric 30B | UNSCORED | UNSCORED | Matt Blaze: these locks were made with as few as five and as many as eight levers. He gives five for the 29B and eight for the 30C. The 30B is not given its own count. |
+| `f87db705` | Kromer Protector (BP55K) | UNSCORED | UNSCORED | wafer pair interaction not in rank table (gut write-up: 16 independent wafer elements, 12 in left/right pairs, plus two curtains, in a 12-high stack). Not scored. |
+
 
 ## Per lock
 
 | id | Belt | Name | Score | lpu_only | What this pass did |
 |---|---|---|---|---|---|
 | `2ae6a691` | Black 1 | Abloy Sentry | 38–46 | yes | No change. SCORED_RANGE. Inputs already cited; no further non-LPU source cleared the flag. |
-| `c1026783` | Black 1 | ALPHA Frost | UNSCORED | no | No change. Missing: n (part count not stated) |
+| `c1026783` | Black 1 | ALPHA Frost | UNSCORED | no | No change. Missing: n (open-ended, and the bounds conflict: locksmith pages "up to 19 pins"; ALPHA page for the Forst cylinder "up to 22 pins"). Anti-picking pins are not a rank. |
 | `f133510b` | Black 1 | ASSA 700 | UNSCORED | no | No change. Missing: n (LPU gives a range: gin/tree pins and matching countermilling in ≥ 4 chambers, ≥ 2 tree pins) |
 | `f777a3f2` | Black 1 | ASSA Twin 6000 | UNSCORED | no | No change. Missing: mechanism has no position count in table: Sidebar |
 | `55053299` | Black 1 | ASSA Twin Exclusive / ASSA Twin 6000 | 40 | yes | No change. SCORED. Inputs already cited; no further non-LPU source cleared the flag. |
@@ -31,12 +89,12 @@ The one correction is Western Electric 30C (`5a4310d5`). Its n, false gate, and 
 | `3f73d2ce` | Black 1 | ASSA Twin Maximum / ASSA Twin Pro / ASSA Twin v10 / ASSA Twin 2 / ASSA Twin Global | UNSCORED | no | No change. Missing: per-row part counts / row relationship for multi-mechanism lock (Pin-tumbler+Sidepins) |
 | `e3058619` | Black 1 | Australian Lock Co. BiLock | 54–58 | yes | No change. SCORED_RANGE provisional. Inputs already cited; no further non-LPU source cleared the flag. |
 | `f09ce6b3` | Black 1 | BKS Janus | UNSCORED | no | No change. Missing: n (LPU gives a range: 13 or more pins) |
-| `78336fc0` | Black 1 | Bowley Door Lock | UNSCORED | no | No change. Missing: n (part count not stated) |
+| `78336fc0` | Black 1 | Bowley Door Lock | UNSCORED | no | No change. Missing: pin/dimple shape not stated (n=5 for the door/deadbolt; Bowley Kickstarter. The 9-pin figure is the later padlock core, a different product). |
 | `72215ba4` | Black 1 | Chubb "Definitive" | 36 | yes | No change. SCORED. Inputs already cited; no further non-LPU source cleared the flag. |
-| `7ea33803` | Black 1 | Clavis Q-18 | UNSCORED | no | No change. Missing: n (part count not stated) |
+| `7ea33803` | Black 1 | Clavis Q-18 | UNSCORED | no | No change. Missing: pin/dimple shape not stated (n=18 pin tumblers; dealer states Q-18 is the 18-tumbler predecessor of F-22). Anti-pick pins are not a rank. Direction count on the same page conflicts (4 and 5). |
 | `c266d57b` | Black 1 | Corbin Russwin Emhart | UNSCORED | no | No change. Missing: n (LPU gives a range: ≥ 2 mastered chambers **) |
 | `57fbcb1b` | Black 1 | DOM Diamant | 42 | yes | No change. SCORED. Inputs already cited; no further non-LPU source cleared the flag. |
-| `3c73c705` | Black 1 | DOM ix Twinstar | UNSCORED | no | No change. Missing: n (part count not stated) |
+| `3c73c705` | Black 1 | DOM ix Twinstar | UNSCORED | no | No change. Missing: n: sources conflict (Lockwiki teardown: 9 keypins in 2 rows; DOM brochure: 10 pin tumblers plus 1 locking-shaft tumbler, 11 active). Shark-fin and torpedo keypins are not in the rank table. |
 | `f7452b9f` | Black 1 | EVVA 3KS / EVVA 3KS+ | 62 | no | No change. SCORED. Inputs already cited; no further non-LPU source cleared the flag. |
 | `1e197456` | Black 1 | EVVA Dual | 44–58 | yes | No change. SCORED_RANGE provisional. Inputs already cited; no further non-LPU source cleared the flag. |
 | `db749615` | Black 1 | EVVA ICS | UNSCORED | no | Still UNSCORED. Same ICS brochure. 1-2 mastered, central pin shape still unstated. |
@@ -54,11 +112,11 @@ The one correction is Western Electric 30C (`5a4310d5`). Its n, false gate, and 
 | `3ddfc71c` | Black 1 | Kaba Star | UNSCORED | no | No change. Missing: n (LPU gives a range: ≥ 5 rows, 16-20 pins) |
 | `d54a6b5f` | Black 1 | Kaba Titan / Kaba Aura / Kaba Titancombi | UNSCORED | no | No change. Missing: n (part count not stated) |
 | `f1857cef` | Black 1 | Lockman Megacross | UNSCORED | no | No change. Missing: n (part count not stated) |
-| `a2bd7f1e` | Black 1 | MIWA LB | UNSCORED | no | No change. Missing: n (part count not stated) |
+| `a2bd7f1e` | Black 1 | MIWA LB | 51 | no | UNSCORED -> 51. MIWA catalogue: 13 tumblers; grooved anti-pick tumblers vs the true notch. |
 | `f0e31f32` | Black 1 | MIWA LS10 | UNSCORED | no | No change. Missing: n (part count not stated) |
 | `d0c510c5` | Black 1 | MIWA PR | UNSCORED | no | Still UNSCORED. Same PR catalogue. Count 7-8 is bounded, shape is still not a rank. Stays UNSCORED. |
 | `71c7270b` | Black 1 | MIWA U9 | 31 | yes | No change. SCORED. Inputs already cited; no further non-LPU source cleared the flag. |
-| `ccdbffbf` | Black 1 | MIWA WR | UNSCORED | no | No change. Missing: n (part count not stated) |
+| `ccdbffbf` | Black 1 | MIWA WR | 78 | no | UNSCORED -> 78 provisional. MIWA WR catalogue: 8 columns x 2 rows, sprung, anti-pick groove apart from the notch. |
 | `ae7d3780` | Black 1 | Mottura Champions C43 / Mottura Champions C43 Plus / Mottura Champions C44 / Mottura Champions C48 / Mottura Champions C9P | UNSCORED | no | No change. Missing: mechanism has no position count in table: Rotors |
 | `649eaebc` | Black 1 | Mul-T-Lock MT5+ / Mul-T-Lock 800 / Lockwood MT5 / IKON R10 | UNSCORED | no | No change. Missing: per-row part counts / row relationship for multi-mechanism lock (Dimple+Slider) |
 | `db63c882` | Black 1 | Rosengrens 32A81S / Rosengrens 32C81P | UNSCORED | no | No change. Missing: n (part count not stated) |
@@ -79,14 +137,14 @@ The one correction is Western Electric 30C (`5a4310d5`). Its n, false gate, and 
 | `c8694f3a` | Black 2 | ASSA Twin v10 | 55 | yes | No change. SCORED. Inputs already cited; no further non-LPU source cleared the flag. |
 | `ab1e901f` | Black 2 | Australian Lock Co. BiLock | 62 | yes | No change. SCORED provisional. Inputs already cited; no further non-LPU source cleared the flag. |
 | `12846cc6` | Black 2 | Australian Lock Co. Bilock (SCEC approved; formerly known as ASIO) | UNSCORED | no | No change. Missing: n (part count not stated) |
-| `6d2555aa` | Black 2 | Australian Lock Co. BiLock Exclusive | UNSCORED | no | No change. Missing: n (part count not stated) |
-| `234a8ca8` | Black 2 | Clavis F-22 | UNSCORED | no | No change. Missing: n (part count not stated) |
+| `6d2555aa` | Black 2 | Australian Lock Co. BiLock Exclusive | UNSCORED | no | No change. Missing: n: sources conflict (Lockwiki: 12 sliders; Australian Lock Company: a 14th and a 15th element added to the 16.8-million-combination BiLock). The extra elements are not stated as sliders in the two rows. |
+| `234a8ca8` | Black 2 | Clavis F-22 | UNSCORED | no | No change. Missing: n: sources conflict (dealer and locksmith pages: 5 directions, 22 pin tumblers; one gut write-up: 4 directions, 18 pins populated). Anti-pick pins are not a rank. |
 | `48cf387f` | Black 2 | Clavis T-20 | UNSCORED | no | Still UNSCORED. Clavis catalogue: 20 pins, 3 directions, anti-picking pins. No spool, serrated, or false-gate. Shape still missing. |
 | `533c7408` | Black 2 | EVVA Dual | 62 | yes | No change. SCORED provisional. Inputs already cited; no further non-LPU source cleared the flag. |
 | `8ea170d2` | Black 2 | EVVA ICS | UNSCORED | no | Still UNSCORED. EVVA ICS brochure: 5+5 side pins with fictitious positions, plus 3 central tracking pins whose shape is not stated. One input still missing. |
 | `340154fa` | Black 2 | Fichet 450 / Fichet 484 | 57 | yes | No change. SCORED. Inputs already cited; no further non-LPU source cleared the flag. |
 | `109531f4` | Black 2 | GOAL V18 / GOAL GP | UNSCORED | no | No change. Missing: n (LPU gives a range: ≥17 pins) |
-| `e8c7dd5b` | Black 2 | Hori Trident | UNSCORED | no | No change. Missing: n (part count not stated) |
+| `e8c7dd5b` | Black 2 | Hori Trident | UNSCORED | no | No change. Missing: shape not in rank table: torpedo keypins (n=15, 3 rows; Hori: the 14-million differs are the 15-pin case). "Special pins" are not a rank. T-spool is the LPU version, not a non-LPU shape source. |
 | `108549ba` | Black 2 | IKON SK6 Sperrwelle Extra Code | UNSCORED | no | No change. Missing: per-row part counts / row relationship for multi-mechanism lock (Pin-tumbler+Sidepins) |
 | `c9494ee8` | Black 2 | IKON WSW | UNSCORED | no | No change. Missing: per-row part counts / row relationship for multi-mechanism lock (Pin-tumbler+Slider) |
 | `bc1509f5` | Black 2 | Kaba Penta / Kaba Penta Cross | UNSCORED | no | No change. Missing: n (LPU gives a range: 21 or more pins) |
@@ -96,7 +154,7 @@ The one correction is Western Electric 30C (`5a4310d5`). Its n, false gate, and 
 | `d1272b9f` | Black 2 | MIWA U9 | 35 | yes | No change. SCORED. Inputs already cited; no further non-LPU source cleared the flag. |
 | `5cba063b` | Black 2 | Robur Disc Detainer Safe Deposit Lock | UNSCORED | no | No change. Missing: n (part count not stated) |
 | `284bf0b0` | Black 2 | UrbanAlps Stealth Key SK2 | UNSCORED | no | No change. Missing: n (part count not stated) |
-| `23437955` | Black 2 | WEST 917 | UNSCORED | no | No change. Missing: n (part count not stated) |
+| `23437955` | Black 2 | WEST 917 | UNSCORED | no | No change. Missing: pin/dimple shape not stated (n=20, 3 directions; WEST 917 manufacturer page). Anti-picking pins are not a rank. |
 | `a8e79394` | Black 2 | Yanai R 2200M | UNSCORED | no | No change. Missing: n (LPU gives a range: >= 17 pins) |
 | `735439dd` | Black 3 | Abloy Protec | 58–68 | yes | No change. SCORED_RANGE. Inputs already cited; no further non-LPU source cleared the flag. |
 | `e87f0ca2` | Black 3 | Abloy Protec2 | 68 | yes | No change. SCORED. Inputs already cited; no further non-LPU source cleared the flag. |
@@ -106,43 +164,57 @@ The one correction is Western Electric 30C (`5a4310d5`). Its n, false gate, and 
 | `10ab07eb` | Black 3 | Fichet 787 | UNSCORED | no | No change. Missing: per-row part counts / row relationship for multi-mechanism lock (Pump/push+Lever/sidebar) |
 | `d6e6039e` | Black 3 | Fichet-Bauche M2i | UNSCORED | no | No change. Missing: n (part count not stated) |
 | `3b374cfc` | Black 3 | Fichet-Bauche MPX | UNSCORED | no | No change. Missing: n (part count not stated) |
-| `3ca098da` | Black 3 | GOAL Grand V | UNSCORED | no | No change. Missing: n (part count not stated) |
-| `051aa1ac` | Black 3 | GSK X24 | UNSCORED | no | No change. Missing: n (part count not stated) |
+| `3ca098da` | Black 3 | GOAL Grand V | UNSCORED | no | No change. Missing: n (open-ended: GOAL catalogue, up to 24 pins, up to 5 depths, 3 directions). Anti-picking upper pins are not a rank. |
+| `051aa1ac` | Black 3 | GSK X24 | UNSCORED | no | No change. Missing: pin/dimple shape not stated (n=23; gut write-up: "23 pins, all security key pins, all security drivers"). "Security" is not a rank. Row count not stated. |
 | `91f40022` | Black 3 | MIWA PR | UNSCORED | no | Still UNSCORED. MIWA PR catalogue (LSA PDF): 11 tumblers, main 4-step, side 2-step, "complicated shape". Not a ranked shape. A picker video title says false gates; the catalogue does not. Stays UNSCORED. |
-| `ca6c2e4c` | Black 3 | WEST 941 | UNSCORED | no | No change. Missing: n (part count not stated) |
+| `ca6c2e4c` | Black 3 | WEST 941 | UNSCORED | no | No change. Missing: n: sources conflict (WEST 941 product page: 32 pins in 5 directions; WEST news page: up to 32 pins). Anti-picking pins are not a rank. Open-ended end is not scored. |
 | `2db935ea` | Black 4 | Chubb "Definitive" | UNSCORED | no | No change. Missing: n (part count not stated) |
 | `362d0dee` | Black 4 | Chubb 6K174 Isolator | UNSCORED | no | Still UNSCORED. Forum post: "8 gorges". No false-gate statement for this lock. Shape still missing. |
-| `6c0ec943` | Black 4 | Opnus Memolis | UNSCORED | no | No change. Missing: n (part count not stated) |
-| `e151c916` | Black 4 | Opnus MMXII | UNSCORED | no | No change. Missing: n (part count not stated) |
-| `2181e10d` | Black 5 | Chatwood Invincible | UNSCORED | no | No change. Missing: n (part count not stated) |
+| `6c0ec943` | Black 4 | Opnus Memolis | UNSCORED | no | No change. Missing: shape of lever row not stated (n=14 levers, 12 rekeyable; Lockwiki). The article text does not say false gates. |
+| `e151c916` | Black 4 | Opnus MMXII | UNSCORED | no | No change. Missing: shape of lever row not stated (n=14; pick write-up title "14 levers"). No false-gate sentence for the MMXII. Memolis is a different LPU row. |
+| `2181e10d` | Black 5 | Chatwood Invincible | UNSCORED | no | No change. Missing: n: sources conflict (Science Museum: one Invincible with the keyway cut in eight levers; another Invincible is a six-lever double-bolt). Neither object is identified as this single-bitted row, and neither states false gates. |
 | `c0af45f4` | Black 5 | Fichet F3D | UNSCORED | no | Still UNSCORED. TOOOL F3D write-up: 6 round tumblers. "Round" is not in the rank table. |
-| `f87db705` | Black 5 | Kromer Protector (BP55K) | UNSCORED | no | No change. Missing: n (part count not stated) |
+| `f87db705` | Black 5 | Kromer Protector (BP55K) | UNSCORED | no | No change. Missing: wafer pair interaction not in rank table (gut write-up: 16 independent wafer elements, 12 in left/right pairs, plus two curtains, in a 12-high stack). Not scored. |
 | `50a463eb` | Black 5 | Kromer Protector (Non-BP55K) | UNSCORED | no | No change. Missing: n (part count not stated) |
 | `4f2ed774` | Black 5 | NATO Mersey | 62 | yes | No change. SCORED. Inputs already cited; no further non-LPU source cleared the flag. |
 | `f29a212f` | Black 5 | NATO Mersey | 82 | yes | No change. SCORED. Inputs already cited; no further non-LPU source cleared the flag. |
 | `e718b140` | Black 5 | Western Electric 30B | UNSCORED | no | No change. Missing: n (part count not stated) |
 | `5a4310d5` | Black 5 | Western Electric 30C | 52 | no | lpu_only yes → no. Blaze teardown already states n=8, the false gate, and the lever-freeze. lpu_only cleared. Score stays 52. |
-| `0b604114` | Black 5 | Yuema 750 series / Forte Enigma | UNSCORED | no | No change. Missing: n (part count not stated) |
+| `0b604114` | Black 5 | Yuema 750 series / Forte Enigma | UNSCORED | no | No change. Missing: shape of slider row not stated (2 rows of 6 sliders; video title on The Lock Sportscast ep. 79). No false-gate statement. |
 
 ## Rule check on the scored Black rows
 
-Blocked rows (Mersey 10, Mersey 14, Protec, Protec2, Disklock Pro, Chubb Definitive, 30C) each cite a tag or a teardown for the ×4, not a brand inference. Multi-row scores (Twin 6000, Twin v10, Fichet, BiLock, 3KS, Dual) are multiplied, which is what the scorer does. Ranges (Protec, Exec, Sentry, BiLock mastered, Dual 1–4) use both stated ends and publish the lower LDS. Provisional is only on the sprung-slider rows. No scored Black lock was merged as two rows; where a lock is one row, that is how the input was entered.
+Blocked rows (Mersey 10, Mersey 14, Protec, Protec2, Disklock Pro, Chubb Definitive, 30C) each cite a tag or a teardown for the ×4, not a brand inference. Multi-row scores (Twin 6000, Twin v10, Fichet, BiLock, 3KS, Dual, MIWA WR) are multiplied, which is what the scorer does. MIWA LB is one row of 13: the catalogue gives 13 tumblers and two locking bars, not two tumbler rows. Ranges (Protec, Exec, Sentry, BiLock mastered, Dual 1–4) use both stated ends and publish the lower LDS. Provisional is only on the sprung-slider rows, which now includes WR. No scored Black lock was merged as two rows.
 
 ## Still UNSCORED, by the missing input
 
 | Missing input | Locks |
 |---|---:|
-| n (part count not stated) | 37 |
 | n is a range or open-ended | 19 |
+| n (part count not stated) | 15 |
 | per-row counts or row relationship | 14 |
-| pin shape not stated | 2 |
+| pin shape not stated | 7 |
+| shape of pump row not stated (n=6 round tumblers; TOOOL F3D) | 2 |
+| n (open-ended, and the bounds conflict: locksmith pages "up to 19 pins"; ALPHA p | 1 |
 | mechanism has no position count in table: Sidebar | 1 |
+| n: sources conflict (Lockwiki teardown: 9 keypins in 2 rows; DOM brochure: 10 pi | 1 |
 | mechanism has no position count in table: Rotors | 1 |
 | n: sources conflict (8, 9, or 10 discs); also Profile discs not in rank table | 1 |
 | n: only code-disc count published (10); total incl | 1 |
 | n: only code-disc count published (9); total incl | 1 |
+| n: sources conflict (Lockwiki: 12 sliders; Australian Lock Company: a 14th and a | 1 |
+| n: sources conflict (dealer and locksmith pages: 5 directions, 22 pin tumblers;  | 1 |
+| shape not in rank table: torpedo keypins (n=15, 3 rows; Hori: the 14-million dif | 1 |
 | mastered count (LPU: "up to 5 additional gates for mastering" = range); pin/slid | 1 |
+| n (open-ended: GOAL catalogue, up to 24 pins, up to 5 depths, 3 directions) | 1 |
 | shape rank of rotary tumblers: no source states false gates or another ranked sh | 1 |
+| n: sources conflict (WEST 941 product page: 32 pins in 5 directions; WEST news p | 1 |
+| shape of lever row not stated (n=8, forum "8 gorges") | 1 |
+| shape of lever row not stated (n=14 levers, 12 rekeyable; Lockwiki) | 1 |
+| shape of lever row not stated (n=14; pick write-up title "14 levers") | 1 |
+| n: sources conflict (Science Museum: one Invincible with the keyway cut in eight | 1 |
+| wafer pair interaction not in rank table (gut write-up: 16 independent wafer ele | 1 |
+| shape of slider row not stated (2 rows of 6 sliders; video title on The Lock Spo | 1 |
 
 ## Decisions needed
 
@@ -153,4 +225,9 @@ Not applied.
 3. **Kromer Protector wafers.** A gut description counts 16 wafer elements in pairs, plus curtains. Pair interaction is not a rank in the table, so no score was forced.
 4. **Disklock Pro / Novel.** The 11-disc figure is the Disklock Pro teardown. The Novel padlock on the same LPU row is not separately counted. Left as already noted, not split.
 5. **Western Electric 30C arithmetic in `blackbelt_part_counts.csv`.** That note says 53 with the lever-freeze. The score is 52. The note was not edited.
+6. **Anti-picking pins.** WEST 917, Clavis, Hori, GOAL Grand V, ALPHA Forst, GSK and Keso now have a published count (or an open end) and still no spool, serrated, T-pin, or standard driver in the source. Anti-picking was not treated as a rank.
+7. **Stealth Key SK1 / SK2.** The flyer and KoksaWiki give 14 discs with true and false gates for the Stealth Key cylinder. A picker says generation 2 has two fewer levers and does not give the number. Neither LPU row is named in those sources, so neither was scored.
+8. **BiLock Exclusive.** Lockwiki says 12 sliders. The manufacturer adds a 14th and a 15th element and does not say those elements are sliders in the two rows. Not split and not scored.
+9. **WEST 941.** The product page says 32 pins. The news page says up to 32. The open end is not scored, and the two figures are recorded as a conflict.
+10. **Opnus false-gate filename.** A Lockwiki file is named "Opnus Memolis false gates". The article text does not say the levers have false gates, so the 14 levers stay unscored.
 
