@@ -17,10 +17,10 @@ These are decisions not yet made. Comment on the matching issue, or open one. Ea
    - Many entries give ranges ("7-8 unmastered", "≥17 pins", "2-3 mastered") or formats with different counts (Abloy Protec/Exec/Sentry 9 or 11 discs).
    - These stay UNSCORED. Options: score each bound and publish a range, or score the lower bound only.
 5. **LPU as a source vs the author's framework.** The OLRS spec allows LPU page text as a source. The framework v2.0 says LPU tags may not supply inputs. Which rule wins?
-6. **Missing author files.** `user-files/` holds the 11 author files available to the scorer. Of the 29 files the author shared, 14 never arrived and could not be checked. The framework refers to some of them:
-   - `OLRS_LDS_v2.3.md`, `OLRS_section_4_v2.md`, `OLRS_worksheet_pack.md`, `OLRS_full_census.md`
-   - LDS v2.3 differences not yet reconciled: exact sixths for f (no score differences), trap = rank 6, a broader keyway rule.
-   - Please add the missing files to `user-files/`.
+6. **Missing author files.** `user-files/` holds the 11 author files available to the scorer. Of the 29 files the author originally shared, 14 never arrived. A later upload included `OLRS_LDS_v2.3.md`, now at `archive/OLRS_LDS_v2.3.md`. Still not received:
+   - `OLRS_section_4_v2.md`, `OLRS_worksheet_pack.md`, `OLRS_full_census.md`
+   - LDS v2.3 can now be checked against current v3. Previously noted differences that the file confirms: exact sixths for `f` (the v2.3 table uses 1.000, 0.833, …, 0, despite the "even sevenths" wording; no score differences from that alone); trap provisionally at rank 6 until a stack-reset test is done; a broader keyway trigger ("more than one wall", plus a tool-required test and an exit-cut test, with exclusions). Other v2.3 vs v3 differences are noted in the archive upload.
+   - Please add the remaining missing files to `user-files/`.
 7. **Circular sources.** Inputs that still come only from the spec's own check examples:
    - Abloy Classic n = 9 (published sources say 5–11, commonly 9 or 11)
    - Master Lock #5 "all standard" pins
