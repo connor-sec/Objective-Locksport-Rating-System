@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+title: Objective Locksport Rating System
+message: If you use this scoring system or these scores, please cite them as below.
+type: dataset
+authors:
+  - family-names: Haft
+    given-names: Connor
+version: 3.1.0
+date-released: 2026-11-18
+repository-code: https://github.com/connor-sec/Objective-Locksport-Rating-System
+abstract: >-
+  Lock Difficulty Score (LDS), a 0–100 score computed from a lock's published
+  construction. Version 3.1.0 ranks sprung sliders (provisional), counts the
+  Mersey 14 bolt lock as a blocker, and publishes bounded count ranges.

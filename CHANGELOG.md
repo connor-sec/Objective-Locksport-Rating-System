@@ -2,6 +2,57 @@
 
 All score changes are listed as old → new. Summary lines use the same rules each time: 55+/68+ counts and the top 15 with max 2 per product line. Old summaries were reported against the threshold of the time (920). The threshold is now 760.
 
+From 3.0.0 onward the version numbers are semantic versions. A rule change is a minor version. A data correction is a patch. The v1, v2, and v3 headings below are the pre-semver series.
+
+## 3.1.0: 2026-11-18, four rule decisions
+
+No hand-edited scores. `python3 src/olrs.py` regenerated both CSVs. Decisions are dated 2026-11-18 in `OPEN_QUESTIONS.md`.
+
+1. **Sprung sliders, provisional.** Ranked by gate shape. A false gate is rank 6. Rows that use the rule have `provisional=yes`. Trap at rank 6 stays unapplied, and is named provisional in `RULES.md` for the same flag when a later decision uses it.
+2. **NATO Mersey 14 bolt lock is a ×4 blocker.** The reference check changed from 72 to 82. `--check` prints that note.
+3. **Bounded ranges.** Both ends are scored. `LDS` is the lower score. Status is `SCORED_RANGE`. Open-ended ranges stay UNSCORED. Mastered parts come off the first row, then the next, and each row stays at least 1.
+4. **LPU last.** An LPU page is used only when no manufacturer, patent, teardown, or wiki states that input. `lpu_only=yes` on the input and on any score that depends on one.
+
+8-slider BiLock entries have no sourced row split, so they are one row. 12-slider BiLock and EVVA Dual use the sourced 2 × 6 sidebar split.
+
+| LPU id | Lock | Old | New |
+|---|---|---|---|
+| f29a212f | NATO Mersey 14 | 72 | 82 |
+| ab1e901f | BiLock 12, 0 mastered | UNSCORED | 62 provisional |
+| 533c7408 | EVVA Dual, 0 mastered | UNSCORED | 62 provisional |
+| 735439dd | Abloy Protec | UNSCORED | 58–68 |
+| e3058619 | BiLock 12, 1–2 mastered | UNSCORED | 54–58 provisional |
+| 1e197456 | EVVA Dual, 1–4 mastered | UNSCORED | 44–58 provisional |
+| 5b60be8a | BiLock 12, 3–4 mastered | UNSCORED | 44–49 provisional |
+| fc627b17 | Abloy Exec | UNSCORED | 38–46 |
+| 2ae6a691 | Abloy Sentry | UNSCORED | 38–46 |
+| 9ed006d4 | BiLock 12, 5–6 mastered | UNSCORED | 32–37 provisional |
+| 0b1a28ce | BiLock 8, 0–2 mastered | UNSCORED | 24–31 provisional |
+| f70b9b33 | BiLock 12, 7–8 mastered | UNSCORED | 24–28 provisional |
+| da09d849 | Abloy Classic | 38 | 22–46 (manufacturer 5 to 11; the check value 9 is formula-check only) |
+| dbc1279d | An Jia Bao / HPP / Ming Gao 5–6 disc | UNSCORED | 22–26 (disc floor, rank 6) |
+| 1ca633a8 | BiLock 8, 3–4 mastered | UNSCORED | 15–19 provisional |
+
+**Summary 3.1.0:** Black+Red 24 SCORED / 6 SCORED_RANGE / 145 UNSCORED; exact scores at 55+: 9, at 68+: 2. Top 15 SCORED (max 2 per product line) = **862** (≥ 760). Ranges are not in that top 15. Other belts 28 SCORED / 6 SCORED_RANGE / 653 UNSCORED.
+
+Tag the 3.0.0 commit `v3.0.0` and this commit `v3.1.0` after merge.
+
+## 3.0.0: 2026-11-19, audit package of the v3 scores
+
+No score changes. No rule changes. The v3 rules and both score files are the ones dated 2026-11-11.
+
+- `RULES.md` is the numbered spec. Open decisions are marked OPEN there. Disagreements between the README, `src/olrs.py`, and this changelog are written in that file and were not resolved by picking a side.
+- `data/inputs.csv` is the input ledger: one row per input per scored lock, and one row naming the missing input for each UNSCORED lock. `archive_url` is an archive.org snapshot when one was available, otherwise `none`.
+- `python3 src/olrs.py --verify` rebuilds LDS, bits, status, and blocker from the ledger and diffs them against the score files.
+- `.github/workflows/olrs.yml` runs pytest, `--check`, `--verify`, and `src/blockers.py` on pull requests, and fails if regenerating the score CSVs changes them. Python is pinned at 3.12.3.
+- `AUDIT.md` is the auditor's procedure. `VERSION` is 3.0.0. `CITATION.cff` names Connor Haft.
+- The score-correction issue template now asks for `lpu_id`, the input, `rule_id`, the proposed value, and the source.
+- A personal email address in `archive/OLRS_framework_v2.md` was replaced with `[redacted]`. Framework v2 and `lds_v22.py` moved to `archive/`.
+- Code (`src/`, `tests/`) is MIT. Data and docs are CC BY 4.0. See `LICENSE` and `LICENSE-DATA`. The author should confirm that split.
+- `docs/index.html` is a static searchable score table. GitHub Pages is not enabled.
+
+Tag this commit `v3.0.0` after merge. The summary is unchanged from v3: 22 SCORED / 153 UNSCORED; 55+: 7, 68+: 2; top 15 = **808** (≥ 760). Other belts 29 / 658.
+
 ## v3: 2026-11-11, approved decisions
 
 The author approved these decisions after the lever and circular-source research:

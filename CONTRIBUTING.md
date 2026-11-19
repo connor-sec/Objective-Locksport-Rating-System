@@ -1,5 +1,7 @@
 # Contributing to OLRS
 
+The numbered rules are in `RULES.md`. How to audit a row and how versions work are in `AUDIT.md`.
+
 Feedback goes in **GitHub issues**. Pick a template:
 - **Score correction**: one lock, one input, a new value, and a source.
 - **Formula proposal**: a change to the rules, with its effect on the reference checks.

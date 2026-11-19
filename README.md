@@ -2,106 +2,55 @@
 
 OLRS gives a lock a **Lock Difficulty Score (LDS, 0–100)**. The score is computed from the lock's published construction: part counts, part shapes, rows and blockers. Taste and votes are not inputs. Every input has to cite a source. If an input has no source, the lock stays **UNSCORED** and the missing input is named. Nothing is estimated.
 
-> **Status: provisional.** The LDS is a hypothesis to be tested, not a standard. It has not yet been validated against real picking outcomes.
-> The first empirical check found no usable public outcome data (see `research/empirical/`). A bench study is proposed.
-> Treat every number here as a draft and challenge it.
+> **Status: provisional.** The LDS is a hypothesis to be tested, not a standard.
+> On the public LPU evidence that exists, the correlation between the fitted difficulty and the LDS is **0.12**, and the 95% interval **−0.08 to 0.34** crosses zero (`research/empirical/results.md`). That check does not support the score.
+> The bench study in `research/empirical/data_collection_design.md` is the main step from here to a credible number. Treat every score as a draft and challenge it.
 
-Current version: **v3 (2026-11-11)**. History is in `CHANGELOG.md` and open decisions are in `OPEN_QUESTIONS.md`.
+Current version: **3.1.0** (decisions 2026-11-18). 3.0.0 was the audit package of the unmodified v3 scores. History is in `CHANGELOG.md`. Open decisions that remain are in `OPEN_QUESTIONS.md`. The rules are in `RULES.md`.
 
 ## Current numbers (v3)
 
 | | |
 |---|---|
-| Black + Red belt locks (175 LPU entries) | **22 SCORED / 153 UNSCORED** |
-| SCORED at LDS 55+ / 68+ | **7 / 2** |
-| Sum of top 15 SCORED (max 2 per product line) | **808** |
-| Grandmaster threshold | **760** (fixed for now, revisable). Reached. |
-| Other belts (687 entries) | **29 SCORED / 658 UNSCORED** |
+| Black + Red belt locks (175 LPU entries) | **24 SCORED / 6 SCORED_RANGE / 145 UNSCORED** |
+| SCORED at LDS 55+ / 68+ | **9 / 2** (exact scores only; a range is not in this count) |
+| Sum of top 15 SCORED (max 2 per product line) | **862** |
+| Grandmaster threshold | **760** (fixed, revisable). Reached. |
+| Other belts (687 entries) | **28 SCORED / 6 SCORED_RANGE / 653 UNSCORED** |
 
-The top 15 are NATO Mersey 14 (72), Abloy Protec2 (68), NATO Mersey 10 (62), EVVA 3KS (62), Fichet 450 0-mastered (57), Abloy Disklock Pro (56), ASSA Twin v10 (55), Fichet 450 1-mastered (53), Western Electric 30C (52), Tann 10-lever (52), ASSA dp2400 (51), Abloy Disklock (46), DOM Diamant (42), ASSA Twin 6000 ×2 (40, 40).
+The top 15 exact scores are NATO Mersey 14 (82), Abloy Protec2 (68), NATO Mersey 10 (62), BiLock 12 unmastered (62), EVVA Dual 0-mastered (62), EVVA 3KS (62), Fichet 450 0-mastered (57), Abloy Disklock Pro (56), ASSA Twin v10 (55), Fichet 450 1-mastered (53), Western Electric 30C (52), Tann 10-lever (52), ASSA dp2400 (51), Abloy Disklock (46), DOM Diamant (42).
 
 ## Repository layout
 
 | Path | What |
 |---|---|
-| `src/olrs.py` | The whole scorer in one file: formula, reference checks, LPU-tag reader, sourced overrides, CSV writer. Standard library only. |
+| `RULES.md` | Canonical spec. Numbered rules (R1, R2, …). This README does not restate them. |
+| `AUDIT.md` | How to check a row, what counts as a source, how to file a dispute, how versions work. |
+| `src/olrs.py` | The scorer: formula, reference checks, LPU-tag reader, sourced overrides, CSV writer, `--verify`. Standard library only. |
 | `data/olrs_scores.csv`, `data/olrs_scores_other_belts.csv` | Current scores (v3). One row per LPU entry, with sources. |
+| `data/inputs.csv` | One ledger row per input per scored lock, and one row naming the missing input for each UNSCORED lock. |
 | `data/blackbelt_part_counts.csv` | Sourced part counts for Black-belt locks (inputs research). |
 | `data/history/` | v1 and v2 score files. |
 | `data/lpu_snapshot.json` | Trimmed LPU belt-explorer data the scorer reads (see `data/README.md`). |
 | `research/` | Lever research, sprung-slider sources, source index, empirical study (pre-registration, results, design). |
 | `user-files/` | The author's original OLRS framework documents and scripts. |
+| `docs/index.html` | Static searchable score table. Not published with GitHub Pages. |
+| `VERSION`, `CITATION.cff` | 3.1.0. Author Connor Haft. |
+| `LICENSE`, `LICENSE-DATA` | MIT for `src/` and `tests/`. CC BY 4.0 for data and docs. |
 
 Run it:
 
 ```
-python3 src/olrs.py --check   # reference checks only
-python3 src/olrs.py           # rescore and rewrite data/olrs_scores*.csv
+python3 src/olrs.py --check    # reference checks only
+python3 src/olrs.py --verify   # rebuild scores from data/inputs.csv and diff
+python3 src/olrs.py            # rescore and rewrite data/olrs_scores*.csv
 ```
 
-## The LDS formula (as currently applied)
+## The rules
 
-For each **row** of locking parts:
+Everything that determines a score is in [`RULES.md`](RULES.md): the formula, the s table, the f/rank table, how rows and blockers combine, the v3 adjustments, and the UNSCORED conditions. Open decisions are marked OPEN there. How to audit a row is in [`AUDIT.md`](AUDIT.md).
 
-- **n**: active parts in the row minus mastered parts (minimum 1).
-- **s**: positions per part, from the table below. A table value can be overridden only by a cited manufacturer figure.
-
-  | pin | dimple | lever | disc | slider | wafer | pump | magnetic | rotary tumbler (MIWA) |
-  |---|---|---|---|---|---|---|---|---|
-  | 6 | 5 | 5 | 6 | 4 | 5 | 4 | 2 | 4 (MIWA catalogue, manufacturer figure) |
-
-- **Shape rank** (worst sourced shape in the row) gives the feedback factor **f**:
-
-  | rank | shape | f |
-  |---|---|---|
-  | 1 | standard | 1.000 |
-  | 2 | serrated | 0.833 |
-  | 3 | spool | 0.667 |
-  | 4 | T-pin / T-spool | 0.500 |
-  | 5 | barrel or gin drivers **with** matched countermilling | 0.333 |
-  | 6 | false gate | 0.167 |
-  | 7 | (reached only through adjustments; magnetic is always 7) | 0 |
-
-- `q = (1 + f) / 2`
-- `c = s^(1−f) · (log2 s)^f`
-- `P_row = c · n` if f = 1, otherwise `P_row = c · (1 − q^n) / (q^n · (1 − q))`
-
-Combining rows, blockers and the score:
-
-- Rows that can be held set independently are **merged**: add their n and treat them as one row.
-- Rows gated by separate sidebars or released together are **multiplied**: `P = P_row1 · P_row2 · …`
-- A **blocker** (a part that gives no feedback until everything else is set) multiplies P by **4**.
-- `W = log2 P` (bits)
-- `LDS = round(100 · (W − 3) / 20)`, clamped to 0–100.
-
-**Adjustments**
-- Lever rows: +1 rank (a false-gated lever row is rank 7).
-- Disc detainers: rank floor 6. A disc-blocking system (LPU "Disc blocker system") adds +1.
-- Restricted keyway: +1 rank, only for dimple locks with 3 or more radial rows.
-- MIWA U9/PR are **rotary tumblers**, not levers: s = 4 (manufacturer step count), no lever +1. The rank comes only from a source. The U9 uses LPU's false-gate tag, so rank 6. The PR has no shape source, so it is UNSCORED.
-- **Detector / lever-freeze = blocker ×4**, only where a patent or teardown documents it for that specific lock. It is never inferred from the brand. Applied so far:
-  - Chubb "Definitive" (Detector, 1847 design)
-  - NATO Mersey 10-lever (bolt block, Lockwiki)
-  - Western Electric 30C (serrated "tumbler lock", Matt Blaze teardown)
-
-**Unranked shapes → UNSCORED.** Shapes outside the rank table are not forced into it. The current list:
-- torpedo, shark-fin, Magic DOM, interlocking, tree and tapered drivers, trampoline, mushroom, bottlenose, forked
-- graduated spools, rotating gated or finger pins, **sprung sliders**, opposing overset, pyramid, trap elements, butterfly and profile discs, active elements
-
-Sprung sliders are **still unranked**. See the open proposal below.
-
-**Sourcing rules**
-- Every input needs a source: the LPU lock page or version text, a manufacturer document, a patent, or a published teardown.
-- If any input is unknown, the lock is UNSCORED with the missing input named. Do not estimate.
-- **Sourced inputs override reference check values.** A check example that conflicts with a published source is re-based, never kept by fiat.
-- LPU variants are scored separately.
-
-Policies used when reading LPU tags:
-- LPU tags are taken as authoritative for **blocker presence**. "Disc controller" and "Interactive element" count; no tag means no blocker.
-- Mastering not mentioned means 0, flagged "(none stated)".
-- A shape needs a **positive** tag.
-- Sidepins are scored as sliders (s = 4).
-- A product line is every LPU entry sharing any make + model. It is used for the "max 2 per product line" cap.
+Sprung sliders are ranked by gate shape, and that rule is **provisional**. See below.
 
 ## Reference checks
 
@@ -109,20 +58,20 @@ The formula reproduces all of these exactly (`python3 src/olrs.py --check`).
 
 | Check | Inputs (v3) | v1 value | **v3 value** |
 |---|---|---|---|
-| Master Lock #5 | 4 pin standard | 2 | **2** |
-| Abloy Classic | 9 disc, false gate | 38 | **38** |
-| Kaba Penta | 17 dimple, rank 4 | 39 | **39** |
+| Master Lock #5 | 4 pin, standard. n=4 is the manufacturer page. "Standard" is LockEpedia, not the check example. | 2 | **2** |
+| Abloy Classic | 9 disc, false gate. **Formula check only.** Abloy and Lockwiki say 5 to 11 discs, not 9. | 38 | **38** |
+| Kaba Penta | 17 dimple, rank 4. **Formula check only.** No scored row uses 17. | 39 | **39** |
 | Fichet 450 | v1: 8 lever r7 + blocker → v3: **2 × 5 wafers, false gate, released together, no blocker** | 52 | **57** |
 | ASSA Twin 6000 | v1: 6 pin r5 × 5 slider false gate → v3: **6 pin r5 × 5 serrated side pins** | 55 | **40** |
-| BiLock 12 unmastered | 2 × 6 slider false gate (formula check only; the lock itself is UNSCORED, sprung sliders) | 62 | **62** |
+| BiLock 12 unmastered | 2 × 6 slider false gate. Lockwiki and *Beating the BiLock* state this geometry. The lock is scored **62**, `provisional=yes`. | 62 | **62** |
 | Abloy Protec2 | 11 disc r7 + blocker | 68 | **68** |
-| NATO Mersey 14 | 14 lever r7 | 72 | **72** |
+| NATO Mersey 14 | 14 lever r7 + bolt-lock blocker. **3.1.0 changed the expected value from 72 to 82.** | 72 | **82** |
 
 Why the two changed:
 - **Twin 6000:** Lockwiki (citing US 4,393,673) says the side pins are serrated above and below the true gate, not false-gated.
 - **Fichet 450:** Lockwiki *Fichet 480* and protectvol.online.fr say 10 wafers, 5 per side, each side with its own sidebar. Neither describes a fence blocker.
 
-## Open proposal: rank sprung sliders as false gate
+## Sprung sliders (provisional, applied in 3.1.0)
 
 Datagram & Jon King, *Beating the BiLock* (2010–11), https://www.lockpickingforensics.com/articles/bilock.pdf:
 - Each BiLock chamber holds "a single spring-biased pin".
@@ -132,7 +81,7 @@ Datagram & Jon King, *Beating the BiLock* (2010–11), https://www.lockpickingfo
 
 LPU's Path to Black (Dynamic) says the same in practice: BiLock sliders "are sprung and work like normal pins… will bind up… you need to scrub the pins".
 
-**Proposal:** rank sprung sliders by their gate shape (false gate = rank 6), like other sliders. That would score BiLock 12 unmastered at 62, the existing check value. **Not applied**; it needs a decision. Sources are in `research/sprung_sliders.md`.
+**Applied in 3.1.0, and marked provisional.** A sprung slider takes the rank of its gate. A false gate is rank 6. BiLock 12 unmastered and EVVA Dual 0-mastered score 62. Those rows have `provisional=yes` until the bench test of whether the spring removes feedback or only changes it. Sources are in `research/sprung_sliders.md`. Trap at rank 6 is also provisional and is not applied.
 
 ## How to give feedback
 

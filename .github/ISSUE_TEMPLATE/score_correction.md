@@ -5,18 +5,22 @@ title: "[score] <lock name> – <input>"
 labels: score-correction
 ---
 
-**LPU id / link:** <!-- e.g. 72215ba4 or https://lpubelts.com/locks/72215ba4.html -->
+**lpu_id (required):** <!-- from data/olrs_scores*.csv, e.g. 72215ba4 -->
 
 **Lock and version:**
 
-**Input to change:** <!-- n / mastered / rows / shape rank / blocker / positions -->
+**Input (required):** <!-- n / s / rank / mastered / blocker / adjustment -->
 
-**Current value (from data/olrs_scores*.csv):**
+**rule_id (required):** <!-- from RULES.md, e.g. R2, R17 -->
 
-**Proposed value:**
+**Current value (from data/olrs_scores*.csv or data/inputs.csv):**
 
-**Source URL (required):** <!-- manufacturer doc, patent number, or teardown URL with timestamp/page -->
+**Proposed value (required):**
 
-**Quote or what the source shows:**
+**Source URL (required):** <!-- manufacturer doc, patent, or teardown. A wiki, LPU page, worksheet, or check example only if that is really the source. -->
 
-**Effect on score (if you ran src/olrs.py):**
+**Quote or page and section (required):**
+
+**archive.org URL, if you have one:**
+
+**Effect on the score (if you ran src/olrs.py):**

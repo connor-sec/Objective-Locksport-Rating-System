@@ -2,21 +2,25 @@
 
 These are decisions not yet made. Comment on the matching issue, or open one. Each entry gives its effect where it is known.
 
-1. **Sprung sliders: rank or not?** Currently unranked, so the BiLock entries and EVVA Dual are UNSCORED.
+1. **Sprung sliders: rank or not?** **Resolved 2026-11-18.** Ranked by gate shape. A false gate is rank 6. The rule is provisional until the interactive-element bench test. BiLock and EVVA Dual rows that use it are `provisional=yes`. Previously:
    - *Beating the BiLock* (Datagram & King) says the spring-biased pins bind like pin tumblers under torque. False gates sit two depths from the true gate, and only pins 1–2 resist strongly.
    - Proposal: rank by gate shape (false gate = 6). BiLock 12 unmastered → 62, matching the existing check. EVVA Dual 0-mastered → 62.
    - Open point: does a spring that returns the slider remove feedback, or only change it (scrub instead of jiggle)? A bench test (author's BT-2 style) would settle it. See `research/sprung_sliders.md`.
-2. **NATO Mersey 14: does the bolt-locking mechanism count as a blocker?**
+2. **NATO Mersey 14: does the bolt-locking mechanism count as a blocker?** **Resolved 2026-11-18.** Yes. It is a ×4 blocker. The check moved 72 → 82. Previously:
    - Lockwiki lists "the bolt locking mechanism" as common to both variants. It also says the 14-lever lacks the *extra* mechanism of later 10-levers.
    - Today only the 10-lever gets ×4. If the 14-lever's counts too, Mersey 14 and its check go 72 → 82.
 3. **Lever ties.**
    - The Yale 5-lever sashlock, Chubb 110 and other 5-lever false-gate locks all score 26. Chubb Definitive now scores 36 (detector).
    - At rank 7 a lever lock's score depends almost only on lever count, rows and blockers. Differs, tolerances, curtains and materials don't move it.
    - Is that acceptable, or is a sourced lever-quality input needed (certification class, differs)? See `research/lever_research.md`.
-4. **Ranges in LPU counts.**
+   - **Proposal, not applied.** Add an optional input, `cert`, only when a document names the class for that entry.
+     - Source, in order: the certificate, then the maker's datasheet stating BS 3621 or an EN 12209 grade. An LPU belt is not a certificate.
+     - Map, added to W after the blocker and before the LDS round: no cited class → +0; BS 3621, or EN 12209 grade 3 to 5 → **+1 bit**; EN 12209 grade 6 or 7 → **+2 bits**. One bit is 5 LDS points (`round(100 / 20)`).
+     - Effect on the locks now tied at 26: a 5-lever false-gate lock with no cited class stays **26** (the Yale 5-lever sashlock, if it stays uncertified). The same geometry with BS 3621 would score **31**. Grade 6–7 would score **36**, level with today's Chubb Definitive, which already has a detector and would not also take the class bonus unless someone later decides the two stack. Names that already say "BS" (ASEC BS sash, Legge BS sash) are the ones a source could move first. This is not in the scorer.
+4. **Ranges in LPU counts.** **Resolved 2026-11-18.** A bounded part count or mastered count is scored at both ends (`LDS` is the lower score, status `SCORED_RANGE`). An open-ended range stays UNSCORED. Previously:
    - Many entries give ranges ("7-8 unmastered", "≥17 pins", "2-3 mastered") or formats with different counts (Abloy Protec/Exec/Sentry 9 or 11 discs).
    - These stay UNSCORED. Options: score each bound and publish a range, or score the lower bound only.
-5. **LPU as a source vs the author's framework.** The OLRS spec allows LPU page text as a source. The framework v2.0 says LPU tags may not supply inputs. Which rule wins?
+5. **LPU as a source vs the author's framework.** **Resolved 2026-11-18.** An LPU page is allowed only when no manufacturer, patent, teardown, or wiki source states that input. Those inputs are `lpu_only=yes`, and a score that depends on one is flagged on the score row. Previously the spec allowed LPU page text and framework v2 banned it.
 6. **Missing author files.** `user-files/` holds the 11 author files available to the scorer. Of the 29 files the author originally shared, 14 never arrived. A later upload included `OLRS_LDS_v2.3.md`, now at `archive/OLRS_LDS_v2.3.md`. Still not received:
    - `OLRS_section_4_v2.md`, `OLRS_worksheet_pack.md`, `OLRS_full_census.md`
    - LDS v2.3 can now be checked against current v3. Previously noted differences that the file confirms: exact sixths for `f` (the v2.3 table uses 1.000, 0.833, …, 0, despite the "even sevenths" wording; no score differences from that alone); trap provisionally at rank 6 until a stack-reset test is done; a broader keyway trigger ("more than one wall", plus a tool-required test and an exit-cut test, with exclusions). Other v2.3 vs v3 differences are noted in the archive upload.

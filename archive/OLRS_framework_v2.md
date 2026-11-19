@@ -4,7 +4,7 @@
 entirely.
 
 *Proposed for TOOOL stewardship. Prepared by Connor Haft
-(connor.haft@toool.us).*
+([redacted]).*
 
 > **Status: draft for Board review. Not yet a standard.**
 > The scoring formula is frozen at v2.3 pending two bench tests. Title

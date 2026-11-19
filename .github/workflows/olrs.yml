@@ -1,0 +1,30 @@
+name: OLRS checks
+
+on:
+  pull_request:
+
+jobs:
+  olrs:
+    # ubuntu-latest is 26.04, which has no CPython 3.12.3 build. Pin the
+    # runner so the Python pin below can be installed.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.3"
+      - name: Install pytest
+        run: python3 -m pip install pytest
+      - name: Unit tests
+        run: python3 -m pytest tests
+      - name: Reference checks
+        run: python3 src/olrs.py --check
+      - name: Rebuild scores from the input ledger
+        run: python3 src/olrs.py --verify
+      - name: Blocker report
+        run: python3 src/blockers.py
+      - name: Regenerating the score CSVs must not change them
+        run: |
+          python3 src/olrs.py --out /tmp/olrs-ci
+          diff -q /tmp/olrs-ci/olrs_scores.csv data/olrs_scores.csv
+          diff -q /tmp/olrs-ci/olrs_scores_other_belts.csv data/olrs_scores_other_belts.csv

@@ -5,6 +5,7 @@ One file: formula, reference checks, LPU-tag reader, per-lock sourced overrides 
 
 Usage (from the repo root):
     python3 src/olrs.py --check                 # reference checks only
+    python3 src/olrs.py --verify                # rebuild scores from data/inputs.csv and diff; does not write
     python3 src/olrs.py                         # rescore -> data/olrs_scores.csv, data/olrs_scores_other_belts.csv
     python3 src/olrs.py --data PATH --out DIR   # other LPU snapshot / output folder
 Needs Python 3.8+, standard library only.
@@ -36,7 +37,7 @@ def lds(rows,blocker=False):
 REFS=[('Master Lock #5',[(4,'pin',1)],0,2),('Abloy Classic',[(9,'disc',6)],0,38),
  ('Kaba Penta',[(17,'dimple',4)],0,39),('Fichet 450',[(5,'wafer',6),(5,'wafer',6)],0,57),
  ('ASSA Twin 6000',[(6,'pin',5),(5,'slider',2)],0,40),('BiLock 12 unmastered',[(6,'slider',6),(6,'slider',6)],0,62),
- ('Abloy Protec2',[(11,'disc',7)],1,68),('NATO Mersey 14',[(14,'lever',7)],0,72)]
+ ('Abloy Protec2',[(11,'disc',7)],1,68),('NATO Mersey 14',[(14,'lever',7)],1,82)]
 REFS_V1=[('Fichet 450',[(8,'lever',7)],1,52),('ASSA Twin 6000',[(6,'pin',5),(5,'slider',6)],0,55)]
 def check_refs(verbose=True):
     ok=True
@@ -45,6 +46,8 @@ def check_refs(verbose=True):
         for nm,r,b,exp in R:
             W,l=lds(r,b); good=(l==exp); ok&=good
             if verbose: print(f'  {nm:24s} bits={W:6.3f} LDS={l:3d} expected={exp:3d} {"OK" if good else "FAIL"}')
+        if verbose and tag=='v3':
+            print('  note: NATO Mersey 14 expected changed in 3.1.0 from 72 to 82 (bolt-lock blocker)')
     return ok
 
 # ---------------- LPU tag reader (generic scoring) ----------------
@@ -55,7 +58,7 @@ KIND = {'Pin-tumbler':'pin','Dimple':'dimple','Lever':'lever','Lever/sidebar':'l
         'Pump/push':'pump','Magnet':'magnetic'}
 UNRANKED = ['torpedo','shark fin','magic dom','interlocking','tree driver','tree pin','trees','tapered',
             'trampoline','mushroom','bottlenose','forked','graduated spool','rotating gated','rotating finger',
-            'finger pin','fingerpin','sprung slider','opposing overset','pyramid','trap element','trap pin',
+            'finger pin','fingerpin','opposing overset','pyramid','trap element','trap pin',
             'butterfly','profile disc','recessed','anti-bump pin','as pins','pfaffenhain','dom torpedos','active element']
 def name(x): return ' / '.join((m.get('make','')+' '+m.get('model','')).strip() for m in x['makeModels'])
 def line(x):
@@ -143,7 +146,11 @@ def finish(out):
     P=1
     for r in out['_rows']: P*=prow(*r)
     if out['_blk']: P*=4
-    W=math.log2(P); out['bits']=f'{W:.2f}'; out['LDS']=max(0,min(100,round(100*(W-3)/20))); out['status']='SCORED'; out['missing']=''
+    W=math.log2(P); ldsv=max(0,min(100,round(100*(W-3)/20)))
+    out['bits']=f'{W:.2f}'; out['LDS']=ldsv; out['LDS_low']=ldsv; out['LDS_high']=ldsv
+    out['status']='SCORED'; out['missing']=''
+    out.setdefault('lpu_only','yes'); out.setdefault('provisional','no')
+    out.setdefault('_bounds',[tuple(out['_rows'])])
     return out
 
 def lds_of(rows, blk):
@@ -159,17 +166,35 @@ def S(rows, rowtxt, mastered, adj, blk, src, note=''):
     o=dict(rows=rowtxt, mastered=mastered, adjustments=adj, blocker='y' if blk else 'n', bits='', LDS='', status='', missing=note, src=src, _rows=rows, _blk=blk)
     o=finish(o); o['missing']=note; return o
 def U(missing, src_extra='', rows='', blk='n'):
-    return dict(rows=rows, mastered='', adjustments='', blocker=blk, bits='', LDS='', status='UNSCORED', missing=missing, src=src_extra)
+    return dict(rows=rows, mastered='', adjustments='', blocker=blk, bits='', LDS='', LDS_low='', LDS_high='', status='UNSCORED', missing=missing, src=src_extra, lpu_only='no', provisional='no')
+def from_bounds(bound_rows, rowtxt, mastered, adj, blk, src, note='', provisional='no'):
+    """Score each bound. LDS is the lower score. Status is SCORED_RANGE when the bounds differ."""
+    scored=[S(rows, rowtxt, mastered, adj, blk, src, note) for rows in bound_rows]
+    lo=min(scored, key=lambda o: o['LDS']); hi=max(scored, key=lambda o: o['LDS'])
+    lo['LDS_low']=lo['LDS']; lo['LDS_high']=hi['LDS']
+    if lo['LDS']!=hi['LDS']: lo['status']='SCORED_RANGE'
+    lo['_bounds']=bound_rows
+    lo['provisional']=provisional
+    return lo
+def apply_mastered(rows, mastered):
+    """Remove mastered parts from the first rows. Each row stays at least 1. Same rule as Fichet's one-row subtraction."""
+    out=[list(r) for r in rows]; m=int(mastered)
+    for i in range(len(out)):
+        take=min(out[i][0]-1, m); out[i][0]-=take; m-=take
+    if m: return None
+    return [tuple(r) for r in out]
 OV = {
  'e87f0ca2': lambda L: S([(11,'disc',7)],'11 disc false gate','0 (none stated)','disc floor 6; disc-blocking +1 -> 7',True,
      L+' (False gates, Disc controller, Disc blocker system); n=11: https://www.assaabloy.com/nz/en/solutions/products/keying-systems-and-cylinders/keying-platforms/abloy-protec2 ("Symmetrical 11 Disc"); '+REF),
- '735439dd': lambda L: U(f'n: manufacturer gives 9 or 11 discs, LPU entry does not say which (would be LDS {lds_of([(9,"disc",7)],1)} / {lds_of([(11,"disc",7)],1)})',
-     L+'; https://www.assaabloy.com/nz/en/solutions/products/keying-systems-and-cylinders/keying-platforms/abloy-protec ("9 or 11 Disc")', blk='y'),
+ '735439dd': lambda L: from_bounds([[(9,'disc',7)],[(11,'disc',7)]],'9 or 11 disc false gate','0 (none stated)','disc floor 6; disc-blocking +1 -> 7',True,
+     L+'; https://www.assaabloy.com/nz/en/solutions/products/keying-systems-and-cylinders/keying-platforms/abloy-protec ("9 or 11 Disc")', 'bounded disc count, both ends scored'),
  '1a7a23d4': lambda L: S([(11,'disc',6)],'11 disc false gate','0 (none stated)','disc floor 6',True,
      L+' (False gates, Disc controller); n=11 (9 code + 2 zero discs) for Disklock Pro: '+TOOOL2, 'Novel (padlock) disc count not separately sourced; Disklock Pro figure used'),
  '87eaa964': lambda L: S([(11,'disc',6)],'11 disc false gate','0 (none stated)','disc floor 6',False, L+' (False gates); n=11: '+TOOOL2),
- 'fc627b17': lambda L: U(f'n: 9 or 11 discs depending on format (would be LDS {lds_of([(9,"disc",6)],0)} / {lds_of([(11,"disc",6)],0)})', L+'; '+TOOOL2+'; https://www.lockwiki.com/index.php/Abloy_Exec'),
- '2ae6a691': lambda L: U(f'n: 11 or 9 discs per Abloy (would be LDS {lds_of([(9,"disc",6)],0)} / {lds_of([(11,"disc",6)],0)})', L+'; https://eurogrupsa.com.ua/wp-content/uploads/2021/06/ABLOY-keys-2019.pdf'),
+ 'fc627b17': lambda L: from_bounds([[(9,'disc',6)],[(11,'disc',6)]],'9 or 11 disc false gate','0 (none stated)','disc floor 6',False,
+     L+'; '+TOOOL2+'; https://www.lockwiki.com/index.php/Abloy_Exec', 'bounded disc count, both ends scored'),
+ '2ae6a691': lambda L: from_bounds([[(9,'disc',6)],[(11,'disc',6)]],'9 or 11 disc false gate','0 (none stated)','disc floor 6',False,
+     L+'; https://eurogrupsa.com.ua/wp-content/uploads/2021/06/ABLOY-keys-2019.pdf', 'bounded disc count 9 or 11, both ends scored'),
  'cad3eff0': lambda L: U('n: only code-disc count published (9); total incl. rear zero discs (1 or 2) not stated', L+'; https://blackbag.toool.nl/wp-content/uploads/2023/10/lockcon2023_idanhurja_talk_handout_version.pdf'),
  '12ff8c25': lambda L: U('n: only code-disc count published (10); total incl. rear zero discs not stated', L+'; https://blackbag.toool.nl/wp-content/uploads/2023/10/lockcon2023_idanhurja_talk_handout_version.pdf'),
  '57fbcb1b': lambda L: S([(10,'disc',6)],'10 disc false gate','0 (none stated)','disc floor 6',False,
@@ -198,21 +223,87 @@ OV = {
  'ab1e901f': lambda L: U(f'shape not in rank table: sprung sliders (rule example). Note: the spec reference "BiLock 12 unmastered = 62" scores this exact lock; adopt it if the reference overrides the rule', L+'; '+REF),
 }
 OV['c800618f']=lambda L: S([(4,'pin',1)],'4 pin standard','0 (none stated)','none',False, L+'; n=4 and all-standard: '+REF)
-OV['da09d849']=lambda L: S([(9,'disc',6)],'9 disc false gate','0 (none stated)','disc floor 6',False, L+' (False gates); n=9: '+REF)
+OV['da09d849']=lambda L: from_bounds([[(5,'disc',6)],[(11,'disc',6)]],'5 to 11 disc false gate','0 (none stated)','disc floor 6',False,
+    L+' (False gates); n: https://www.assaabloy.com/nz/en/solutions/products/keying-systems-and-cylinders/keying-platforms/abloy-classic ("Asymmetrical 5 to 11 Disc"); https://www.lockwiki.com/index.php/Abloy_Classic ("5 to 11")',
+    'formula check n=9 is not used; manufacturer gives a bounded range')
 NOTES = {'68b5a797':'(spec reference Kaba Penta n=17 -> 39 lies in this range but cannot fix n)'}
 # ---------------- build / write ----------------
+_OPEN_COUNT=re.compile(r'[<>≥≤]|\bor more\b|\bor fewer\b|\bup to\b|\d+\+|\busually\b', re.I)
+_BOUND_N=re.compile(r'(\d+)\s*(?:-|–|to|or)\s*(\d+)\s*(pins?|pin stacks|stacks|levers?|sliders?|discs?|wafers?)', re.I)
+_BOUND_M=re.compile(r'(\d+)\s*(?:-|–|to)\s*(\d+)\s*mastered', re.I)
+NOT_LPU_ONLY={'c800618f','c7d2eca1','2ae1e0b8','8ad36e8a','fb5a9eb7','85d93eb1','ef4e0295','f7452b9f'}
+PROVISIONAL_IDS={'533c7408','1e197456'}
+def _sprung(x):
+    t=(' '.join([x.get('version') or '']+list(x.get('features') or [])+[x.get('notes') or ''])).lower().replace('unsprung slider','')
+    return 'sprung slider' in t
+def try_range(x):
+    """Score both ends of one bounded n or mastered range. Open-ended counts stay unscored. None means leave the row unscored."""
+    v=x.get('version') or ''
+    if not v: return None
+    nm=_BOUND_N.search(v); mm=_BOUND_M.search(v)
+    if not nm and not mm: return None
+    if _OPEN_COUNT.search(v) and not nm: return None
+    feats=[f for f in (x.get('features') or []) if f not in ('Flickr Update','Latest Changelog','Under Review ⚑')]
+    mech=x.get('lockingMechanisms') or []
+    kinds=[KIND.get(m) for m in mech]
+    if not mech or None in kinds or len(dict.fromkeys(kinds))!=1: return None
+    if 'Pin-in-pin' in feats or 'pin-in-pin' in v.lower(): return None
+    kind=list(dict.fromkeys(kinds))[0]
+    text=' '.join([v]+feats+[x.get('notes') or ''])
+    rank, why = shape_rank(kind, text, feats)
+    if rank is None: return None
+    adj=[]
+    if kind=='lever': rank+=1; adj.append('lever +1')
+    if kind=='disc' and rank<6: rank=6
+    if 'Disc blocker system' in feats: rank+=1; adj.append('disc-blocking +1')
+    if kind=='dimple':
+        rm=re.search(r'(\d+)\s*(?:\+\s*)?(rows?|directions)', v)
+        if not rm: return None
+        if int(rm.group(1))>=3: rank+=1; adj.append('restricted keyway, >=3 rows +1')
+    rank=min(rank,7)
+    blocker=any(k in feats for k in ('Disc controller','Interactive element'))
+    if nm:
+        n_bounds=(int(nm.group(1)), int(nm.group(2)))
+    else:
+        nums=set(int(a) for a,_ in parse_n(v))
+        if mm: nums-={int(mm.group(1)), int(mm.group(2))}
+        if len(nums)!=1: return None
+        n0=nums.pop(); n_bounds=(n0, n0)
+    m_bounds=(int(mm.group(1)), int(mm.group(2))) if mm else (0, 0)
+    nets=[]
+    for n in n_bounds:
+        for m in m_bounds:
+            nets.append(max(1, n-m))
+    bounds=[[(n, kind, rank)] for n in sorted(set(nets))]
+    nlo, nhi = n_bounds
+    mlo, mhi = m_bounds
+    rowtxt=(f'{nlo} to {nhi} {kind}' if nlo!=nhi else f'{nlo} {kind}')+f' {why}'
+    if mlo!=mhi: rowtxt += f', mastered {mlo} to {mhi}'
+    mtxt=f'{mlo}-{mhi}' if mlo!=mhi else ('0 (none stated)' if mlo==0 else str(mlo))
+    return from_bounds(bounds, rowtxt, mtxt, '; '.join(adj) or 'none', blocker, LPU.format(x['id']), 'bounded range, both ends scored')
 def build(entries):
     out=[]
     for x in entries:
         L=LPU.format(x['id'])
         o = OV[x['id']](L) if x['id'] in OV else generic(x)
+        if o['status']=='UNSCORED' and x['id'] not in OV:
+            ranged=try_range(x)
+            if ranged: o=ranged
         if x['id'] in NOTES: o['missing']=(o['missing']+' '+NOTES[x['id']]).strip()
         if not o['src']: o['src']=L
+        if str(o['status']).startswith('SCORED'):
+            o['lpu_only']='no' if x['id'] in NOT_LPU_ONLY else 'yes'
+            o['provisional']='yes' if (_sprung(x) or x['id'] in PROVISIONAL_IDS) else 'no'
+        else:
+            o['lpu_only']='no'; o['provisional']='no'
+            o.setdefault('LDS_low',''); o.setdefault('LDS_high','')
         out.append(dict(lpu_id=x['id'], belt=x['belt'], lock=name(x)+(f" ({x['version']})" if x.get('version') else ''),
            rows=o['rows'], mastered=o['mastered'], adjustments=o['adjustments'], blocker=o['blocker'], bits=o['bits'],
-           LDS=o['LDS'], status=o['status'], missing_input=o['missing'], sources=o['src'], _line=line(x)))
+           LDS=o['LDS'], LDS_low=o.get('LDS_low',''), LDS_high=o.get('LDS_high',''), status=o['status'],
+           missing_input=o['missing'], sources=o['src'], lpu_only=o['lpu_only'], provisional=o['provisional'],
+           _line=line(x), _bounds=o.get('_bounds'), _rows=o.get('_rows'), _blk=o.get('_blk')))
     return out
-COLS=['lpu_id','belt','lock','rows','mastered','adjustments','blocker','bits','LDS','status','missing_input','sources']
+COLS=['lpu_id','belt','lock','rows','mastered','adjustments','blocker','bits','LDS','LDS_low','LDS_high','status','missing_input','sources','lpu_only','provisional']
 def write(fn, rows):
     with open(fn,'w',newline='',encoding='utf-8') as f:
         w=csv.DictWriter(f,COLS,extrasaction='ignore'); w.writeheader(); w.writerows(rows)
@@ -267,8 +358,8 @@ V3 = {
      L+' (False gates, 0 mastered); 2x5 wafers, 2 sidebars, no fence blocker documented: '+FICH),
  '4abcb403': lambda L: S([(4,'wafer',6),(5,'wafer',6)],'4 wafer false gate x 5 wafer false gate (10 - 1 mastered)','1','none',False,
      L+' (False gates, 1 mastered lever); 2x5 wafers: '+FICH, 'mastered element removed from one row (rows symmetric)'),
- 'f29a212f': lambda L: S([(14,'lever',7)],'14 lever false gate','0 (none stated)','lever +1 -> 7',False, L+' (14 lever); false gates: '+MERS,
-     'Lockwiki says 14-lever lacks the extra (10-lever) bolt-blocking mechanism; no blocker applied'),
+ 'f29a212f': lambda L: S([(14,'lever',7)],'14 lever false gate','0 (none stated)','lever +1 -> 7; bolt-lock blocker x4',True, L+' (14 lever); false gates and bolt locking mechanism: '+MERS,
+     '3.1.0 counts the bolt-locking mechanism as a blocker. Check 72 -> 82.'),
  '4f2ed774': lambda L: S([(10,'lever',7)],'10 lever false gate','0 (none stated)','lever +1 -> 7; bolt-block blocker x4',True,
      L+' (10 lever); false gates: '+MERS+'; blocker: '+MERS_BLK, 'Lockwiki: bolt-block present in later 10-lever iterations (LPU entry does not name iteration)'),
  '5a4310d5': lambda L: S([(8,'lever',7)],'8 lever false gate','0 (none stated)','lever +1 -> 7; lever-freeze (tumbler lock) blocker x4',True,
@@ -284,9 +375,29 @@ V3 = {
  'e87f0ca2': lambda L: S([(11,'disc',7)],'11 disc false gate','0 (none stated)','disc floor 6; disc-blocking +1 -> 7',True,
      L+' (False gates, Disc controller, Disc blocker system); n=11: https://www.assaabloy.com/nz/en/solutions/products/keying-systems-and-cylinders/keying-platforms/abloy-protec2 ("Symmetrical 11 Disc")'),
  'c800618f': lambda L: S([(4,'pin',1)],'4 pin standard','0 (none stated)','none',False,
-     L+'; n=4: https://www.masterlock.com/products/product/5 ("4-pin W1 cylinder"); all-standard: '+REF, 'pin shape still only from the t1u check example'),
- 'ab1e901f': lambda L: U('shape not in rank table: sprung sliders (left unranked by user decision 2026-11-11). Counts sourced: 2 rows x 6 sliders, each row own sidebar, 1 false gate per pin',
-     L+'; '+LW2+'BiLock_NG; '+LW2+'BiLock_FG'),
+     L+'; n=4: https://www.masterlock.com/products/product/5 ("4-pin W1 cylinder"); standard pins: https://lockepedia.weebly.com/master-lock-no-5.html ("the W1 cylinder, which contains 4 standard pins")',
+     'manufacturer page does not say standard; LockEpedia does'),
+ 'ab1e901f': lambda L: S([(6,'slider',6),(6,'slider',6)],'6 slider false gate x 6 slider false gate','0','sprung slider ranked by gate shape (provisional)',False,
+     L+'; '+LW2+'BiLock_NG; '+LW2+'BiLock_FG; https://www.lockpickingforensics.com/articles/bilock.pdf',
+     'PROVISIONAL. Datagram & King, Beating the BiLock: 12 pins, two rows of 6, false gates, spring-biased.'),
+ 'e3058619': lambda L: from_bounds([apply_mastered([(6,'slider',6),(6,'slider',6)],1), apply_mastered([(6,'slider',6),(6,'slider',6)],2)],
+     '2 x 6 slider false gate, mastered 1 to 2','1-2','sprung slider ranked by gate shape (provisional)',False,
+     L+'; '+LW2+'BiLock_NG; https://www.lockpickingforensics.com/articles/bilock.pdf', 'PROVISIONAL. Mastered count is the LPU version.'),
+ '5b60be8a': lambda L: from_bounds([apply_mastered([(6,'slider',6),(6,'slider',6)],3), apply_mastered([(6,'slider',6),(6,'slider',6)],4)],
+     '2 x 6 slider false gate, mastered 3 to 4','3-4','sprung slider ranked by gate shape (provisional)',False,
+     L+'; '+LW2+'BiLock_NG; https://www.lockpickingforensics.com/articles/bilock.pdf', 'PROVISIONAL. Mastered count is the LPU version.'),
+ '9ed006d4': lambda L: from_bounds([apply_mastered([(6,'slider',6),(6,'slider',6)],5), apply_mastered([(6,'slider',6),(6,'slider',6)],6)],
+     '2 x 6 slider false gate, mastered 5 to 6','5-6','sprung slider ranked by gate shape (provisional)',False,
+     L+'; '+LW2+'BiLock_NG; https://www.lockpickingforensics.com/articles/bilock.pdf', 'PROVISIONAL. Mastered count is the LPU version.'),
+ 'f70b9b33': lambda L: from_bounds([apply_mastered([(6,'slider',6),(6,'slider',6)],7), apply_mastered([(6,'slider',6),(6,'slider',6)],8)],
+     '2 x 6 slider false gate, mastered 7 to 8','7-8','sprung slider ranked by gate shape (provisional)',False,
+     L+'; '+LW2+'BiLock_NG; https://www.lockpickingforensics.com/articles/bilock.pdf', 'PROVISIONAL. Mastered count is the LPU version.'),
+ '533c7408': lambda L: S([(6,'slider',6),(6,'slider',6)],'6 slider false gate x 6 slider false gate','0','sprung slider ranked by gate shape (provisional)',False,
+     L+' (False gates, 0 mastered); 2 sidebars x 6: '+LW2+'EVVA_Dual',
+     'PROVISIONAL. Lockwiki calls the sliders spring-biased. LPU does not use the sprung-slider tag.'),
+ '1e197456': lambda L: from_bounds([apply_mastered([(6,'slider',6),(6,'slider',6)],m) for m in (1,4)],
+     '2 x 6 slider false gate, mastered 1 to 4','1-4','sprung slider ranked by gate shape (provisional)',False,
+     L+'; '+LW2+'EVVA_Dual', 'PROVISIONAL. Mastered count is the LPU range 1-4.'),
 }
 OV.update(V3)
 NOTES.pop('ab1e901f',None)
@@ -305,7 +416,7 @@ def product_lines(entries):
     return {x['id']:fnd(key(x['makeModels'][0])) for x in entries}
 def summary(A,B,br,threshold=760):
     sc=[r for r in A if r['status']=='SCORED']
-    out=[f"Black+Red: SCORED {len(sc)} / UNSCORED {len(A)-len(sc)}",
+    out=[f"Black+Red: SCORED {len(sc)} / UNSCORED {sum(r['status']=='UNSCORED' for r in A)} / SCORED_RANGE {sum(r['status']=='SCORED_RANGE' for r in A)}",
          f"SCORED at 55+: {sum(r['LDS']>=55 for r in sc)}; at 68+: {sum(r['LDS']>=68 for r in sc)}"]
     pl=product_lines(br); cnt=collections.Counter(); top=[]
     for r in sorted(sc,key=lambda r:-r['LDS']):
@@ -314,15 +425,125 @@ def summary(A,B,br,threshold=760):
     t=sum(r['LDS'] for r in top)
     out.append(f"Top 15 SCORED (max 2 per product line) = {t}; Grandmaster threshold {threshold}: {'reached' if t>=threshold else 'not reached'}")
     sb=sum(r['status']=='SCORED' for r in B)
-    out.append(f"Other belts: SCORED {sb} / UNSCORED {len(B)-sb}")
+    out.append(f"Other belts: SCORED {sb} / UNSCORED {sum(r['status']=='UNSCORED' for r in B)} / SCORED_RANGE {sum(r['status']=='SCORED_RANGE' for r in B)}")
     return out, top
+def _prow_s(n, s, rank):
+    """Same arithmetic as prow(), with s given instead of looked up. Used by --verify."""
+    f=F[min(int(rank),7)]; q=(1+f)/2
+    c=s**(1-f)*math.log2(s)**f
+    if f==1: return c*n
+    return c*(1-q**n)/(q**n*(1-q))
+def _score_rows(formula_rows, blocker):
+    P=1
+    for n,s,rank in formula_rows: P*=_prow_s(n,s,rank)
+    if blocker: P*=4
+    W=math.log2(P)
+    return f'{W:.2f}', max(0,min(100,round(100*(W-3)/20)))
+def verify_ledger(ledger_path, score_paths, verbose=True):
+    """Rebuild LDS, bits, status and blocker from the ledger and diff the score CSVs.
+
+    rank in the ledger is the rank that enters the formula (adjustments already applied).
+    n is already net of mastered. Rows are multiplied. A blocker value of y multiplies by 4.
+    Does not write the score files.
+    """
+    with open(ledger_path, newline='', encoding='utf-8') as f:
+        ledger=list(csv.DictReader(f))
+    by=collections.defaultdict(list)
+    locks_order=[]
+    for row in ledger:
+        if row['lpu_id'] not in by: locks_order.append(row['lpu_id'])
+        by[row['lpu_id']].append(row)
+    committed={}
+    for path in score_paths:
+        with open(path, newline='', encoding='utf-8') as f:
+            for r in csv.DictReader(f):
+                committed[r['lpu_id']]=r
+    mismatches=[]
+    n_scored=0
+    for lid in locks_order:
+        rows=by[lid]
+        got=committed.get(lid)
+        if got is None:
+            mismatches.append(f'{lid}: in the ledger, not in the score files')
+            continue
+        formula={}
+        blocker=None
+        missing=None
+        for r in rows:
+            if r['input'] in ('n','s','rank') and re.fullmatch(r'\d+', (r['value'] or '').strip()):
+                formula.setdefault(r['row'] or '1', {})[r['input']]=int(r['value'])
+            elif r['input']=='blocker':
+                blocker=r['value'].strip().lower() in ('y','yes','true','1')
+            elif r['input'] in ('n','rank','s'):
+                missing=r['value']
+        complete = formula and all(k in rec for rec in formula.values() for k in ('n','s','rank'))
+        if complete and missing is None:
+            groups=collections.defaultdict(list)
+            for key, rec in formula.items():
+                m=re.match(r'(\d+)([a-z]?)$', key or '')
+                suf=m.group(2) if m else ''
+                idx=int(m.group(1)) if m else 0
+                groups[suf].append((idx, rec['n'], rec['s'], rec['rank']))
+            scored=[]
+            for suf, items in groups.items():
+                items.sort()
+                bits, lds = _score_rows([(n,s,rank) for _,n,s,rank in items], bool(blocker))
+                scored.append((lds, bits))
+            scored.sort()
+            lds, bits = scored[0]
+            lds_hi = scored[-1][0]
+            status = 'SCORED_RANGE' if lds!=lds_hi else 'SCORED'
+            n_scored += 1
+            problems=[]
+            if str(got['LDS'])!=str(lds): problems.append(f'LDS ledger {lds} csv {got["LDS"]!r}')
+            if str(got['bits'])!=str(bits): problems.append(f'bits ledger {bits} csv {got["bits"]!r}')
+            if got['status']!=status: problems.append(f'status ledger {status} csv {got["status"]}')
+            if 'LDS_low' in got and str(got['LDS_low'])!=str(lds): problems.append(f'LDS_low ledger {lds} csv {got["LDS_low"]!r}')
+            if 'LDS_high' in got and str(got['LDS_high'])!=str(lds_hi): problems.append(f'LDS_high ledger {lds_hi} csv {got["LDS_high"]!r}')
+            csv_blk = got['blocker'].strip().lower()=='y'
+            if bool(blocker)!=csv_blk: problems.append(f'blocker ledger {blocker} csv {got["blocker"]!r}')
+            if 'lpu_only' in got:
+                flag='yes' if any((r.get('lpu_only')=='yes') for r in rows) else 'no'
+                if got['lpu_only']!=flag: problems.append(f'lpu_only ledger {flag} csv {got["lpu_only"]!r}')
+            if 'provisional' in got:
+                flag='yes' if any((r.get('provisional')=='yes') for r in rows) else 'no'
+                if got['provisional']!=flag: problems.append(f'provisional ledger {flag} csv {got["provisional"]!r}')
+            if problems:
+                mismatches.append(lid+' '+got['lock']+': '+'; '.join(problems))
+        else:
+            miss_rows=[r for r in rows if r['input'] not in ('mastered','blocker','adjustment') or not re.fullmatch(r'\d+', (r.get('value') or '').strip())]
+            # UNSCORED ledger rows store the missing text in value
+            stated=rows[0]['value'] if len(rows)==1 else missing
+            problems=[]
+            if got['status']!='UNSCORED': problems.append(f'status ledger UNSCORED csv {got["status"]}')
+            if (got.get('LDS') or '')!='': problems.append(f'LDS expected blank, csv {got["LDS"]!r}')
+            if stated!=(got.get('missing_input') or ''): problems.append('missing_input does not match the ledger value')
+            if problems:
+                mismatches.append(lid+' '+(got.get('lock') or '')+': '+'; '.join(problems))
+    extra=sorted(set(committed)-set(by))
+    for lid in extra:
+        mismatches.append(f'{lid}: in the score files, not in the ledger')
+    if verbose:
+        print(f'verify: ledger locks {len(by)}, score-file locks {len(committed)}, scored from ledger {n_scored}')
+        if mismatches:
+            print(f'VERIFY FAIL: {len(mismatches)}')
+            for m in mismatches[:50]:
+                print(' ', m)
+        else:
+            print('verify OK')
+    return not mismatches
 def main():
     global d
     ap=argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--data',default=os.path.join(ROOT,'data','lpu_snapshot.json'))
     ap.add_argument('--out',default=os.path.join(ROOT,'data'))
     ap.add_argument('--check',action='store_true',help='run reference checks only')
+    ap.add_argument('--verify',action='store_true',help='rebuild scores from data/inputs.csv and diff; do not write')
     a=ap.parse_args()
+    if a.verify:
+        scores=[os.path.join(a.out,'olrs_scores.csv'), os.path.join(a.out,'olrs_scores_other_belts.csv')]
+        ledger=os.path.join(ROOT,'data','inputs.csv')
+        sys.exit(0 if verify_ledger(ledger, scores) else 1)
     ok=check_refs()
     if a.check: sys.exit(0 if ok else 1)
     d=json.load(open(a.data,encoding='utf-8'))
