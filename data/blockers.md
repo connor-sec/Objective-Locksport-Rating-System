@@ -8,19 +8,19 @@ UNSCORED locks: **797**. SCORED locks are not counted here.
 
 | Rank | Missing input | Locks |
 |---|---|---|
-| 1 | n (part count not stated) | 503 |
-| 2 | n (LPU gives a range) | 76 |
+| 1 | n (part count not stated) | 497 |
+| 2 | n (LPU gives a range) | 75 |
 | 3 | per-row part counts | 65 |
 | 4 | pin/dimple shape not stated | 43 |
 | 5 | mechanism has no position count | 25 |
 | 6 | pin-in-pin | 20 |
-| 7 | shape of lever row not stated | 15 |
-| 8 | shape not in rank table | 11 |
-| 9 | locking mechanism not listed | 8 |
-| 10 | n: sources conflict | 7 |
+| 7 | shape of lever row not stated | 14 |
+| 8 | shape not in rank table | 12 |
+| 9 | n: sources conflict | 8 |
+| 10 | locking mechanism not listed | 8 |
 | 11 | shape of slider row not stated | 6 |
 | 12 | mastered count is a range | 5 |
-| 13 | shape of pump row not stated | 3 |
+| 13 | shape of pump row not stated | 2 |
 | 14 | n: only code-disc count published | 2 |
 | 15 | wafer pair interaction not in rank table (gut write-up: 16 independent wafer elements, 12 in left/right pairs, | 1 |
 | 16 | mastered count | 1 |
@@ -28,15 +28,22 @@ UNSCORED locks: **797**. SCORED locks are not counted here.
 | 18 | shape rank of rotary tumblers: no source states false gates or another ranked shape (MIWA says only "anti-pick | 1 |
 | 19 | n (pin count and finger-pin count not stated). R27 would rank the rotating finger pins as sliders. The version | 1 |
 | 20 | n (open-ended, and the bounds conflict: locksmith pages "up to 19 pins"; ALPHA page for the Forst cylinder "up | 1 |
-| 21 | blocker status | 1 |
-| 22 | barrel/gin without countermilling | 1 |
+| 21 | n (open-ended: ALPHA, 12 to a maximum of 20 pins, 4 directions). Anti-picking pins stay unranked. | 1 |
+| 22 | shape of pump row not stated. Matt Blaze: the current Bramah uses 7 sliders and one true notch per slider, not a false gate. LPU tags this row Pump/push. Not reclassified. | 1 |
+| 23 | blocker status | 1 |
+| 24 | shape of lever row not stated. Snapshot version says 10 levers; a later LPU belt list says 11. No false-gate source for the Praetor B. | 1 |
+| 25 | magnet tumbler count not stated. Catalogue: E6 key has 6 dimples; 83EC has 4. A locksmith reads the dimples as | 1 |
+| 26 | magnet tumbler count not stated. Catalogue: 83EC key has 4 dimples. A locksmith reads the dimples as pin count | 1 |
+| 27 | n not stated for the 4440 series. One teardown describes that specimen as 5 guard levers plus 6 renter levers, | 1 |
+| 28 | n (open-ended: Vachette AXI'TEC, up to 29 pins on 5 rows). Pin shape is not stated. | 1 |
+| 29 | barrel/gin without countermilling | 1 |
 
 ## By input type
 
 | Input | Locks |
 |---|---|
-| n | 691 |
-| rank | 66 |
+| n | 693 |
+| rank | 64 |
 | s | 33 |
 | mastered | 6 |
 | blocker | 1 |
@@ -71,19 +78,19 @@ A product line is every LPU entry that shares a make and model, the same groupin
 | 22 | dom rn | 3 | n (part count not stated) (3) |
 | 23 | alpha 1000 | 3 | n (LPU gives a range) (2) |
 | 24 | fichet f3d | 2 | shape of pump row not stated (2) |
-| 25 | hori trident | 2 | shape not in rank table (1) |
-| 26 | ikon wsw | 2 | per-row part counts (2) |
-| 27 | assa twin exclusive | 2 | mechanism has no position count (2) |
-| 28 | bks janus | 2 | n (LPU gives a range) (2) |
-| 29 | goal z | 2 | n (LPU gives a range) (2) |
-| 30 | lockman megacross | 2 | n (part count not stated) (1) |
-| 31 | mul-t-lock mt5+ | 2 | per-row part counts (2) |
-| 32 | abus plus | 2 | n (part count not stated) (2) |
-| 33 | alpha fb | 2 | n (LPU gives a range) (2) |
-| 34 | ikon tk5 sperwellenprofil | 2 | per-row part counts (2) |
-| 35 | kaba 14 | 2 | n (LPU gives a range) (2) |
-| 36 | kaba ace | 2 | n (LPU gives a range) (2) |
-| 37 | kaba gemini | 2 | n (LPU gives a range) (2) |
-| 38 | kaba gemini plus | 2 | n (LPU gives a range) (2) |
-| 39 | keso 8000ω² | 2 | n (LPU gives a range) (2) |
-| 40 | miwa ps | 2 | n (LPU gives a range) (2) |
+| 25 | (unknown) | 2 | n: sources conflict (1) |
+| 26 | hori trident | 2 | shape not in rank table (1) |
+| 27 | ikon wsw | 2 | per-row part counts (2) |
+| 28 | assa twin exclusive | 2 | mechanism has no position count (2) |
+| 29 | bks janus | 2 | n (LPU gives a range) (2) |
+| 30 | goal z | 2 | n (LPU gives a range) (2) |
+| 31 | lockman megacross | 2 | n (part count not stated) (1) |
+| 32 | mul-t-lock mt5+ | 2 | per-row part counts (2) |
+| 33 | abus plus | 2 | shape not in rank table (1) |
+| 34 | alpha fb | 2 | n (open-ended: ALPHA, 12 to a maximum of 20 pins, 4 directions). Anti-picking pins stay unranked. (1) |
+| 35 | ikon tk5 sperwellenprofil | 2 | per-row part counts (2) |
+| 36 | kaba 14 | 2 | n (LPU gives a range) (2) |
+| 37 | kaba ace | 2 | n (LPU gives a range) (2) |
+| 38 | kaba gemini | 2 | n (LPU gives a range) (2) |
+| 39 | kaba gemini plus | 2 | n (LPU gives a range) (2) |
+| 40 | keso 8000ω² | 2 | n (LPU gives a range) (2) |

@@ -118,7 +118,7 @@ In the snapshot as Unranked, and not in the score files: `c1c7e9d2` (Unranked, c
 
 Section 4 says the 16 scored locks total 622 across a best 15, and that International Master (720) and Grandmaster (920) cannot be earned yet. The best 15 of those worksheet scores is **622**, which matches 622. 622 is below 920, so that claim was true of the worksheet set under the old threshold.
 
-v3.1 uses a fixed Grandmaster threshold of **760**, not 920. Exact SCORED locks now: **54**. Sum of every exact LDS: **1873**. Top 15 exact scores, max 2 per product line: **903**. Locks at 55+: **10**. Locks at 68+: **3**.
+v3.1 uses a fixed Grandmaster threshold of **760**, not 920. Exact SCORED locks now: **55**. Sum of every exact LDS: **1901**. Top 15 exact scores, max 2 per product line: **903**. Locks at 55+: **10**. Locks at 68+: **3**.
 
 The published top 15 is 903, which is above 760 and above 720. The point gates in the old title table that can be checked from scores — 3 locks at 55+, 1 lock at 68+, and a best-15 total — are met by the corpus. The claim that Grandmaster is unreachable on points does **not** hold under v3.1. Whether any one picker has the opens is not in this repo, so the "cannot be earned yet" sentence about people can't be tested.
 
@@ -155,7 +155,7 @@ Section 4's catalogue sizes (pin 438, dimple 251, lever 109, slider 74, disc 37,
 | Wafer | 28 |
 | Pump/push | 43 |
 
-Wafer and disc are still the thin classes. The specific catalogue numbers do not hold. "Scoreable from published detail" was their browser census, not a list we can rerun. Current exact scores plus ranges are 66 locks, not their pin-80 / dimple-63 / lever-46 figures.
+Wafer and disc are still the thin classes. The specific catalogue numbers do not hold. "Scoreable from published detail" was their browser census, not a list we can rerun. Current exact scores plus ranges are 67 locks, not their pin-80 / dimple-63 / lever-46 figures.
 
 ## e. Addendum A-1 corrections
 

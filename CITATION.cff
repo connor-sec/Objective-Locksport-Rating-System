@@ -5,10 +5,10 @@ type: dataset
 authors:
   - family-names: Haft
     given-names: Connor
-version: 3.2.0
+version: 3.2.1
 date-released: 2026-11-19
 repository-code: https://github.com/connor-sec/Objective-Locksport-Rating-System
 abstract: >-
   Lock Difficulty Score (LDS), a 0–100 score computed from a lock's published
-  construction. Version 3.2.0 ranks rotating finger pins as sliders
-  (provisional) and splits Disklock Pro from Novel.
+  construction. Version 3.2.1 scores the MIWA LS7 from the catalogue
+  and clears the ASSA 600 lpu_only flag from a gut.

@@ -4,6 +4,15 @@ All score changes are listed as old → new. Summary lines use the same rules ea
 
 From 3.0.0 onward the version numbers are semantic versions. A rule change is a minor version. A data correction is a patch. The v1, v2, and v3 headings below are the pre-semver series.
 
+## 3.2.1: 2026-11-19, Red-belt data
+
+No rule change.
+
+- MIWA LS7 (`814c5368`) UNSCORED → 28 provisional. Catalogue: 7 tumblers and a false-gate groove. `lpu_only` no.
+- ASSA 600 (`29ab2852`) stays 21. `lpu_only` yes → no. A gut states six chambers, gin drivers, and matched countermilling.
+- MIWA E6 / 83EC split. `9094ca58` is E6. `9094ca58-83ec` is 83EC. Both stay UNSCORED. The catalogue gives 6 and 4 key dimples. The magnet count is not stated.
+- Top 15 stays 903.
+
 ## 3.2.0: 2026-11-19, rotating finger pins
 
 Approved by Connor. A rule change, so the minor version moves 3.1.0 → 3.2.0.
