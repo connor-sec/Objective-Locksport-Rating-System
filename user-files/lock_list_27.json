@@ -1,0 +1,137 @@
+[
+ {
+  "id": "f96de7cc",
+  "name": "ABUS D10",
+  "version": ""
+ },
+ {
+  "id": "5c0d870b",
+  "name": "ABUS E20, E30, E60, E70, NP (6-pin)",
+  "version": ""
+ },
+ {
+  "id": "7130d7c3",
+  "name": "ABUS EC550, EC660",
+  "version": ""
+ },
+ {
+  "id": "fe84cc3c",
+  "name": "ABUS K14, KV14, KY14",
+  "version": ""
+ },
+ {
+  "id": "d9e3829f",
+  "name": "ASSA 500, Flexcore/Flexcore Plus",
+  "version": "5 pin with barrels and matched countermilling"
+ },
+ {
+  "id": "d08aa492",
+  "name": "ASSA 700",
+  "version": "7 pin with spools and no countermilling"
+ },
+ {
+  "id": "ee04714f",
+  "name": "BASI K6-RT",
+  "version": ""
+ },
+ {
+  "id": "f9aceec0",
+  "name": "CISA C3000",
+  "version": ""
+ },
+ {
+  "id": "14481dfb",
+  "name": "EVVA DPI",
+  "version": "pin-tumbler version"
+ },
+ {
+  "id": "af99d1cb",
+  "name": "EVVA DPX",
+  "version": "pin-tumbler version"
+ },
+ {
+  "id": "92f98042",
+  "name": "Gege ANS-2",
+  "version": ""
+ },
+ {
+  "id": "0037a89f",
+  "name": "Gege AP3000",
+  "version": ""
+ },
+ {
+  "id": "aa7fc00e",
+  "name": "Gege pExtra / Alfa \"pExtra\"",
+  "version": "5 pin"
+ },
+ {
+  "id": "d1896bf9",
+  "name": "IKON P031 N6, P031 AEP10",
+  "version": "N6 or AEP10 profile"
+ },
+ {
+  "id": "5c2f5101",
+  "name": "Kaba 8",
+  "version": "2 row and 3 row, <9 pins"
+ },
+ {
+  "id": "c8c0ee06",
+  "name": "Kryptonite Disk Detainer",
+  "version": ""
+ },
+ {
+  "id": "17270f9c",
+  "name": "Lucznik E8",
+  "version": ""
+ },
+ {
+  "id": "1c01212e",
+  "name": "Lucznik LC / GTV MPS / Mila Evo",
+  "version": ""
+ },
+ {
+  "id": "bc6f6e7c",
+  "name": "M&C Matrix",
+  "version": "no sidebar"
+ },
+ {
+  "id": "aec0c82d",
+  "name": "Mul-T-Lock Classic, Interactive",
+  "version": "4 pins, 4 spooled drivers"
+ },
+ {
+  "id": "3af6c54b",
+  "name": "Opnus XZ",
+  "version": ""
+ },
+ {
+  "id": "0a12f032",
+  "name": "Securit S20##",
+  "version": ""
+ },
+ {
+  "id": "55511995",
+  "name": "TrioVing 508 / Ving Vingcard 55##",
+  "version": "with trampoline pins"
+ },
+ {
+  "id": "97c2b9be",
+  "name": "VSR 2-row",
+  "version": ""
+ },
+ {
+  "id": "67c4159c",
+  "name": "Vachette VIP, VIP+",
+  "version": ""
+ },
+ {
+  "id": "fe088de0",
+  "name": "Winkhaus Titan",
+  "version": ""
+ },
+ {
+  "id": "c1e91978",
+  "name": "Yale KM 1 star Superior",
+  "version": ""
+ }
+]

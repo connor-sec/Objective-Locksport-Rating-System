@@ -1,0 +1,36 @@
+# Open questions
+
+These are decisions not yet made. Comment on the matching issue, or open one. Each entry gives its effect where it is known.
+
+1. **Sprung sliders: rank or not?** Currently unranked, so the BiLock entries and EVVA Dual are UNSCORED.
+   - *Beating the BiLock* (Datagram & King) says the spring-biased pins bind like pin tumblers under torque. False gates sit two depths from the true gate, and only pins 1–2 resist strongly.
+   - Proposal: rank by gate shape (false gate = 6). BiLock 12 unmastered → 62, matching the existing check. EVVA Dual 0-mastered → 62.
+   - Open point: does a spring that returns the slider remove feedback, or only change it (scrub instead of jiggle)? A bench test (author's BT-2 style) would settle it. See `research/sprung_sliders.md`.
+2. **NATO Mersey 14: does the bolt-locking mechanism count as a blocker?**
+   - Lockwiki lists "the bolt locking mechanism" as common to both variants. It also says the 14-lever lacks the *extra* mechanism of later 10-levers.
+   - Today only the 10-lever gets ×4. If the 14-lever's counts too, Mersey 14 and its check go 72 → 82.
+3. **Lever ties.**
+   - The Yale 5-lever sashlock, Chubb 110 and other 5-lever false-gate locks all score 26. Chubb Definitive now scores 36 (detector).
+   - At rank 7 a lever lock's score depends almost only on lever count, rows and blockers. Differs, tolerances, curtains and materials don't move it.
+   - Is that acceptable, or is a sourced lever-quality input needed (certification class, differs)? See `research/lever_research.md`.
+4. **Ranges in LPU counts.**
+   - Many entries give ranges ("7-8 unmastered", "≥17 pins", "2-3 mastered") or formats with different counts (Abloy Protec/Exec/Sentry 9 or 11 discs).
+   - These stay UNSCORED. Options: score each bound and publish a range, or score the lower bound only.
+5. **LPU as a source vs the author's framework.** The OLRS spec allows LPU page text as a source. The framework v2.0 says LPU tags may not supply inputs. Which rule wins?
+6. **Missing author files.** `user-files/` holds the 11 author files available to the scorer. Of the 29 files the author shared, 14 never arrived and could not be checked. The framework refers to some of them:
+   - `OLRS_LDS_v2.3.md`, `OLRS_section_4_v2.md`, `OLRS_worksheet_pack.md`, `OLRS_full_census.md`
+   - LDS v2.3 differences not yet reconciled: exact sixths for f (no score differences), trap = rank 6, a broader keyway rule.
+   - Please add the missing files to `user-files/`.
+7. **Circular sources.** Inputs that still come only from the spec's own check examples:
+   - Abloy Classic n = 9 (published sources say 5–11, commonly 9 or 11)
+   - Master Lock #5 "all standard" pins
+   - Kaba Penta and BiLock checks: formula checks only, no scored row depends on them
+
+   Rows that rest only on the author's worksheet: ASSA 700 (n = 7), ABUS 55/30, American 1100, PACLOCK 90A / 90A Pro, ABUS C83. EVVA 3KS is now independently confirmed.
+8. **EVVA MCS, MIWA PR, Fichet 787, IKON WSW, EVVA ICS.** Counts are partly sourced, but one input is still missing for each:
+   - EVVA MCS: mastered range, and the pin row differs by generation
+   - MIWA PR: no shape source
+   - Fichet 787: 8 or 10 levers, and LPU says "no blocker"
+   - IKON WSW: side-pin shape
+   - EVVA ICS: slider count
+9. **Validation.** No public data on failed attempts exists, so the LDS has not been tested against outcomes. The proposed bench study is in `research/empirical/data_collection_design.md`.

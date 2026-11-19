@@ -1,0 +1,69 @@
+# Changelog
+
+All score changes are listed as old → new. Summary lines use the same rules each time: 55+/68+ counts and the top 15 with max 2 per product line. Old summaries were reported against the threshold of the time (920). The threshold is now 760.
+
+## v3: 2026-11-11, approved decisions
+
+The author approved these decisions after the lever and circular-source research:
+1. **Sourced inputs replace reference check values.**
+   - ASSA Twin 6000 re-based to serrated side pins (check 55 → 40).
+   - Fichet 450/484 re-based to 10 wafers in two rows of 5, released together, no fence blocker (check 52 → 57).
+   - NATO Mersey false gates re-sourced from Lockwiki. Protec2 n re-sourced from Abloy NZ. Master #5 n re-sourced from masterlock.com.
+   - Newly sourced part counts applied where they make a row scorable.
+2. **MIWA U9 / PR scored as rotary tumblers** (MIWA catalogue): s = 4, no lever +1. The shape rank must come from a source.
+3. **Detector / lever-freeze = blocker ×4**, only where a patent or teardown documents it for that lock.
+4. Sprung sliders stay unranked. Grandmaster threshold fixed at **760** (revisable).
+
+| LPU id | Belt | Lock | v2 | v3 | Why |
+|---|---|---|---|---|---|
+| 4f2ed774 | Black 5 | NATO Mersey (10 lever) | 52 | 62 | bolt-block blocker (Lockwiki) |
+| 5a4310d5 | Black 5 | Western Electric 30C | UNSCORED | 52 | 8 levers, false gate, lever-freeze (Matt Blaze teardown) |
+| c8694f3a | Black 2 | ASSA Twin v10 | UNSCORED | 55 | 6 pins × 5 false-gated finger pins (Lockwiki) |
+| 104776ef | Black 2 | ASSA Twin 6000 (gin) | 55 | 40 | serrated side pins |
+| 55053299 | Black 1 | ASSA Twin Exclusive / 6000 | 55 | 40 | serrated side pins |
+| 340154fa | Black 2 | Fichet 450/484, 0 mastered | 52 | 57 | 2 × 5 wafers |
+| 4abcb403 | Black 1 | Fichet 450/484, 1 mastered | 47 | 53 | 4 × 5 wafers |
+| 72215ba4 | Black 1 | Chubb "Definitive" (5 lever) | 26 | 36 | detector blocker |
+| d1272b9f | Black 2 | MIWA U9 (9) | 47 | 35 | rotary tumblers, s = 4 |
+| 71c7270b | Black 1 | MIWA U9 (8) | 42 | 31 | rotary tumblers, s = 4 |
+
+Text or source changes only: Mersey 14, Protec2, Master #5, BiLock (counts now from Lockwiki), EVVA MCS, MIWA PR.
+Other belts: no score changes.
+
+**Summary v3:** 22 SCORED / 153 UNSCORED; 55+: 7, 68+: 2; top 15 = **808** (≥ 760). Other belts 29 / 658.
+
+## v2: 2026-11-10, inputs from the author's own OLRS files
+
+The author's framework files were compared with v1. Only inputs that were sourced and consistent with the v1 rules were adopted. Conflicts were listed, not adopted:
+- BiLock sprung sliders
+- trap = rank 6
+- the broader keyway rule
+- the ban on LPU as a source
+- picks within LPU ranges (Kaba Penta 17, Quattro 21, Kaba 8 10, Kaba Micro 6)
+
+| LPU id | Belt | Lock | v1 | v2 | Source |
+|---|---|---|---|---|---|
+| f7452b9f | Black 1 | EVVA 3KS / 3KS+ | UNSCORED | 62 | worksheet: 2 banks × 6 sliders, false gate (later confirmed by Lockwiki) |
+| ef4e0295 | Red | ASSA 700 / Ruko 700 (gin, matched sleeve) | UNSCORED | 24 | worksheet: 7 pin, gin + countermilling |
+| 85d93eb1 | Blue | ABUS C73 / C83 / C90 (new pinning) | UNSCORED | 13 | lds_v22 catalogue: 5 pin, T-pin |
+| fb5a9eb7 | Blue | PACLOCK 90A Pro | UNSCORED | 14 | lds_v22: 7 pin spool |
+| 2ae1e0b8 | Green | American Lock 1100 | UNSCORED | 8 | lds_v22: 6 pin serrated |
+| 8ad36e8a | Green | PACLOCK 90A | UNSCORED | 12 | lds_v22: 6 pin spool |
+| c7d2eca1 | Yellow | ABUS 55/30 | UNSCORED | 2 | lds_v22: 4 pin standard |
+
+Also: the Fichet 450 citations gained the worksheet as a second source (superseded in v3). Kaba Penta, Kaba 8 and BiLock got notes recording the worksheet values.
+
+**Summary v2:** 20 SCORED / 155 UNSCORED; 55+: 6, 68+: 2; top 15 = 799. Other belts 29 / 658.
+
+## v1: 2026-11-10, first full scoring
+
+- Implemented the LDS formula from the OLRS task spec. All 8 reference checks reproduce exactly.
+- Scored every Black and Red belt entry on lpubelts.com from LPU page text plus published sources. Other belts went to a separate file.
+- Web-sourced inputs:
+  - Abloy Protec2 n = 11 (Abloy NZ)
+  - Disklock / Disklock Pro n = 11 (TOOOL)
+  - DOM Diamant n = 10 (DOM "active locking elements")
+  - Twin 6000, Fichet 450, NATO Mersey, MIWA U9 and the Chubb levers
+- Fixes during v1: LPU "no mastered" read as 0; "many" removed from the range detector.
+
+**Summary v1:** 18 SCORED / 157 UNSCORED; 55+: 5, 68+: 2; top 15 = 774. Other belts 24 / 663.

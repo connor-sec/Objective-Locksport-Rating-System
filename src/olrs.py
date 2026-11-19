@@ -1,0 +1,340 @@
+#!/usr/bin/env python3
+"""OLRS - Objective Locksport Rating System: Lock Difficulty Score (LDS), v3.
+
+One file: formula, reference checks, LPU-tag reader, per-lock sourced overrides (v1 -> v2 -> v3), CSV writer.
+
+Usage (from the repo root):
+    python3 src/olrs.py --check                 # reference checks only
+    python3 src/olrs.py                         # rescore -> data/olrs_scores.csv, data/olrs_scores_other_belts.csv
+    python3 src/olrs.py --data PATH --out DIR   # other LPU snapshot / output folder
+Needs Python 3.8+, standard library only.
+Input: data/lpu_snapshot.json = trimmed copy of LPU belt-explorer data.json (see data/README.md).
+"""
+import json, re, csv, math, collections, argparse, os, sys
+HERE=os.path.dirname(os.path.abspath(__file__))
+ROOT=os.path.dirname(HERE)
+
+# ---------------- formula ----------------
+F={1:1.0,2:0.833,3:0.667,4:0.5,5:0.333,6:0.167,7:0.0}
+POS={'pin':6,'dimple':5,'lever':5,'disc':6,'slider':4,'wafer':5,'pump':4,'magnetic':2,
+   'rotary':4}  # rotary: MIWA rotary tumblers, s=4 = manufacturer step count (MIWA catalogue p69/p70)
+def prow(n,kind,rank):
+    s=POS[kind]; f=F[min(rank,7)]; q=(1+f)/2
+    c=s**(1-f)*math.log2(s)**f
+    if f==1: return c*n
+    return c*(1-q**n)/(q**n*(1-q))
+def lds(rows,blocker=False):
+    P=1
+    for r in rows: P*=prow(*r)
+    if blocker: P*=4
+    W=math.log2(P)
+    return W, max(0,min(100,round(100*(W-3)/20)))
+
+
+# ---------------- reference checks ----------------
+# (name, rows, blocker, expected).  v3 values; v1 values in REFS_V1 for the record.
+REFS=[('Master Lock #5',[(4,'pin',1)],0,2),('Abloy Classic',[(9,'disc',6)],0,38),
+ ('Kaba Penta',[(17,'dimple',4)],0,39),('Fichet 450',[(5,'wafer',6),(5,'wafer',6)],0,57),
+ ('ASSA Twin 6000',[(6,'pin',5),(5,'slider',2)],0,40),('BiLock 12 unmastered',[(6,'slider',6),(6,'slider',6)],0,62),
+ ('Abloy Protec2',[(11,'disc',7)],1,68),('NATO Mersey 14',[(14,'lever',7)],0,72)]
+REFS_V1=[('Fichet 450',[(8,'lever',7)],1,52),('ASSA Twin 6000',[(6,'pin',5),(5,'slider',6)],0,55)]
+def check_refs(verbose=True):
+    ok=True
+    for tag,R in (('v3',REFS),('v1 (superseded inputs, formula check only)',REFS_V1)):
+        if verbose: print('Reference checks',tag)
+        for nm,r,b,exp in R:
+            W,l=lds(r,b); good=(l==exp); ok&=good
+            if verbose: print(f'  {nm:24s} bits={W:6.3f} LDS={l:3d} expected={exp:3d} {"OK" if good else "FAIL"}')
+    return ok
+
+# ---------------- LPU tag reader (generic scoring) ----------------
+LPU = 'https://lpubelts.com/locks/{}.html'
+
+KIND = {'Pin-tumbler':'pin','Dimple':'dimple','Lever':'lever','Lever/sidebar':'lever',
+        'Disc detainer':'disc','Slider':'slider','Sidepins':'slider','Wafer':'wafer',
+        'Pump/push':'pump','Magnet':'magnetic'}
+UNRANKED = ['torpedo','shark fin','magic dom','interlocking','tree driver','tree pin','trees','tapered',
+            'trampoline','mushroom','bottlenose','forked','graduated spool','rotating gated','rotating finger',
+            'finger pin','fingerpin','sprung slider','opposing overset','pyramid','trap element','trap pin',
+            'butterfly','profile disc','recessed','anti-bump pin','as pins','pfaffenhain','dom torpedos','active element']
+def name(x): return ' / '.join((m.get('make','')+' '+m.get('model','')).strip() for m in x['makeModels'])
+def line(x):
+    m = x['makeModels'][0]; return (m.get('make','')+' '+m.get('model','')).strip()
+
+def shape_rank(kind, text, feats):
+    t = text.lower()
+    hits = [u for u in UNRANKED if u in t and not re.search(r'(no|without|not)\s+'+re.escape(u), t)]
+    if 'sprung sliders' in t and kind=='slider' and 'unsprung sliders' in t and t.count('sprung sliders')==t.count('unsprung sliders'):
+        hits=[h for h in hits if h!='sprung slider']
+    if hits: return None, 'shape not in rank table: '+', '.join(sorted(set(hits)))
+    if kind=='magnetic': return 7, 'magnetic (always rank 7)'
+    fg = ('false gates' in t) and not re.search(r'(no|without|few or no)\s+false gates', t)
+    if kind in ('slider','lever','disc','wafer','pump'):
+        if fg: return 6,'false gates'
+        if kind=='disc': return 6,'disc detainer floor (rank 6)'
+        return None,'shape of '+kind+' row not stated'
+    r=None; why=[]
+    milled = re.search(r'countermill|undercut milling|serrated/threaded milling|matched sleeve|matching sleeve|matched milling|matching countermilling', t)
+    if re.search(r'barrel|gin', t):
+        if milled and not re.search(r'no countermilling|no milling', t): r=5; why.append('barrel/gin + countermilling')
+        else: return None,'barrel/gin without countermilling (not in rank table)'
+    elif re.search(r't-pin|t-spool', t): r=4; why.append('T-pin/T-spool')
+    elif 'spool' in t: r=3; why.append('spool')
+    elif re.search(r'serrated(?!/threaded milling)', t.replace('serrated/threaded milling','')): r=2; why.append('serrated')
+    elif re.search(r'all standard|standard pins|\d+ standard pins|standard drivers|regular pins', t): r=1; why.append('all standard (stated)')
+    if r is None: return None,'pin/dimple shape not stated (LPU does not tag standard pins)'
+    return r, '+'.join(why)
+
+RANGE = re.compile(r'[<>≥≤]|\bor more\b|\bor fewer\b|\bup to\b|\d+\s*-\s*\d+|\d+\+|\busually\b', re.I)
+def parse_n(v):
+    """single exact count for the main row"""
+    m = re.findall(r'(\d+)\s*-?\s*(pins?|pin stacks|stacks|levers?|sliders?|discs?|wafers?|unmastered (?:elements|levers))\b', v, re.I)
+    return m
+
+def generic(x):
+    v = x.get('version','') or ''; feats=[f for f in x.get('features',[]) if f not in ('Flickr Update','Latest Changelog','Under Review ⚑')]
+    mech = x.get('lockingMechanisms',[]); notes = x.get('notes','') or ''
+    text = ' '.join([v]+feats+[notes])
+    out = dict(rows='', mastered='', adjustments='', blocker='n', bits='', LDS='', status='UNSCORED', missing='', src=LPU.format(x['id']))
+    kinds=[KIND.get(m) for m in mech]
+    if not mech: out['missing']='locking mechanism not listed'; return out
+    if None in kinds: out['missing']='mechanism has no position count in table: '+', '.join(m for m in mech if m not in KIND); return out
+    kinds=list(dict.fromkeys(kinds))
+    blocker = any(k in feats for k in ('Disc controller','Interactive element'))
+    out['blocker']='y' if blocker else 'n'
+    if len(kinds)>1:
+        out['missing']='per-row part counts / row relationship for multi-mechanism lock ('+'+'.join(mech)+')'; return out
+    kind=kinds[0]
+    if 'Pin-in-pin' in feats or 'pin-in-pin' in v.lower(): out['missing']='pin-in-pin inner/outer counts'; return out
+    # mastering
+    vm = re.search(r'(\S+)\s*(?:\(zero\)\s*)?mastered', v, re.I)
+    if 'unmastered' in v.lower(): mastered=0; mtxt='n given as unmastered'
+    elif re.search(r'\bno mastered', v, re.I): mastered=0; mtxt='0'
+    elif vm:
+        tok=vm.group(1)
+        if re.fullmatch(r'\d+', tok): mastered=int(tok); mtxt=tok
+        elif tok=='0' or 'zero' in v.lower(): mastered=0; mtxt='0'
+        else: out['missing']='mastered count is a range ('+v+')'; return out
+    elif re.search(r'master|VPI', v, re.I): out['missing']='mastered count'; return out
+    else: mastered=0; mtxt='0 (none stated)'
+    if RANGE.search(v) and not re.search(r'\d+\s*-\s*\d+\s*mastered', v):
+        out['missing']='n (LPU gives a range: '+v+')'; return out
+    ns = parse_n(v)
+    if not ns: out['missing']='n (part count not stated)'; return out
+    nums = set(int(a) for a,_ in ns)
+    if len(nums)!=1: out['missing']='n ambiguous ('+v+')'; return out
+    n_raw = nums.pop()
+    rank, why = shape_rank(kind, text, feats)
+    if rank is None: out['missing']=why; return out
+    adj=[]
+    if kind=='lever': rank+=1; adj.append('lever +1')
+    if kind=='disc' and rank<6: rank=6
+    if 'Disc blocker system' in feats: rank+=1; adj.append('disc-blocking +1')
+    if kind=='dimple':
+        rm = re.search(r'(\d+)\s*(?:\+\s*)?(rows?|directions)', v)
+        if not rm: out['missing']='dimple row count (needed for keyway rule)'; return out
+        if int(rm.group(1))>=3: rank+=1; adj.append('restricted keyway, >=3 rows +1')
+    rank=min(rank,7)
+    n=max(1,n_raw-mastered)
+    out.update(rows=f'{n} {kind} {why}', mastered=mtxt, adjustments='; '.join(adj) or 'none', _rows=[(n,kind,rank)], _blk=blocker)
+    return finish(out)
+
+def finish(out):
+    P=1
+    for r in out['_rows']: P*=prow(*r)
+    if out['_blk']: P*=4
+    W=math.log2(P); out['bits']=f'{W:.2f}'; out['LDS']=max(0,min(100,round(100*(W-3)/20))); out['status']='SCORED'; out['missing']=''
+    return out
+
+def lds_of(rows, blk):
+    P=1
+    for r in rows: P*=prow(*r)
+    if blk: P*=4
+    return max(0,min(100,round(100*(math.log2(P)-3)/20)))
+
+# ---------------- sourced overrides: v1 (web-sourced) ----------------
+REF='OLRS task spec reference inputs (user-supplied)'
+TOOOL2='https://toool.nl/images/f/f3/Abloypart2.pdf'
+def S(rows, rowtxt, mastered, adj, blk, src, note=''):
+    o=dict(rows=rowtxt, mastered=mastered, adjustments=adj, blocker='y' if blk else 'n', bits='', LDS='', status='', missing=note, src=src, _rows=rows, _blk=blk)
+    o=finish(o); o['missing']=note; return o
+def U(missing, src_extra='', rows='', blk='n'):
+    return dict(rows=rows, mastered='', adjustments='', blocker=blk, bits='', LDS='', status='UNSCORED', missing=missing, src=src_extra)
+OV = {
+ 'e87f0ca2': lambda L: S([(11,'disc',7)],'11 disc false gate','0 (none stated)','disc floor 6; disc-blocking +1 -> 7',True,
+     L+' (False gates, Disc controller, Disc blocker system); n=11: https://www.assaabloy.com/nz/en/solutions/products/keying-systems-and-cylinders/keying-platforms/abloy-protec2 ("Symmetrical 11 Disc"); '+REF),
+ '735439dd': lambda L: U(f'n: manufacturer gives 9 or 11 discs, LPU entry does not say which (would be LDS {lds_of([(9,"disc",7)],1)} / {lds_of([(11,"disc",7)],1)})',
+     L+'; https://www.assaabloy.com/nz/en/solutions/products/keying-systems-and-cylinders/keying-platforms/abloy-protec ("9 or 11 Disc")', blk='y'),
+ '1a7a23d4': lambda L: S([(11,'disc',6)],'11 disc false gate','0 (none stated)','disc floor 6',True,
+     L+' (False gates, Disc controller); n=11 (9 code + 2 zero discs) for Disklock Pro: '+TOOOL2, 'Novel (padlock) disc count not separately sourced; Disklock Pro figure used'),
+ '87eaa964': lambda L: S([(11,'disc',6)],'11 disc false gate','0 (none stated)','disc floor 6',False, L+' (False gates); n=11: '+TOOOL2),
+ 'fc627b17': lambda L: U(f'n: 9 or 11 discs depending on format (would be LDS {lds_of([(9,"disc",6)],0)} / {lds_of([(11,"disc",6)],0)})', L+'; '+TOOOL2+'; https://www.lockwiki.com/index.php/Abloy_Exec'),
+ '2ae6a691': lambda L: U(f'n: 11 or 9 discs per Abloy (would be LDS {lds_of([(9,"disc",6)],0)} / {lds_of([(11,"disc",6)],0)})', L+'; https://eurogrupsa.com.ua/wp-content/uploads/2021/06/ABLOY-keys-2019.pdf'),
+ 'cad3eff0': lambda L: U('n: only code-disc count published (9); total incl. rear zero discs (1 or 2) not stated', L+'; https://blackbag.toool.nl/wp-content/uploads/2023/10/lockcon2023_idanhurja_talk_handout_version.pdf'),
+ '12ff8c25': lambda L: U('n: only code-disc count published (10); total incl. rear zero discs not stated', L+'; https://blackbag.toool.nl/wp-content/uploads/2023/10/lockcon2023_idanhurja_talk_handout_version.pdf'),
+ '57fbcb1b': lambda L: S([(10,'disc',6)],'10 disc false gate','0 (none stated)','disc floor 6',False,
+     L+' (False gates); n=10 "Number of Active Locking Elements": https://www.dom-security.com/es/en/products/dom-diamant', 'DOM also markets "21 rotating discs" (incl. non-locking discs); active-element figure used'),
+ '3198fffc': lambda L: U('n: sources conflict (8, 9, or 10 discs); also Profile discs not in rank table', L+'; https://www.tokoz.cz/content/wys_pages/TOKOZ_-_Catalogue_2021_3in1.pdf; SKG cert 654.393.01'),
+ 'e92d29ad': lambda L: U('shape not in rank table: profile discs (n=14 per TOOOL)', L+'; https://toool.nl/images/7/72/Abloypart4.pdf'),
+ '55053299': lambda L: S([(6,'pin',5),(5,'slider',6)],'6 pin barrel x 5 slider false gate','0 (none stated)','none',False,
+     L+' (6 barrel drivers, serrated milling, 5 side pins, active sidebar); sidepin false gates: '+REF+' (ASSA Twin 6000)'),
+ '104776ef': lambda L: S([(6,'pin',5),(5,'slider',6)],'6 pin gin+undercut milling x 5 slider false gate','0 (none stated)','none',False,
+     L+' (gin drivers, undercut milling, 6 stacks, 5 side pins); sidepin false gates: '+REF+' (ASSA Twin 6000)'),
+ '340154fa': lambda L: S([(8,'lever',7)],'8 lever false gate','0','lever +1 -> 7',True,
+     L+' (False gates, 0 mastered); n=8 and blocker: '+REF, 'reference n=8 mapped to the 0-mastered variant; LPU gives no lever count'),
+ '4abcb403': lambda L: S([(7,'lever',7)],'7 lever false gate (8 - 1 mastered)','1','lever +1 -> 7',True,
+     L+' (False gates, 1 mastered lever); total 8 levers and blocker: '+REF, 'derived from reference total of 8 levers'),
+ 'f29a212f': lambda L: S([(14,'lever',7)],'14 lever false gate','0 (none stated)','lever +1 -> 7',False, L+' (14 lever); false gates: '+REF),
+ '4f2ed774': lambda L: S([(10,'lever',7)],'10 lever false gate','0 (none stated)','lever +1 -> 7',False, L+' (10 lever); false gates: '+REF+' (NATO Mersey)'),
+ '71c7270b': lambda L: S([(8,'lever',7)],'8 lever false gate','n given as unmastered','lever +1 -> 7; sidebar not a separate parts row',False, L+' (8 unmastered elements, barred False gates, Active sidebar)'),
+ 'd1272b9f': lambda L: S([(9,'lever',7)],'9 lever false gate','n given as unmastered','lever +1 -> 7; sidebar not a separate parts row',False, L+' (9 unmastered elements, barred False gates, Active sidebar)'),
+ '72215ba4': lambda L: S([(5,'lever',7)],'5 lever false gate','0 (none stated)','lever +1 -> 7',False, L+' (5 lever, False gates)'),
+ 'ab1cdc56': lambda L: S([(5,'lever',7)],'5 lever false gate','0 (none stated)','lever +1 -> 7',False, L+' (5 lever, False gates; curtain not a formula input)'),
+ '5e090448': lambda L: S([(7,'lever',7)],'7 lever false gate','0 (none stated)','lever +1 -> 7',False, L+' (7 lever, False gates, sliding levers)'),
+ 'b5df156e': lambda L: S([(10,'lever',7)],'10 lever false gate','0 (none stated)','lever +1 -> 7',False, L+' (10 lever, False gates)'),
+ '281aa393': lambda L: U('blocker status: LPU lists "Additional control lever"; not established whether it gives no feedback (blocker)', L),
+ '75fb1e5c': lambda L: S([(6,'pin',5),(4,'slider',6)],'6 pin barrel x 4 slider false gate','0 (none stated)','none',False, L+' (6 pin 4 slider, barrel drivers, serrated milling, false gates, active sidebar)'),
+ '29ab2852': lambda L: S([(6,'pin',5)],'6 pin gin + countermilling','0 (none stated)','none',False, L+' (6 pin, gin spools, matched countermilling)'),
+ 'ab1e901f': lambda L: U(f'shape not in rank table: sprung sliders (rule example). Note: the spec reference "BiLock 12 unmastered = 62" scores this exact lock; adopt it if the reference overrides the rule', L+'; '+REF),
+}
+OV['c800618f']=lambda L: S([(4,'pin',1)],'4 pin standard','0 (none stated)','none',False, L+'; n=4 and all-standard: '+REF)
+OV['da09d849']=lambda L: S([(9,'disc',6)],'9 disc false gate','0 (none stated)','disc floor 6',False, L+' (False gates); n=9: '+REF)
+NOTES = {'68b5a797':'(spec reference Kaba Penta n=17 -> 39 lies in this range but cannot fix n)'}
+# ---------------- build / write ----------------
+def build(entries):
+    out=[]
+    for x in entries:
+        L=LPU.format(x['id'])
+        o = OV[x['id']](L) if x['id'] in OV else generic(x)
+        if x['id'] in NOTES: o['missing']=(o['missing']+' '+NOTES[x['id']]).strip()
+        if not o['src']: o['src']=L
+        out.append(dict(lpu_id=x['id'], belt=x['belt'], lock=name(x)+(f" ({x['version']})" if x.get('version') else ''),
+           rows=o['rows'], mastered=o['mastered'], adjustments=o['adjustments'], blocker=o['blocker'], bits=o['bits'],
+           LDS=o['LDS'], status=o['status'], missing_input=o['missing'], sources=o['src'], _line=line(x)))
+    return out
+COLS=['lpu_id','belt','lock','rows','mastered','adjustments','blocker','bits','LDS','status','missing_input','sources']
+def write(fn, rows):
+    with open(fn,'w',newline='',encoding='utf-8') as f:
+        w=csv.DictWriter(f,COLS,extrasaction='ignore'); w.writeheader(); w.writerows(rows)
+# ---------------- sourced overrides: v2 (inputs from the author's own OLRS files, 2026-11-10) ----------------
+WSF='user file mk_worksheets.py (OLRS worksheet pack rev 2)'
+CAT='user file lds_v22.py (LDS v2.2 reference CATALOGUE)'
+def U2(x): return LPU.format(x)
+V2 = {
+ 'f7452b9f': lambda L: S([(6,'slider',6),(6,'slider',6)],'6 slider false gate x 6 slider false gate','0','none',False,
+     L+' (Unsprung sliders, False gates, Active sidebar, no mastered sliders); 2 banks x 6 sliders, false gate: '+WSF+' "EVVA 3KS: Two sidebar-scanned slider banks, 6 per bank"',
+     'user worksheet labels 3KS LPU Purple; current LPU has the false-gate/0-mastered variant at Black 1'),
+ 'ef4e0295': lambda L: S([(7,'pin',5)],'7 pin gin + countermilling','0 (none stated)','none',False,
+     L+' (gin drivers, matched sleeve); n=7: '+WSF+' "ASSA 700 (barrel + countermilled variant): 7 pin, gin drivers, matched countermilling ... LPU Red"'),
+ '340154fa': lambda L: S([(8,'lever',7)],'8 lever false gate','0','lever +1 -> 7',True,
+     L+' (False gates, 0 mastered); n=8 + fence blocker: '+REF+'; confirmed by '+WSF+' "Fichet 450, 8 lever, 0 mastered: Lever pack with false gates + fence"'),
+ '4abcb403': lambda L: S([(7,'lever',7)],'7 lever false gate (8 - 1 mastered)','1','lever +1 -> 7',True,
+     L+' (False gates, 1 mastered lever); 8-lever pack + fence: '+WSF, 'n derived: 8 levers (user worksheet) minus 1 mastered (LPU)'),
+}
+V2_OTHER = {
+ 'c7d2eca1': lambda L: S([(4,'pin',1)],'4 pin standard','0 (none stated)','none',False, L+'; 4 pin standard: '+CAT),
+ '2ae1e0b8': lambda L: S([(6,'pin',2)],'6 pin serrated','0 (none stated)','none',False, L+'; 6 pin serrated: '+CAT),
+ '8ad36e8a': lambda L: S([(6,'pin',3)],'6 pin spool','0 (none stated)','none',False, L+'; 6 pin spool: '+CAT),
+ 'fb5a9eb7': lambda L: S([(7,'pin',3)],'7 pin spool','0 (none stated)','none',False, L+'; 7 pin spool: '+CAT+' ("PACLOCK 90A-PRO")'),
+ '85d93eb1': lambda L: S([(5,'pin',4)],'5 pin T-pin','0 (none stated)','none',False, L+' (new pinning: serrated and spooled t-pins); 5 pin, worst = T-pin: '+CAT+' ("ABUS C83")',
+     'LPU also lists "security keypins" (shape unstated); user coding takes T-pin as worst'),
+}
+OV.update(V2); OV.update(V2_OTHER)
+NOTES['68b5a797']='(user worksheet mk_worksheets.py codes this entry n=17 spool, 5 rows -> 39; n=17 is a pick within LPU range 15-20, not a sourced count: user decision)'
+NOTES['10968d37']='(user worksheet codes n=21 spool -> 47; 21 is the LPU lower bound: user decision)'
+NOTES['779d74f5']='(user worksheet codes Kaba 8 3-row n=10 spool -> 24; LPU says >=9: user decision)'
+NOTES['ab1e901f']='[user worksheet also codes 2x6 false gate -> 62, ignoring sprung sliders; conflicts with t1u sprung-slider rule]'
+# ---------------- sourced overrides: v3 (approved decisions 2026-11-11) ----------------
+LW='https://web.archive.org/web/2024/https://www.lockwiki.com/index.php/'
+LW2='https://web.archive.org/web/2/https://www.lockwiki.com/index.php/'
+TWIN6=LW+'ASSA_Twin_6000 (6 pins + 5 side pins serrated above/below true gate; US 4,393,673)'
+FICH=LW+'Fichet_480 ("480 (or 450, 481-484)": 10 wafers, 5 per side, each side its own sidebar, false gates); http://protectvol.online.fr/484.html (10 garnitures, 5 per side, 2 sidebars)'
+MERS=LW+'NATO_Mersey ("Two stacks of levers that are operated in parallel"; "The majority of levers have at least 1, if not 2, false gates")'
+MERS_BLK=LW+'NATO_Mersey (10-lever: "the extra locking mechanism of the later model mersey 10 levers"; "The ability of the lever pivot is a key part of the bolt blocking mechanism")'
+BLAZE='https://www.mattblaze.org/photos/misc/wecolock/ (teardown: 30C "eight levers"; "false gate below the true gate"; serrated "tumbler lock" "fixes the levers in place once they have reached their keyed heights but before the fence makes contact" - "included in most 30C locks")'
+DET='https://daniellucian.com/library/chubb-detector-lock/ (1847 "Definitive" Detector lock: over-lifted lever traps detector lever, bolt immobilised); https://historyinportsmouth.co.uk/people/Chubb%20Locks%20from%201818.pdf (detector mechanism)'
+MIWA9='https://online.flipbuilder.com/bnqk/lhtg/files/basic-html/page69.html (MIWA catalogue: U9 rotary tumblers, 4 depth steps)'
+MIWAPR='https://online.flipbuilder.com/bnqk/lhtg/files/basic-html/page70.html (MIWA catalogue: PR 11 rotary tumblers, main 4-step, side 2-step, "anti-picking" tumblers)'
+V3 = {
+ '55053299': lambda L: S([(6,'pin',5),(5,'slider',2)],'6 pin barrel x 5 slider serrated','0 (none stated)','none',False,
+     L+' (6 barrel drivers, serrated milling, 5 side pins, active sidebar); side pins serrated: '+TWIN6),
+ '104776ef': lambda L: S([(6,'pin',5),(5,'slider',2)],'6 pin gin+undercut milling x 5 slider serrated','0 (none stated)','none',False,
+     L+' (gin drivers, undercut milling, 6 stacks, 5 side pins); side pins serrated: '+TWIN6),
+ 'c8694f3a': lambda L: S([(6,'pin',5),(5,'slider',6)],'6 pin gin+undercut milling x 5 finger pin (slider) false gate','0 (none stated)','none',False,
+     L+' (gin drivers, undercut milling, 6 stacks, 5 side pins); finger pins with false gates above and below true gate: '+LW2+'ASSA_Twin_V-10',
+     'non-rotating finger pins treated as sliders (same policy as other sidepins)'),
+ '340154fa': lambda L: S([(5,'wafer',6),(5,'wafer',6)],'5 wafer false gate x 5 wafer false gate (2 sidebars)','0','none',False,
+     L+' (False gates, 0 mastered); 2x5 wafers, 2 sidebars, no fence blocker documented: '+FICH),
+ '4abcb403': lambda L: S([(4,'wafer',6),(5,'wafer',6)],'4 wafer false gate x 5 wafer false gate (10 - 1 mastered)','1','none',False,
+     L+' (False gates, 1 mastered lever); 2x5 wafers: '+FICH, 'mastered element removed from one row (rows symmetric)'),
+ 'f29a212f': lambda L: S([(14,'lever',7)],'14 lever false gate','0 (none stated)','lever +1 -> 7',False, L+' (14 lever); false gates: '+MERS,
+     'Lockwiki says 14-lever lacks the extra (10-lever) bolt-blocking mechanism; no blocker applied'),
+ '4f2ed774': lambda L: S([(10,'lever',7)],'10 lever false gate','0 (none stated)','lever +1 -> 7; bolt-block blocker x4',True,
+     L+' (10 lever); false gates: '+MERS+'; blocker: '+MERS_BLK, 'Lockwiki: bolt-block present in later 10-lever iterations (LPU entry does not name iteration)'),
+ '5a4310d5': lambda L: S([(8,'lever',7)],'8 lever false gate','0 (none stated)','lever +1 -> 7; lever-freeze (tumbler lock) blocker x4',True,
+     L+' (Cabinet lock, Curtain); n=8, false gate, lever-freeze: '+BLAZE, 'positions kept at table s=5 (Blaze 6 depths is not a manufacturer figure)'),
+ '72215ba4': lambda L: S([(5,'lever',7)],'5 lever false gate','0 (none stated)','lever +1 -> 7; detector blocker x4',True,
+     L+' (5 lever, False gates); detector: '+DET),
+ '71c7270b': lambda L: S([(8,'rotary',6)],'8 rotary tumbler false gate','n given as unmastered','rotary tumbler (not lever, no lever +1); s=4 manufacturer',False,
+     L+' (8 unmastered elements, barred False gates); rotary tumblers, s=4: '+MIWA9),
+ 'd1272b9f': lambda L: S([(9,'rotary',6)],'9 rotary tumbler false gate','n given as unmastered','rotary tumbler (not lever, no lever +1); s=4 manufacturer',False,
+     L+' (9 unmastered elements, barred False gates); rotary tumblers, s=4: '+MIWA9),
+ '91f40022': lambda L: U('shape rank of rotary tumblers: no source states false gates or another ranked shape (MIWA says only "anti-picking"); n=11, s=4 sourced', L+'; '+MIWAPR),
+ '5ab25363': lambda L: U('mastered count (LPU: "up to 5 additional gates for mastering" = range); pin/slider row differs by generation (gen1 1 active ball pin, gen2 passive sliders). Rotor rows sourced: 2 x 4 magnetic', L+'; '+LW2+'EVVA_MCS'),
+ 'e87f0ca2': lambda L: S([(11,'disc',7)],'11 disc false gate','0 (none stated)','disc floor 6; disc-blocking +1 -> 7',True,
+     L+' (False gates, Disc controller, Disc blocker system); n=11: https://www.assaabloy.com/nz/en/solutions/products/keying-systems-and-cylinders/keying-platforms/abloy-protec2 ("Symmetrical 11 Disc")'),
+ 'c800618f': lambda L: S([(4,'pin',1)],'4 pin standard','0 (none stated)','none',False,
+     L+'; n=4: https://www.masterlock.com/products/product/5 ("4-pin W1 cylinder"); all-standard: '+REF, 'pin shape still only from the t1u check example'),
+ 'ab1e901f': lambda L: U('shape not in rank table: sprung sliders (left unranked by user decision 2026-11-11). Counts sourced: 2 rows x 6 sliders, each row own sidebar, 1 false gate per pin',
+     L+'; '+LW2+'BiLock_NG; '+LW2+'BiLock_FG'),
+}
+OV.update(V3)
+NOTES.pop('ab1e901f',None)
+
+# ---------------- main ----------------
+ORDER={'Black 5':0,'Black 4':1,'Black 3':2,'Black 2':3,'Black 1':4,'Red':5,'Brown':6,'Purple':7,'Blue':8,'Green':9,'Orange':10,'Yellow':11,'White':12}
+def product_lines(entries):
+    par={}
+    def fnd(a):
+        while par.setdefault(a,a)!=a: a=par[a]
+        return a
+    key=lambda m:(m.get('make','')+' '+m.get('model','')).strip().lower()
+    for x in entries:
+        ks=[key(m) for m in x['makeModels']]
+        for k in ks[1:]: par[fnd(k)]=fnd(ks[0])
+    return {x['id']:fnd(key(x['makeModels'][0])) for x in entries}
+def summary(A,B,br,threshold=760):
+    sc=[r for r in A if r['status']=='SCORED']
+    out=[f"Black+Red: SCORED {len(sc)} / UNSCORED {len(A)-len(sc)}",
+         f"SCORED at 55+: {sum(r['LDS']>=55 for r in sc)}; at 68+: {sum(r['LDS']>=68 for r in sc)}"]
+    pl=product_lines(br); cnt=collections.Counter(); top=[]
+    for r in sorted(sc,key=lambda r:-r['LDS']):
+        if cnt[pl[r['lpu_id']]]<2: cnt[pl[r['lpu_id']]]+=1; top.append(r)
+        if len(top)==15: break
+    t=sum(r['LDS'] for r in top)
+    out.append(f"Top 15 SCORED (max 2 per product line) = {t}; Grandmaster threshold {threshold}: {'reached' if t>=threshold else 'not reached'}")
+    sb=sum(r['status']=='SCORED' for r in B)
+    out.append(f"Other belts: SCORED {sb} / UNSCORED {len(B)-sb}")
+    return out, top
+def main():
+    global d
+    ap=argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--data',default=os.path.join(ROOT,'data','lpu_snapshot.json'))
+    ap.add_argument('--out',default=os.path.join(ROOT,'data'))
+    ap.add_argument('--check',action='store_true',help='run reference checks only')
+    a=ap.parse_args()
+    ok=check_refs()
+    if a.check: sys.exit(0 if ok else 1)
+    d=json.load(open(a.data,encoding='utf-8'))
+    br=[x for x in d if x['belt'].startswith('Black') or x['belt']=='Red']
+    ot=[x for x in d if x['belt'] in ORDER and x not in br]
+    for E in (br,ot): E.sort(key=lambda x:(ORDER[x['belt']],name(x).lower()))
+    A=build(br); B=build(ot)
+    os.makedirs(a.out,exist_ok=True)
+    write(os.path.join(a.out,'olrs_scores.csv'),A); write(os.path.join(a.out,'olrs_scores_other_belts.csv'),B)
+    lines,top=summary(A,B,br)
+    print('\n'.join(lines))
+    for r in top: print(f"  {r['LDS']:3d}  {r['lock'][:80]}")
+    sys.exit(0 if ok else 1)
+if __name__=='__main__':
+    main()

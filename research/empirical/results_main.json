@@ -1,0 +1,162 @@
+{
+ "H1": {
+  "n_locks": 32,
+  "rho": 0.1158357771260997,
+  "ci": [
+   -0.07945698593675514,
+   0.3429432173314265
+  ]
+ },
+ "H2": {
+  "n_locks": 393,
+  "rho": 0.02164873001550758,
+  "ci": [
+   -0.03929881606006331,
+   0.13611205284933728
+  ]
+ },
+ "explore_LDS_vs_belt": {
+  "n": 32,
+  "rho": 0.7917888563049852
+ },
+ "H3": {
+  "locks": {
+   "fb3daa70": {
+    "group": "Yale 5 lever sashlock",
+    "in_data": false,
+    "comparisons": 0,
+    "d": null,
+    "ci": null,
+    "LDS": 26,
+    "belt": "Orange"
+   },
+   "72215ba4": {
+    "group": "Chubb Definitive",
+    "in_data": true,
+    "comparisons": 143,
+    "d": 1.1732822217276098,
+    "ci": [
+     1.1526531819251578,
+     1.4351748968078202
+    ],
+    "LDS": 36,
+    "belt": "Black 1"
+   },
+   "2db935ea": {
+    "group": "Chubb Definitive",
+    "in_data": true,
+    "comparisons": 391,
+    "d": 0.8371351729375736,
+    "ci": [
+     -0.3480498619981877,
+     2.696668740871256
+    ],
+    "LDS": null,
+    "belt": "Black 4"
+   },
+   "340154fa": {
+    "group": "Fichet 450",
+    "in_data": true,
+    "comparisons": 956,
+    "d": -0.37975020654690805,
+    "ci": [
+     -1.2865051552402413,
+     0.6681194166888428
+    ],
+    "LDS": 57,
+    "belt": "Black 2"
+   },
+   "4abcb403": {
+    "group": "Fichet 450",
+    "in_data": false,
+    "comparisons": 0,
+    "d": null,
+    "ci": null,
+    "LDS": 53,
+    "belt": "Black 1"
+   },
+   "03cbfaa5": {
+    "group": "Fichet 450",
+    "in_data": false,
+    "comparisons": 0,
+    "d": null,
+    "ci": null,
+    "LDS": null,
+    "belt": "Red"
+   },
+   "58cbc037": {
+    "group": "Fichet 450",
+    "in_data": true,
+    "comparisons": 34,
+    "d": 0.6097540147611857,
+    "ci": [
+     0.4225632435886172,
+     0.8121834901147776
+    ],
+    "LDS": null,
+    "belt": "Brown"
+   },
+   "93871dad": {
+    "group": "Fichet 450",
+    "in_data": true,
+    "comparisons": 12,
+    "d": 2.6401065546627427,
+    "ci": [
+     2.0756753149234153,
+     4.015415221553352
+    ],
+    "LDS": null,
+    "belt": "Purple"
+   },
+   "f29a212f": {
+    "group": "NATO Mersey",
+    "in_data": true,
+    "comparisons": 66,
+    "d": -1.0106883113170149,
+    "ci": [
+     -2.764569387753257,
+     1.1874114748641496
+    ],
+    "LDS": 72,
+    "belt": "Black 5"
+   },
+   "4f2ed774": {
+    "group": "NATO Mersey",
+    "in_data": true,
+    "comparisons": 58,
+    "d": -1.3534682640580278,
+    "ci": [
+     -3.2850024394687196,
+     0.47346319265777737
+    ],
+    "LDS": 62,
+    "belt": "Black 5"
+   }
+  },
+  "P_yale_easier": {}
+ },
+ "H4": {
+  "held_out_pickers": 16,
+  "pairs": 36198,
+  "beta": 0.19901800300690217,
+  "accuracy": {
+   "BT": 0.6373418420907232,
+   "LDS": 0.5002762583568153,
+   "LPU belt": 0.526299795568816,
+   "BT+LDS prior": 0.6437924747223603
+  },
+  "pairs_all_defined": 255,
+  "accuracy_all_defined": {
+   "BT": 0.6392156862745098,
+   "LDS": 0.5333333333333333,
+   "LPU belt": 0.5392156862745098,
+   "BT+LDS prior": 0.6392156862745098
+  }
+ },
+ "data": {
+  "pickers": 81,
+  "locks": 400,
+  "locks_ge10": 400,
+  "comparisons": 132111
+ }
+}

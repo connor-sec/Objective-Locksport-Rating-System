@@ -1,0 +1,578 @@
+[
+ {
+  "id": "c1026783",
+  "belt": "Black 1",
+  "name": "ALPHA Frost",
+  "version": ""
+ },
+ {
+  "id": "f133510b",
+  "belt": "Black 1",
+  "name": "ASSA 700",
+  "version": "gin/tree pins and matching countermilling in \u2265 4 chambers, \u2265 2 tree pins"
+ },
+ {
+  "id": "f7ad4c89",
+  "belt": "Black 1",
+  "name": "ASSA Twin Exclusive 5700 (Baltic)",
+  "version": "6 pin with 5 side pins with 4 possible heights each"
+ },
+ {
+  "id": "55053299",
+  "belt": "Black 1",
+  "name": "ASSA Twin Exclusive, Twin 6000",
+  "version": "6 barrel drivers, 5 side pins"
+ },
+ {
+  "id": "3f73d2ce",
+  "belt": "Black 1",
+  "name": "ASSA Twin Maximum, Twin Pro, Twin v10, Twin 2, Twin Global",
+  "version": "barrel driver, 6 stacks with 5 side pins"
+ },
+ {
+  "id": "2ae6a691",
+  "belt": "Black 1",
+  "name": "Abloy Sentry",
+  "version": ""
+ },
+ {
+  "id": "e3058619",
+  "belt": "Black 1",
+  "name": "Australian Lock Co. BiLock",
+  "version": "12 sliders, 1-2 mastered"
+ },
+ {
+  "id": "f09ce6b3",
+  "belt": "Black 1",
+  "name": "BKS Janus",
+  "version": "13 or more pins"
+ },
+ {
+  "id": "78336fc0",
+  "belt": "Black 1",
+  "name": "Bowley Door Lock",
+  "version": ""
+ },
+ {
+  "id": "72215ba4",
+  "belt": "Black 1",
+  "name": "Chubb \"Definitive\"",
+  "version": "Standard mortise, 5 lever"
+ },
+ {
+  "id": "7ea33803",
+  "belt": "Black 1",
+  "name": "Clavis Q-18",
+  "version": ""
+ },
+ {
+  "id": "c266d57b",
+  "belt": "Black 1",
+  "name": "Corbin Russwin Emhart",
+  "version": "\u2265 2 mastered chambers **"
+ },
+ {
+  "id": "57fbcb1b",
+  "belt": "Black 1",
+  "name": "DOM Diamant",
+  "version": ""
+ },
+ {
+  "id": "3c73c705",
+  "belt": "Black 1",
+  "name": "DOM ix Twinstar",
+  "version": ""
+ },
+ {
+  "id": "f7452b9f",
+  "belt": "Black 1",
+  "name": "EVVA 3KS, 3KS+",
+  "version": "false gates and no mastered sliders"
+ },
+ {
+  "id": "1e197456",
+  "belt": "Black 1",
+  "name": "EVVA Dual",
+  "version": "1-4 mastered elements"
+ },
+ {
+  "id": "db749615",
+  "belt": "Black 1",
+  "name": "EVVA ICS",
+  "version": "1-2 mastered elements"
+ },
+ {
+  "id": "4abcb403",
+  "belt": "Black 1",
+  "name": "Fichet 450, 484",
+  "version": "false gates, 1 mastered lever"
+ },
+ {
+  "id": "33056c0f",
+  "belt": "Black 1",
+  "name": "Fichet F3D",
+  "version": "indoor cylinder"
+ },
+ {
+  "id": "f048719a",
+  "belt": "Black 1",
+  "name": "Fichet-Bauche M2B, M3B",
+  "version": ""
+ },
+ {
+  "id": "63b2e02b",
+  "belt": "Black 1",
+  "name": "GOAL V18, GP",
+  "version": "14-16 pins"
+ },
+ {
+  "id": "5103e650",
+  "belt": "Black 1",
+  "name": "GOAL Z",
+  "version": "< 2 standard drivers"
+ },
+ {
+  "id": "7e967792",
+  "belt": "Black 1",
+  "name": "IKON WSW",
+  "version": "5 sliders"
+ },
+ {
+  "id": "0082fa4c",
+  "belt": "Black 1",
+  "name": "JPM Surf / Ruko Combi Plus",
+  "version": "6 pin with 5 side pins with 3 possible heights each"
+ },
+ {
+  "id": "8f99236e",
+  "belt": "Black 1",
+  "name": "Kaba 20 / MIWA JN / Kaba Star",
+  "version": "4 directions, \u2265 15 pins"
+ },
+ {
+  "id": "7d5c53c4",
+  "belt": "Black 1",
+  "name": "Kaba Matrix",
+  "version": "16 pins (fully pinned)"
+ },
+ {
+  "id": "68b5a797",
+  "belt": "Black 1",
+  "name": "Kaba Penta, Penta Cross",
+  "version": "15-20 pins"
+ },
+ {
+  "id": "f7b52501",
+  "belt": "Black 1",
+  "name": "Kaba Quattro, experT",
+  "version": "15-20 pins"
+ },
+ {
+  "id": "3ddfc71c",
+  "belt": "Black 1",
+  "name": "Kaba Star",
+  "version": "\u2265 5 rows, 16-20 pins"
+ },
+ {
+  "id": "d54a6b5f",
+  "belt": "Black 1",
+  "name": "Kaba Titan",
+  "version": ""
+ },
+ {
+  "id": "f1857cef",
+  "belt": "Black 1",
+  "name": "Lockman Megacross",
+  "version": "with pyramid drivers"
+ },
+ {
+  "id": "a2bd7f1e",
+  "belt": "Black 1",
+  "name": "MIWA LB",
+  "version": ""
+ },
+ {
+  "id": "f0e31f32",
+  "belt": "Black 1",
+  "name": "MIWA LS10",
+  "version": ""
+ },
+ {
+  "id": "d0c510c5",
+  "belt": "Black 1",
+  "name": "MIWA PR",
+  "version": "7-8 unmastered elements"
+ },
+ {
+  "id": "71c7270b",
+  "belt": "Black 1",
+  "name": "MIWA U9",
+  "version": "8 unmastered elements, barred False gates (old shallow False gates counts as Red Belt)"
+ },
+ {
+  "id": "ccdbffbf",
+  "belt": "Black 1",
+  "name": "MIWA WR",
+  "version": ""
+ },
+ {
+  "id": "ae7d3780",
+  "belt": "Black 1",
+  "name": "Mottura Champions C43, Champions C43 Plus, Champions C44, Champions C48, Champions C9P",
+  "version": ""
+ },
+ {
+  "id": "649eaebc",
+  "belt": "Black 1",
+  "name": "Mul-T-Lock MT5+, 800 / Lockwood MT5 / IKON R10",
+  "version": "not mastered"
+ },
+ {
+  "id": "db63c882",
+  "belt": "Black 1",
+  "name": "Rosengrens 32A81S, 32C81P",
+  "version": "triangular central posts and many False gates"
+ },
+ {
+  "id": "63a9a2b1",
+  "belt": "Black 1",
+  "name": "Ruko Combi 2, Garant 10 / FAB Variant",
+  "version": "6 pin with 5 finger pins"
+ },
+ {
+  "id": "00cf7717",
+  "belt": "Black 1",
+  "name": "Sargent Keso",
+  "version": ""
+ },
+ {
+  "id": "3198fffc",
+  "belt": "Black 1",
+  "name": "Tokoz Pro",
+  "version": ""
+ },
+ {
+  "id": "e4bb0668",
+  "belt": "Black 1",
+  "name": "UrbanAlps Stealth Key SK1",
+  "version": ""
+ },
+ {
+  "id": "5def87d0",
+  "belt": "Black 1",
+  "name": "Vachette Radial NT, Radial NT+, Radial, Radial S, Radial SI",
+  "version": "\u2265 18 pins"
+ },
+ {
+  "id": "d1a5cd90",
+  "belt": "Black 1",
+  "name": "Winkhaus X-Tra",
+  "version": "\u226513 pins"
+ },
+ {
+  "id": "a974eb0c",
+  "belt": "Black 1",
+  "name": "Yanai R 2200M",
+  "version": "14-16 pins"
+ },
+ {
+  "id": "104776ef",
+  "belt": "Black 2",
+  "name": "ASSA Twin 6000",
+  "version": "gin drivers, 6 stacks with 5 side pins"
+ },
+ {
+  "id": "fb51b475",
+  "belt": "Black 2",
+  "name": "ASSA Twin Combi / Ruko Garant",
+  "version": "with gin drivers"
+ },
+ {
+  "id": "7168d463",
+  "belt": "Black 2",
+  "name": "ASSA Twin Combi, Triton, Neptun 4900 / TrioVing Twin Control",
+  "version": "6 pin with 5 finger pins"
+ },
+ {
+  "id": "c8694f3a",
+  "belt": "Black 2",
+  "name": "ASSA Twin v10",
+  "version": "gin drivers, 6 stacks with 5 side pins"
+ },
+ {
+  "id": "1a7a23d4",
+  "belt": "Black 2",
+  "name": "Abloy Disklock Pro, Novel",
+  "version": ""
+ },
+ {
+  "id": "12ff8c25",
+  "belt": "Black 2",
+  "name": "Abloy Easy",
+  "version": ""
+ },
+ {
+  "id": "fc627b17",
+  "belt": "Black 2",
+  "name": "Abloy Exec",
+  "version": ""
+ },
+ {
+  "id": "cad3eff0",
+  "belt": "Black 2",
+  "name": "Abloy Sento",
+  "version": ""
+ },
+ {
+  "id": "ab1e901f",
+  "belt": "Black 2",
+  "name": "Australian Lock Co. BiLock",
+  "version": "12 sliders, 0 mastered"
+ },
+ {
+  "id": "6d2555aa",
+  "belt": "Black 2",
+  "name": "Australian Lock Co. BiLock Exclusive",
+  "version": "picked to control"
+ },
+ {
+  "id": "12846cc6",
+  "belt": "Black 2",
+  "name": "Australian Lock Co. Bilock (SCEC approved; formerly known as ASIO)",
+  "version": "2nd/3rd gen"
+ },
+ {
+  "id": "234a8ca8",
+  "belt": "Black 2",
+  "name": "Clavis F-22",
+  "version": ""
+ },
+ {
+  "id": "48cf387f",
+  "belt": "Black 2",
+  "name": "Clavis T-20",
+  "version": "20 pins"
+ },
+ {
+  "id": "533c7408",
+  "belt": "Black 2",
+  "name": "EVVA Dual",
+  "version": "0 (zero) mastered elements"
+ },
+ {
+  "id": "8ea170d2",
+  "belt": "Black 2",
+  "name": "EVVA ICS",
+  "version": "0 (zero) mastered elements"
+ },
+ {
+  "id": "340154fa",
+  "belt": "Black 2",
+  "name": "Fichet 450, 484",
+  "version": "w/ False gates, 0 mastered levers"
+ },
+ {
+  "id": "109531f4",
+  "belt": "Black 2",
+  "name": "GOAL V18, GP",
+  "version": "\u226517 pins"
+ },
+ {
+  "id": "e8c7dd5b",
+  "belt": "Black 2",
+  "name": "Hori Trident",
+  "version": "T-spool drivers"
+ },
+ {
+  "id": "108549ba",
+  "belt": "Black 2",
+  "name": "IKON SK6 Sperrwelle Extra Code",
+  "version": "6 pin with 5 finger pins"
+ },
+ {
+  "id": "c9494ee8",
+  "belt": "Black 2",
+  "name": "IKON WSW",
+  "version": "7 sliders, upgrade of WSW with 5 sliders"
+ },
+ {
+  "id": "bc1509f5",
+  "belt": "Black 2",
+  "name": "Kaba Penta, Penta Cross",
+  "version": "21 or more pins"
+ },
+ {
+  "id": "10968d37",
+  "belt": "Black 2",
+  "name": "Kaba Quattro, experT",
+  "version": "21 or more pins"
+ },
+ {
+  "id": "dfa88b94",
+  "belt": "Black 2",
+  "name": "Kaba Star",
+  "version": "\u2265 5 rows, 21 or more pins"
+ },
+ {
+  "id": "21b61a85",
+  "belt": "Black 2",
+  "name": "MIWA PR",
+  "version": "9-10 unmastered elements"
+ },
+ {
+  "id": "d1272b9f",
+  "belt": "Black 2",
+  "name": "MIWA U9",
+  "version": "9 unmastered elements, barred False gates (old shallow False gates counts as BB1)"
+ },
+ {
+  "id": "5cba063b",
+  "belt": "Black 2",
+  "name": "Robur Disc Detainer Safe Deposit Lock",
+  "version": ""
+ },
+ {
+  "id": "284bf0b0",
+  "belt": "Black 2",
+  "name": "UrbanAlps Stealth Key SK2",
+  "version": ""
+ },
+ {
+  "id": "23437955",
+  "belt": "Black 2",
+  "name": "WEST 917",
+  "version": ""
+ },
+ {
+  "id": "a8e79394",
+  "belt": "Black 2",
+  "name": "Yanai R 2200M",
+  "version": ">= 17 pins"
+ },
+ {
+  "id": "6e59ba12",
+  "belt": "Black 3",
+  "name": "ASSA dp4400, dp11 / TrioVing dp / Ruko Garant+",
+  "version": "6 pin with 10 sliders"
+ },
+ {
+  "id": "735439dd",
+  "belt": "Black 3",
+  "name": "Abloy Protec",
+  "version": ""
+ },
+ {
+  "id": "e87f0ca2",
+  "belt": "Black 3",
+  "name": "Abloy Protec2",
+  "version": ""
+ },
+ {
+  "id": "5ab25363",
+  "belt": "Black 3",
+  "name": "EVVA MCS gen 1, MCS gen 2 / IKON M",
+  "version": "with up to 5 additional gates for mastering"
+ },
+ {
+  "id": "10ab07eb",
+  "belt": "Black 3",
+  "name": "Fichet 787",
+  "version": "no blocker"
+ },
+ {
+  "id": "3b374cfc",
+  "belt": "Black 3",
+  "name": "Fichet-Bauche MPX",
+  "version": ""
+ },
+ {
+  "id": "3ca098da",
+  "belt": "Black 3",
+  "name": "GOAL Grand V",
+  "version": ""
+ },
+ {
+  "id": "91f40022",
+  "belt": "Black 3",
+  "name": "MIWA PR",
+  "version": "11 unmastered elements"
+ },
+ {
+  "id": "ca6c2e4c",
+  "belt": "Black 3",
+  "name": "WEST 941",
+  "version": ""
+ },
+ {
+  "id": "2db935ea",
+  "belt": "Black 4",
+  "name": "Chubb \"Definitive\"",
+  "version": "jewelry box (steel comb leaf spring, pin or pipe key)"
+ },
+ {
+  "id": "362d0dee",
+  "belt": "Black 4",
+  "name": "Chubb 6K174 Isolator",
+  "version": ""
+ },
+ {
+  "id": "e151c916",
+  "belt": "Black 4",
+  "name": "Opnus MMXII",
+  "version": ""
+ },
+ {
+  "id": "6c0ec943",
+  "belt": "Black 4",
+  "name": "Opnus Memolis",
+  "version": ""
+ },
+ {
+  "id": "c0af45f4",
+  "belt": "Black 5",
+  "name": "Fichet F3D",
+  "version": "outside cylinder - upgrade of indoor cylinder"
+ },
+ {
+  "id": "f87db705",
+  "belt": "Black 5",
+  "name": "Kromer Protector (BP55K)",
+  "version": ""
+ },
+ {
+  "id": "50a463eb",
+  "belt": "Black 5",
+  "name": "Kromer Protector (Non-BP55K)",
+  "version": ""
+ },
+ {
+  "id": "4f2ed774",
+  "belt": "Black 5",
+  "name": "NATO Mersey",
+  "version": "10 lever"
+ },
+ {
+  "id": "f29a212f",
+  "belt": "Black 5",
+  "name": "NATO Mersey",
+  "version": "14 lever"
+ },
+ {
+  "id": "e718b140",
+  "belt": "Black 5",
+  "name": "Western Electric 30B",
+  "version": ""
+ },
+ {
+  "id": "5a4310d5",
+  "belt": "Black 5",
+  "name": "Western Electric 30C",
+  "version": ""
+ },
+ {
+  "id": "0b604114",
+  "belt": "Black 5",
+  "name": "Yuema 750 series / Forte Enigma",
+  "version": ""
+ }
+]

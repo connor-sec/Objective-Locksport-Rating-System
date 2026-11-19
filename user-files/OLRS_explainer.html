@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OLRS — How hard is this lock?</title>
+<style>
+  :root{--red:#CE1126;--paper:#f7f5f0;--ink:#2b2b2b;--muted:#77736c;--line:#e2ddd3;--card:#fffdf8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:Roboto,"Segoe UI",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .page{max-width:980px;margin:0 auto;padding:44px 32px 56px}
+  .page + .page{border-top:6px solid var(--red)}
+  nav{text-align:center;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;padding:14px 0 0}
+  nav a{color:var(--muted);text-decoration:none;margin:0 12px}
+  nav a:hover{color:var(--red)}
+  .kicker{color:var(--red);font-size:12px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;
+    text-align:center;margin:0 0 8px}
+  h1{font-size:34px;font-weight:700;text-align:center;text-transform:uppercase;letter-spacing:.5px;
+    margin:0 0 8px;line-height:1.15}
+  .tag{text-align:center;font-size:19px;color:#444;margin:0 0 6px}
+  .ver{text-align:center;color:var(--muted);font-size:11.5px;letter-spacing:1.3px;text-transform:uppercase;margin:0}
+  h2{font-size:13px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);
+    margin:44px 0 14px;display:flex;align-items:center;gap:12px}
+  h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  h3{font-size:16px;margin:0 0 6px}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted)}
+  .small{font-size:12.5px}
+
+  /* hero */
+  .hero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 26px 18px;margin-top:30px}
+  .hero-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .hero-head .big{font-size:24px;font-weight:700;color:var(--red)}
+  .hero-head .stat{font-size:13.5px;color:#555;max-width:430px}
+  .hero-head .stat b{color:var(--ink)}
+  svg{display:block;width:100%;height:auto}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .scalewrap svg{min-width:660px}
+
+  /* flow */
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0}
+  .step{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 14px 12px}
+  .step .n{font-size:11px;font-weight:700;letter-spacing:1.4px;color:var(--red)}
+  .step .t{font-size:15px;font-weight:700;margin:2px 0 4px}
+  .step .d{font-size:12.5px;color:var(--muted)}
+  .arr{flex:0 0 26px;display:flex;align-items:center;justify-content:center;color:#b8b2a7;font-size:18px}
+
+  /* ladder */
+  table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+  th{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);text-align:left;
+    font-weight:700;padding:0 12px 8px;border-bottom:1px solid var(--line)}
+  td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+  th.num{text-align:right}
+  .chip{display:inline-block;min-width:178px;padding:6px 12px;border-radius:7px;font-weight:700;
+    font-size:12.5px;letter-spacing:1.2px;text-transform:uppercase}
+  .avg b{font-variant-numeric:tabular-nums}
+  .avg span{color:var(--muted)}
+  tr.banner td{background:#fdf1f2;border-bottom:1px solid #f1c9ce;color:#7a2a33;font-size:13px;padding:9px 14px}
+  tr.banner b{color:var(--red)}
+  .foot{font-size:12px;color:var(--muted);margin-top:10px}
+
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px}
+  .card h3{font-size:14.5px}
+  .card p{font-size:13px;color:#555;margin:0}
+  .flag{border-left:3px solid var(--red);background:#fdf4f5;padding:14px 18px;font-size:13px;color:#6f4a50;
+    margin-top:30px;border-radius:0 8px 8px 0}
+  .flag b{color:var(--red)}
+  footer{text-align:center;color:var(--muted);font-size:11.5px;margin-top:34px;line-height:1.7}
+
+  /* page 2 */
+  pre{background:#2a2420;color:#f3ede4;border-radius:10px;padding:18px 20px;font-size:13px;line-height:1.6;
+    overflow-x:auto;margin:0;font-family:Consolas,"SF Mono",Menlo,monospace}
+  pre .c{color:#b9a98f}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .ladder7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .rk{border-radius:8px;padding:10px 9px 10px;min-height:128px}
+  .rk .r{font-size:11px;font-weight:700;letter-spacing:1px;opacity:.75}
+  .rk .nm{font-size:13px;font-weight:700;margin:2px 0 4px;line-height:1.25}
+  .rk .f{font-size:12px;font-variant-numeric:tabular-nums;opacity:.85}
+  .rk .how{font-size:11.5px;margin-top:6px;line-height:1.35;opacity:.9}
+  .mini{width:100%;border-collapse:collapse;font-size:13px}
+  .mini td,.mini th{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
+  .mini th{font-size:10.5px}
+  .work{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .work .row{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+  .work .row:last-child{border-bottom:0}
+  .work .row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .vs div{border-radius:10px;padding:14px 16px;text-align:center}
+  .vs .score{font-size:34px;font-weight:700;line-height:1}
+  .vs .lbl{font-size:12px;margin-top:6px}
+  .callout{font-size:15px;font-weight:700;text-align:center;margin:14px 0 0;color:var(--red)}
+  ul.tight{margin:0;padding-left:18px}
+  ul.tight li{font-size:13.5px;margin-bottom:7px;color:#444}
+
+
+  /* page 1 — the pitch */
+  h1.mega{font-size:48px;text-transform:none;letter-spacing:-.6px;margin:4px 0 6px}
+  .lead{text-align:center;font-size:23px;color:#555;margin:0 0 30px}
+  .pitchbox{max-width:700px;margin:0 auto;text-align:center;font-size:19px;line-height:1.6}
+  .pitchbox p{margin:0 0 12px}
+  .pitchbox b{color:var(--red)}
+  .big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+  .pic{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px;text-align:center}
+  .pic .n{color:var(--red);font-weight:700;font-size:12px;letter-spacing:1.6px}
+  .pic h3{font-size:19px;margin:4px 0 12px}
+  .pic p{font-size:14.5px;color:#555;margin:10px 0 0}
+  .pic svg{max-width:300px;margin:0 auto}
+  .stairs{text-align:left;max-width:270px;margin:0 auto}
+  .stairs div{height:23px;border-radius:5px;margin:0 0 4px;font-size:10.5px;font-weight:700;letter-spacing:1px;
+    text-transform:uppercase;display:flex;align-items:center;padding-left:9px;white-space:nowrap;overflow:hidden}
+  .why .pic{text-align:left}
+  .closer{text-align:center;font-size:26px;font-weight:700;margin:46px 0 8px;line-height:1.3}
+  .closer span{color:var(--red)}
+  .next{text-align:center;font-size:15.5px;margin:0 0 14px}
+  .next a{color:var(--red);text-decoration:none;font-weight:700;margin:0 8px}
+  .tiny{text-align:center;font-size:11.5px;color:var(--muted);letter-spacing:.8px;margin:0}
+  @media (max-width:720px){h1.mega{font-size:36px}.lead{font-size:19px}.pitchbox{font-size:17px}}
+  @media (max-width:720px){
+    .ladder7{grid-template-columns:repeat(2,1fr)}
+    .arr{display:none}
+    .step{flex-basis:100%;margin-bottom:8px}
+    .chip{min-width:0}
+    h1{font-size:26px}
+  }
+  @media print{
+    body{background:#fff}
+    nav{display:none}
+    .page{page-break-after:always;padding:24px 18px}
+    .page + .page{border-top:0}
+  }
+</style>
+</head>
+<body>
+
+<nav><a href="#pitch">The pitch</a><a href="#overview">How it works</a><a href="#weeds">Technical specs</a></nav>
+
+<!-- ============================== PAGE 1 — THE PITCH ============================== -->
+<section class="page" id="pitch">
+  <p class="kicker">Proposed for TOOOL</p>
+  <h1 class="mega">How hard is this lock?</h1>
+  <p class="lead">Now there's a number for that.</p>
+
+  <div class="pitchbox">
+    <p>Every lock gets a score from <b>0 to 100</b>. Higher means harder to pick.</p>
+    <p>The score isn't a vote or an opinion. You look inside the lock and count what's there —
+      and anyone who counts the same lock gets the same number.</p>
+  </div>
+
+  <h2>The whole idea in three pictures</h2>
+  <div class="big3">
+    <div class="pic">
+      <div class="n">ONE</div>
+      <h3>Every lock gets a score</h3>
+      <svg viewBox="0 0 300 116" role="img" aria-label="Master Lock #5 scores 2, Abloy Classic 38, Abloy Protec2 68, on a 0 to 100 scale">
+        <g font-family="Roboto,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle">
+          <rect x="20" y="54" width="260" height="12" rx="6" fill="#e8e2d8"/>
+          <line x1="25" y1="34" x2="25" y2="60" stroke="#CE1126" stroke-width="1.5"/>
+          <line x1="119" y1="60" x2="119" y2="84" stroke="#CE1126" stroke-width="1.5"/>
+          <line x1="197" y1="34" x2="197" y2="60" stroke="#CE1126" stroke-width="1.5"/>
+          <circle cx="25" cy="60" r="6" fill="#CE1126"/>
+          <circle cx="119" cy="60" r="6" fill="#CE1126"/>
+          <circle cx="197" cy="60" r="6" fill="#CE1126"/>
+          <text x="34" y="16" font-size="15" font-weight="700" fill="#2b2b2b">2</text>
+          <text x="40" y="30" font-size="11.5" fill="#555">Master Lock #5</text>
+          <text x="119" y="99" font-size="15" font-weight="700" fill="#2b2b2b">38</text>
+          <text x="119" y="113" font-size="11.5" fill="#555">Abloy Classic</text>
+          <text x="197" y="16" font-size="15" font-weight="700" fill="#2b2b2b">68</text>
+          <text x="197" y="30" font-size="11.5" fill="#555">Abloy Protec2</text>
+          <text x="20" y="84" font-size="10.5" fill="#8f897e" text-anchor="start">EASY</text>
+          <text x="280" y="84" font-size="10.5" fill="#8f897e" text-anchor="end">HARD</text>
+        </g>
+      </svg>
+      <p>Cheap padlocks sit near the bottom. High-security locks sit near the top.</p>
+    </div>
+
+    <div class="pic">
+      <div class="n">TWO</div>
+      <h3>5 points = twice as hard</h3>
+      <svg viewBox="0 0 300 116" role="img" aria-label="Score 40 is one unit of work, 45 is two, 50 is four">
+        <g fill="#CE1126">
+          <rect x="39" y="50" width="22" height="22" rx="3"/>
+          <rect x="126" y="50" width="22" height="22" rx="3"/><rect x="152" y="50" width="22" height="22" rx="3"/>
+          <rect x="226" y="24" width="22" height="22" rx="3"/><rect x="252" y="24" width="22" height="22" rx="3"/>
+          <rect x="226" y="50" width="22" height="22" rx="3"/><rect x="252" y="50" width="22" height="22" rx="3"/>
+        </g>
+        <g font-family="Roboto,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle">
+          <text x="50" y="94" font-size="14" font-weight="700" fill="#2b2b2b">Score 40</text>
+          <text x="150" y="94" font-size="14" font-weight="700" fill="#2b2b2b">Score 45</text>
+          <text x="250" y="94" font-size="14" font-weight="700" fill="#2b2b2b">Score 50</text>
+          <text x="50" y="111" font-size="12" fill="#77736c">1× the work</text>
+          <text x="150" y="111" font-size="12" fill="#77736c">2× the work</text>
+          <text x="250" y="111" font-size="12" fill="#77736c">4× the work</text>
+        </g>
+      </svg>
+      <p>Each step up is bigger than the last — like the earthquake scale.</p>
+    </div>
+
+    <div class="pic">
+      <div class="n">THREE</div>
+      <h3>Pick locks, earn your title</h3>
+      <div class="stairs">
+        <div style="width:46%;background:#f1eee7;border:1px solid #e0dcd2">Apprentice</div>
+        <div style="width:55%;background:#ddd8cf">Journeyman</div>
+        <div style="width:64%;background:#c9aeb0">Craftsman</div>
+        <div style="width:73%;background:#d81028;color:#fff">Candidate Master</div>
+        <div style="width:82%;background:#9e1020;color:#fff">Federated Master</div>
+        <div style="width:91%;background:#4a1c22;color:#fff">International Master</div>
+        <div style="width:100%;background:#1f242b;color:#fff">Grandmaster</div>
+      </div>
+      <p>Each lock you open earns its score in points. Your best 15 add up to your title.</p>
+    </div>
+  </div>
+
+  <h2>What makes a lock hard? Three things.</h2>
+  <div class="big3">
+    <div class="pic">
+      <svg viewBox="0 0 80 48" style="max-width:96px" aria-hidden="true">
+        <g fill="#CE1126"><rect x="8" y="22" width="8" height="22" rx="2"/><rect x="21" y="12" width="8" height="32" rx="2"/>
+          <rect x="34" y="26" width="8" height="18" rx="2"/><rect x="47" y="16" width="8" height="28" rx="2"/>
+          <rect x="60" y="20" width="8" height="24" rx="2"/></g>
+      </svg>
+      <h3>How many pins</h3>
+      <p style="text-align:center">More pins, more work.</p>
+    </div>
+    <div class="pic">
+      <svg viewBox="0 0 80 48" style="max-width:96px" aria-hidden="true">
+        <g fill="#CE1126"><rect x="31" y="3" width="18" height="11" rx="2"/><rect x="36" y="14" width="8" height="20" rx="1"/>
+          <rect x="31" y="34" width="18" height="11" rx="2"/></g>
+      </svg>
+      <h3>Sneaky pins</h3>
+      <p style="text-align:center">Some pins lie to you. When one fools you, you lose the pins you'd already set.</p>
+    </div>
+    <div class="pic">
+      <svg viewBox="0 0 80 48" style="max-width:96px" aria-hidden="true">
+        <g fill="#c9c2b6"><rect x="10" y="4" width="7" height="13" rx="2"/><rect x="24" y="4" width="7" height="13" rx="2"/>
+          <rect x="38" y="4" width="7" height="13" rx="2"/><rect x="52" y="4" width="7" height="13" rx="2"/><rect x="66" y="4" width="7" height="13" rx="2"/>
+          <rect x="10" y="31" width="7" height="13" rx="2"/><rect x="24" y="31" width="7" height="13" rx="2"/>
+          <rect x="38" y="31" width="7" height="13" rx="2"/><rect x="52" y="31" width="7" height="13" rx="2"/><rect x="66" y="31" width="7" height="13" rx="2"/></g>
+        <rect x="4" y="21" width="74" height="6" rx="3" fill="#CE1126"/>
+      </svg>
+      <h3>All at once</h3>
+      <p style="text-align:center">Some locks tell you nothing until <i>everything</i> is right.</p>
+    </div>
+  </div>
+
+  <h2>Why it's better</h2>
+  <div class="big3 why">
+    <div class="pic"><h3>Same lock, same score</h3>
+      <p>Two people who count the same lock get the same number. No arguing about opinions.</p></div>
+    <div class="pic"><h3>It shows its work</h3>
+      <p>Every score lists what went into it. Think one's wrong? Point at the part you'd count differently.</p></div>
+    <div class="pic"><h3>Earned by picking</h3>
+      <p>Your title comes from the locks you open. Nothing else.</p></div>
+  </div>
+
+  <div class="closer">Every 5 points is twice the work.<br><span>That's the whole idea.</span></div>
+  <p class="next">Want more? <a href="#overview">How it works →</a><a href="#weeds">Technical specs →</a></p>
+  <p class="tiny">Draft proposal for the TOOOL Board · scores and titles are still being tested</p>
+</section>
+
+<!-- ============================== PAGE 2 — HOW IT WORKS ============================== -->
+<section class="page" id="overview">
+  <p class="kicker">Page 2</p>
+  <h1>How it works</h1>
+  <p class="tag">The Objective Locksport Rating System on one page. Rate the lock, then rate the picker.</p>
+  <p class="ver">Framework v2.0 · LDS v2.3 · Draft for Board review</p>
+
+  <div class="hero">
+    <div class="hero-head">
+      <div class="big">5 points = double the picking work</div>
+      <div class="stat">The scale is logarithmic because picking effort is exponential.
+        A <b>NATO Mersey (72)</b> is roughly <b>16,000×</b> the work of a <b>Master Lock #5 (2)</b>.</div>
+    </div>
+
+    <div class="scroll scalewrap">
+    <svg viewBox="0 0 880 268" role="img" aria-labelledby="hs-t hs-d">
+      <title id="hs-t">Lock Difficulty Score scale with real locks</title>
+      <desc id="hs-d">A 0 to 100 scale. Master Lock #5 scores 2, PACLOCK 90A 12, ASSA 700 24, Mul-T-Lock Interactive 28, Abloy Classic 38, Kaba Penta 39, Kaba Quattro 47, Fichet 450 52, ASSA Twin 6000 55, EVVA 3KS and BiLock 62, Abloy Protec2 68, NATO Mersey 72. The band from 72 to 100 is reserved for locks not yet scored.</desc>
+      <defs>
+        <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="8" height="8" fill="#f3efe7"/>
+          <line x1="0" y1="0" x2="0" y2="8" stroke="#e1dbcf" stroke-width="3"/>
+        </pattern>
+      </defs>
+      <g font-family="Roboto,'Segoe UI',Helvetica,Arial,sans-serif">
+        <!-- band -->
+        <rect x="40" y="136" width="576" height="24" rx="5" fill="#e8e2d8"/>
+        <rect x="616" y="136" width="224" height="24" rx="5" fill="url(#hatch)" stroke="#d9d2c4"/>
+        <text x="728" y="152.5" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="2" fill="#a69e90">RESERVED</text>
+        <!-- ticks -->
+        <g font-size="10" fill="#8f897e" text-anchor="middle">
+          <text x="40" y="152">0</text><text x="120" y="152">10</text><text x="200" y="152">20</text>
+          <text x="280" y="152">30</text><text x="360" y="152">40</text><text x="440" y="152">50</text>
+          <text x="520" y="152">60</text><text x="600" y="152">70</text>
+          <text x="680" y="152">80</text><text x="760" y="152">90</text><text x="836" y="152">100</text>
+        </g>
+        <!-- reserved callout -->
+        <text x="736" y="96" text-anchor="middle" font-size="11.5" fill="#8a8275">Not yet scored:</text>
+        <text x="736" y="111" text-anchor="middle" font-size="11.5" fill="#8a8275">Kromer Protector · Fichet F3D</text>
+        <text x="736" y="126" text-anchor="middle" font-size="11.5" fill="#8a8275">Western Electric 30C</text>
+
+        <g stroke="#CE1126" stroke-width="1.4">
+          <!-- above-low: leader 112-136 -->
+          <line x1="56"  y1="114" x2="56"  y2="160"/>
+          <line x1="232" y1="114" x2="232" y2="160"/>
+          <line x1="416" y1="114" x2="416" y2="160"/>
+          <line x1="584" y1="114" x2="584" y2="160"/>
+          <!-- above-high: leader 70-136 -->
+          <line x1="344" y1="70" x2="344" y2="160"/>
+          <line x1="480" y1="70" x2="480" y2="160"/>
+          <!-- below-low: leader 136-178 -->
+          <line x1="136" y1="136" x2="136" y2="180"/>
+          <line x1="264" y1="136" x2="264" y2="180"/>
+          <line x1="456" y1="136" x2="456" y2="180"/>
+          <line x1="616" y1="136" x2="616" y2="180"/>
+          <!-- below-high: leader 136-220 -->
+          <line x1="352" y1="136" x2="352" y2="222"/>
+          <line x1="536" y1="136" x2="536" y2="222"/>
+        </g>
+        <g fill="#CE1126">
+          <circle cx="56" cy="148" r="4.5"/><circle cx="136" cy="148" r="4.5"/><circle cx="232" cy="148" r="4.5"/>
+          <circle cx="264" cy="148" r="4.5"/><circle cx="344" cy="148" r="4.5"/><circle cx="352" cy="148" r="4.5"/>
+          <circle cx="416" cy="148" r="4.5"/><circle cx="456" cy="148" r="4.5"/><circle cx="480" cy="148" r="4.5"/>
+          <circle cx="536" cy="148" r="4.5"/><circle cx="584" cy="148" r="4.5"/><circle cx="616" cy="148" r="4.5"/>
+        </g>
+        <g text-anchor="middle" fill="#2b2b2b">
+          <!-- above-high -->
+          <text x="344" y="48" font-size="14" font-weight="700">38</text><text x="344" y="62" font-size="11.5">Abloy Classic</text>
+          <text x="480" y="48" font-size="14" font-weight="700">55</text><text x="480" y="62" font-size="11.5">ASSA Twin 6000</text>
+          <!-- above-low -->
+          <text x="56"  y="92" font-size="14" font-weight="700">2</text><text x="58" y="106" font-size="11.5">Master Lock #5</text>
+          <text x="232" y="92" font-size="14" font-weight="700">24</text><text x="232" y="106" font-size="11.5">ASSA 700</text>
+          <text x="416" y="92" font-size="14" font-weight="700">47</text><text x="416" y="106" font-size="11.5">Kaba Quattro</text>
+          <text x="584" y="92" font-size="14" font-weight="700">68</text><text x="584" y="106" font-size="11.5">Abloy Protec2</text>
+          <!-- below-low -->
+          <text x="136" y="196" font-size="14" font-weight="700">12</text><text x="136" y="210" font-size="11.5">PACLOCK 90A</text>
+          <text x="264" y="196" font-size="14" font-weight="700">28</text><text x="264" y="210" font-size="11.5">Mul-T-Lock Int.</text>
+          <text x="456" y="196" font-size="14" font-weight="700">52</text><text x="456" y="210" font-size="11.5">Fichet 450</text>
+          <text x="616" y="196" font-size="14" font-weight="700">72</text><text x="616" y="210" font-size="11.5">NATO Mersey</text>
+          <!-- below-high -->
+          <text x="352" y="238" font-size="14" font-weight="700">39</text><text x="352" y="252" font-size="11.5">Kaba Penta</text>
+          <text x="536" y="238" font-size="14" font-weight="700">62</text><text x="536" y="252" font-size="11.5">EVVA 3KS · BiLock</text>
+        </g>
+      </g>
+    </svg>
+    </div>
+    <p class="small muted" style="margin:6px 0 0">Highest score in the corpus today is 72. The top of the scale is
+      left empty on purpose — rescaling now would have to be undone the first time a harder lock is scored.</p>
+  </div>
+
+  <h2>From lock to title</h2>
+  <div class="flow">
+    <div class="step"><div class="n">STEP 1</div><div class="t">Count what's inside</div>
+      <div class="d">Parts, their shapes, and whether one bar checks several rows.</div></div>
+    <div class="arr">→</div>
+    <div class="step"><div class="n">STEP 2</div><div class="t">Lock gets an LDS</div>
+      <div class="d">0–100. Every score publishes the inputs that made it.</div></div>
+    <div class="arr">→</div>
+    <div class="step"><div class="n">STEP 3</div><div class="t">Open it</div>
+      <div class="d">Verified, with tools declared. Points = the lock's LDS.</div></div>
+    <div class="arr">→</div>
+    <div class="step"><div class="n">STEP 4</div><div class="t">Your best 15 count</div>
+      <div class="d">Rating is the sum of your top 15 — not a running total.</div></div>
+    <div class="arr">→</div>
+    <div class="step"><div class="n">STEP 5</div><div class="t">Earn the title</div>
+      <div class="d">Seven titles. Trade, then chess. No belts.</div></div>
+  </div>
+
+  <h2>The seven titles</h2>
+  <div class="scroll"><table style="min-width:760px">
+    <thead><tr>
+      <th>Title</th><th class="num">Points</th><th class="num">Opens</th><th class="num">Classes</th>
+      <th>Your best 15 average about…</th><th>Also requires</th>
+    </tr></thead>
+    <tbody>
+      <tr><td><span class="chip" style="background:#f4f2ec;border:1px solid #e0dcd2">Apprentice</span></td>
+        <td class="num">0</td><td class="num">1</td><td class="num">1</td>
+        <td class="avg"><span>any lock</span></td><td>any non-destructive method</td></tr>
+      <tr><td><span class="chip" style="background:#ddd8cf">Journeyman</span></td>
+        <td class="num">70</td><td class="num">3</td><td class="num">1</td>
+        <td class="avg"><b>5</b> <span>— Master #5 to American 1100</span></td><td>1 lock scored 12+</td></tr>
+      <tr class="banner"><td colspan="6"><b>▼ From Craftsman up: one at a time.</b>
+        One pin, lever, disc or slider at a time — you decide when each sets. A reset rake first is fine. Hand-made tools allowed; pick guns and Lishi-style tools are not.</td></tr>
+      <tr><td><span class="chip" style="background:#c9aeb0">Craftsman</span></td>
+        <td class="num">180</td><td class="num">5</td><td class="num">2</td>
+        <td class="avg"><b>12</b> <span>— a PACLOCK 90A</span></td><td>one at a time</td></tr>
+      <tr><td><span class="chip" style="background:#d81028;color:#fff">Candidate Master</span></td>
+        <td class="num">320</td><td class="num">8</td><td class="num">2</td>
+        <td class="avg"><b>21</b> <span>— just under an ASSA 700</span></td><td>1 gut-and-reassemble proof</td></tr>
+      <tr><td><span class="chip" style="background:#9e1020;color:#fff">Federated Master</span></td>
+        <td class="num">500</td><td class="num">10</td><td class="num">3</td>
+        <td class="avg"><b>33</b> <span>— Mul-T-Lock to Abloy Classic</span></td><td>3 locks scored 38+</td></tr>
+      <tr><td><span class="chip" style="background:#4a1c22;color:#fff">International Master</span></td>
+        <td class="num">720</td><td class="num">12</td><td class="num">4</td>
+        <td class="avg"><b>48</b> <span>— a Kaba Quattro</span></td><td>2 locks scored 52+</td></tr>
+      <tr><td><span class="chip" style="background:#1f242b;color:#fff">Grandmaster</span></td>
+        <td class="num">920</td><td class="num">15</td><td class="num">4 of 6</td>
+        <td class="avg"><b>61</b> <span>— a BiLock or EVVA 3KS</span></td><td>3 locks scored 55+, 1 lock scored 68+ *</td></tr>
+    </tbody>
+  </table></div>
+  <p class="foot">Averages assume a full best-15 (points ÷ 15) and are matched to scored reference locks.
+    All thresholds are provisional — rescaled when the formula changed, not yet fitted to opening data.
+    <br><b>International Master and Grandmaster cannot be earned yet:</b> the 16 scored locks total 622 points, so more hard locks must be scored first.
+    <br>* Today only two scored locks clear 68 — Abloy Protec2 and NATO Mersey — so this gate is effectively a purchase
+    requirement until more Black-belt locks are worksheeted. Flagged for review.</p>
+
+  <h2>Principles</h2>
+  <div class="grid">
+    <div class="card"><h3>Picking only</h3>
+      <p>No mentoring, challenge-lock building or toolmaking gates. OLRS rates picking.</p></div>
+    <div class="card"><h3>One part at a time</h3>
+      <p>The rule is one part at a time. Disc picks, bi-picks and hand-made tools are welcome; pick guns and Lishi-style tools don't count.</p></div>
+    <div class="card"><h3>Scores ship their inputs</h3>
+      <p>Disagree with a score? Name the input you think is wrong. Then it can be checked.</p></div>
+    <div class="card"><h3>Disagreements are published</h3>
+      <p>Where the formula and community consensus differ, both are shown — not quietly reconciled.</p></div>
+    <div class="card"><h3>No farming</h3>
+      <p>Best 15 only. Second copy of a model counts half, third counts zero. Two per product line.</p></div>
+  </div>
+
+  <div class="flag"><b>Draft status.</b> The scoring formula is frozen at LDS v2.3 pending two bench tests.
+    Sixteen locks have full worksheets. Title thresholds are provisional. Nothing here is a standard until the
+    TOOOL Board adopts it.</div>
+
+  <footer>Proposed for TOOOL US stewardship · split ownership: creator + TOOOL US · toool.us<br>
+    A measurement standard, offered alongside — not against — the community belt systems it learned from.</footer>
+</section>
+
+<!-- ============================== PAGE 3 — TECHNICAL SPECS ============================== -->
+<section class="page" id="weeds">
+  <p class="kicker">Page 3</p>
+  <h1>Technical specs</h1>
+  <p class="tag">How the Lock Difficulty Score is actually computed.</p>
+  <p class="ver">Full specification: OLRS_LDS_v2.3 · 16 worked locks: OLRS_worksheet_pack</p>
+
+  <h2>The formula</h2>
+  <div class="two">
+<pre><span class="c"># for each row of parts</span>
+q     = (1 + f) / 2                 <span class="c"># chance your progress survives</span>
+c     = s^(1-f) × (log2 s)^f        <span class="c"># cost to resolve one part</span>
+P_row = c × (1 − q^n) / (q^n × (1 − q))
+                                    <span class="c"># n parts, restart on failure</span>
+<span class="c"># combine rows</span>
+held together by one bar → multiply
+can hold one, work other → merge n
+
+W   = log2(P)                       <span class="c"># work, in bits</span>
+LDS = round(100 × (W − 3) / 20)     <span class="c"># 5 LDS = 1 bit = 2× work</span></pre>
+    <div>
+      <h3>In words</h3>
+      <ul class="tight">
+        <li><b>s</b> — how many positions each part can sit in (pin depths, disc angles).</li>
+        <li><b>n</b> — how many parts must be set in the row.</li>
+        <li><b>f</b> — how much one probe tells you, from 1 (everything) to 0 (nothing).</li>
+        <li><b>q</b> — the chance a part you already set survives your next move. Security parts lower it, and
+          that is what makes difficulty <i>exponential</i>: one false set can throw away the whole stack.</li>
+        <li>The result is counted in <b>bits</b> of work, then mapped to 0–100 so five points is always one bit,
+          which is always double.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Shape — seven ranks, worst one wins</h2>
+  <div class="ladder7">
+    <div class="rk" style="background:#f4f2ec;border:1px solid #e0dcd2"><div class="r">RANK 1</div><div class="nm">Standard</div><div class="f">f = 1.000</div><div class="how">Cannot trap you</div></div>
+    <div class="rk" style="background:#e9dcd8"><div class="r">RANK 2</div><div class="nm">Serrated</div><div class="f">f = 0.833</div><div class="how">Shallow false sets</div></div>
+    <div class="rk" style="background:#ddc2c0"><div class="r">RANK 3</div><div class="nm">Spool</div><div class="f">f = 0.667</div><div class="how">One deep false set</div></div>
+    <div class="rk" style="background:#cd9a9b"><div class="r">RANK 4</div><div class="nm">T-pin / T-spool</div><div class="f">f = 0.500</div><div class="how">Deep, harder to read</div></div>
+    <div class="rk" style="background:#d81028;color:#fff"><div class="r">RANK 5</div><div class="nm">Barrel / gin + countermill</div><div class="f">f = 0.333</div><div class="how">False set feels like a true set</div></div>
+    <div class="rk" style="background:#9e1020;color:#fff"><div class="r">RANK 6</div><div class="nm">False gate</div><div class="f">f = 0.167</div><div class="how">A convincing dead end</div></div>
+    <div class="rk" style="background:#1f242b;color:#fff"><div class="r">RANK 7</div><div class="nm">Nothing to sense</div><div class="f">f = 0.000</div><div class="how">No signal until all correct</div></div>
+  </div>
+  <div class="two" style="margin-top:16px">
+    <div class="card"><h3>No weight is hand-picked</h3>
+      <p>Seven ranks, evenly spaced from full information to none. Rank position is the only input — there is no
+        constant anyone can accuse the committee of tuning.</p></div>
+    <div class="card"><h3>Why the worst part decides the row</h3>
+      <p>One false gate can drop the eight standard pins you already set, so the row costs what its worst part
+        costs. It is deliberately conservative, and it cannot be gamed: padding a lock with easy pins never lowers
+        its score.</p></div>
+  </div>
+
+  <h2>The rule that matters most — merge or multiply</h2>
+  <div class="two">
+    <div>
+      <p style="font-size:17px;font-weight:700;margin-bottom:8px">Merge rows you can hold. Multiply rows you cannot.</p>
+      <p class="muted">If you can set one row and it stays set while you work the next, it's one long search — merge
+        the counts. If a sidebar only lets go when <i>every</i> row is right at the same moment, half done is worth
+        nothing — multiply.</p>
+      <p class="muted">Gating is also what LPU's own catalogue shows rising with difficulty: sidebar tags go from 0%
+        of low-belt locks to 45% at Black 2. The formula and the census point the same way.</p>
+    </div>
+    <div class="work">
+      <h3>Worked example — ASSA Twin 6000</h3>
+      <div class="row"><span>Row 1 · 6 pins · s=6 · barrel + countermill (f=0.333)</span><b>P = 141</b></div>
+      <div class="row"><span>Row 2 · 5 side pins · s=4 · false gate (f=0.167)</span><b>P = 118</b></div>
+      <div class="vs">
+        <div style="background:#1f242b;color:#fff"><div class="score">55</div>
+          <div class="lbl">one bar checks both rows<br>141 × 118 = 16,679 → 14.0 bits</div></div>
+        <div style="background:#ece6dc"><div class="score">25</div>
+          <div class="lbl">if you could hold them apart<br>141 + 118 = 259 → 8.0 bits</div></div>
+      </div>
+      <p class="callout">Same parts. Thirty points apart. That gap is the sidebar.</p>
+    </div>
+  </div>
+
+  <h2>Adjustments — all the same move: one rank down</h2>
+  <div class="two">
+    <div class="scroll"><table class="mini" style="min-width:420px">
+      <thead><tr><th>Adjustment</th><th>Rule</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><b>Lever</b></td><td>−1 rank</td><td>Nothing springs a lever home, so each probe tells you less.</td></tr>
+        <tr><td><b>Disc detainer</b></td><td>floor at rank 6</td><td>Every production disc has a false gate cut in. No easy Abloys.</td></tr>
+        <tr><td><b>Disc blocking</b></td><td>−1 more</td><td>Protec-class discs couple under load and stop reporting separately.</td></tr>
+        <tr><td><b>Restricted keyway</b></td><td>−1, closed test</td><td>Only when parts sit on 3+ walls, need a mechanism-specific tool to touch, or force you out of one cut to reach another.</td></tr>
+        <tr><td><b>Mastered parts</b></td><td>don't count</td><td>Subtracted from n before scoring.</td></tr>
+      </tbody>
+    </table></div>
+    <div>
+      <div class="card" style="margin-bottom:12px"><h3>The blocker row — derived, not asserted</h3>
+        <p>A part that gives no partial credit until everything else is right (a disc controller, a lever fence) is
+          scored as a tiny row: <b>n=1, s=2, f=0</b>. The formula returns <b>P = 4</b> exactly — the value v1.0 had
+          to guess.</p></div>
+      <div class="card"><h3>What is deliberately left out</h3>
+        <p>Tool requirements, tension style and form factor. Needing a special wrench is a purchase, not a skill.
+          A curtain on a cheap sashlock is a dust cover, not difficulty — that draft rule was tested against all 964
+          catalogued locks and rejected.</p></div>
+    </div>
+  </div>
+
+  <h2>Published disagreements</h2>
+  <div class="scroll"><table class="mini" style="min-width:600px">
+    <thead><tr><th>Lock</th><th>OLRS</th><th>LPU belt (external comparison)</th><th>What it might mean</th></tr></thead>
+    <tbody>
+      <tr><td>Kaba Penta, 15–20 pin</td><td><b>39</b></td><td>Black 1</td><td>Radial dimple access may be underpriced. A second keyway step is documented but only fires after 20 verified opens across 3+ models.</td></tr>
+      <tr><td>EVVA 3KS</td><td><b>62</b></td><td>Purple</td><td>Scores above its band, on coding identical to BiLock. The model sees no difference between them — that is a claim, not an error to patch.</td></tr>
+      <tr><td>Abloy Classic</td><td><b>38</b></td><td>Brown</td><td>About a level low; no blocker to lift it.</td></tr>
+      <tr><td>ASSA 700 · Kaba 8 3-row</td><td><b>24 · 24</b></td><td>Red · Purple</td><td>Tied here, a level apart there.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="foot">The formula is derived from mechanism, not from belts. LPU's ordering was used as an outside sanity
+    check during development, and where they differ OLRS publishes both rather than tuning one to match the other.</p>
+
+  <h2>What could still change the math</h2>
+  <div class="two">
+    <div class="card"><h3>Bench test 1 — the interactive element</h3>
+      <p>Does it give feedback before the lock is ready to turn? If yes it's just another part, and four locks drop
+        from 28 to 19 (Mul-T-Lock, Bricard Chifral, DOM ix 6 sr, TESA TK100). <b>Crosses no title gate either way.</b></p></div>
+    <div class="card"><h3>Bench test 2 — the trap</h3>
+      <p>Does triggering a trap throw away parts already set? If yes the ladder grows to eight ranks and
+        <b>every score moves</b> — average −3, worst −8. The pass/fail line is written down before the test runs.</p></div>
+  </div>
+
+  <h2>Known limits</h2>
+  <ul class="tight">
+    <li><b>Not in the formula:</b> manufacturing tolerances, bitting and wear. They change real picking; the score doesn't see them.</li>
+    <li><b>One modelling choice remains:</b> q = (1 + f) / 2. One function, not a dozen weights — to be fitted once recorded opening times exist.</li>
+    <li><b>Conservative by design:</b> worst-wins can overstate a row with one nasty part among many easy ones. It never understates.</li>
+    <li><b>Coverage:</b> of 964 catalogued locks, 236 carry enough published detail to score. The rest need a teardown, and 22 part shapes still need a rank.</li>
+  </ul>
+
+  <footer>OLRS Framework v2.0 · LDS v2.3 · draft for TOOOL Board review<br>
+    Lock catalogue figures are from a census of the public LPU Belt Explorer, used as comparative research — not as a source of OLRS scores.</footer>
+</section>
+
+</body>
+</html>
