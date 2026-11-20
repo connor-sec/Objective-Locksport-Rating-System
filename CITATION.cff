@@ -5,10 +5,10 @@ type: dataset
 authors:
   - family-names: Haft
     given-names: Connor
-version: 3.2.3
+version: 3.2.4
 date-released: 2026-11-19
 repository-code: https://github.com/connor-sec/Objective-Locksport-Rating-System
 abstract: >-
   Lock Difficulty Score (LDS), a 0–100 score computed from a lock's published
-  construction. Version 3.2.3 leaves serrated side pins unscored.
-  The two ASSA Twin 6000 rows that used that rank go from 40 to UNSCORED.
+  construction. Version 3.2.4 scores the 8-slider ASSA Desmo at 45
+  and the Gerda HSS at 38. No earlier score moved.

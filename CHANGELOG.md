@@ -4,6 +4,14 @@ All score changes are listed as old → new. Summary lines use the same rules ea
 
 From 3.0.0 onward the version numbers are semantic versions. A rule change is a minor version. A data correction is a patch. The v1, v2, and v3 headings below are the pre-semver series.
 
+## 3.2.4: 2026-11-19, Brown-belt data
+
+No rule change. The patch version moves 3.2.3 → 3.2.4. No earlier LDS moved. Top 15 stays 903. Brown scores are not in the top 15.
+
+- ASSA Desmo 8 (`1459e2c6`) UNSCORED → 45. Lockwiki: two groups of 4 unsprung sliders with false gates. Not provisional.
+- Gerda HSS (`594b1a1c`) UNSCORED → 38. Picker write-up: 9 discs with false gates.
+- Brown is 5 SCORED, 3 SCORED_RANGE, 77 UNSCORED. `lpu_only` on a scored or ranged Brown row stays 6.
+
 ## 3.2.3: 2026-11-19, serrated side pins are not sliders
 
 Decisions by Connor. Data only, no rule change, so the patch version moves 3.2.2 → 3.2.3.
