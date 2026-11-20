@@ -4,6 +4,17 @@ All score changes are listed as old → new. Summary lines use the same rules ea
 
 From 3.0.0 onward the version numbers are semantic versions. A rule change is a minor version. A data correction is a patch. The v1, v2, and v3 headings below are the pre-semver series.
 
+## 3.2.2: 2026-11-19, Red-belt decisions
+
+Decisions by Connor. Data only, no rule change, so the patch version moves 3.2.1 → 3.2.2. No LDS moved. Top 15 stays 903.
+
+- Bramah (`c640fe2c`) recoded from pump to 7 sliders. Source: Matt Blaze, "Bramah Locks" (2003), https://www.mattblaze.org/photos/misc/bramah/ ("The current design uses seven sliders"). Still UNSCORED: Blaze says a false notch is "usually also present", and "usually" is not a stated shape.
+- S&G 4440 split. `2ff8a738` is the series, UNSCORED (no series count). `2ff8a738-specimen` is the one picked lock: 5 serrated guard levers + 6 serrated renter levers. UNSCORED: no false gate is stated for the specimen, and serrated is not a lever rank.
+- Mauer Praetor B (`169b80e3`): both counts recorded (snapshot "10 levers"; v2.3-era LPU extract "11 lever"). Still UNSCORED.
+- Picard Vigie / Héraclès Périclès (`9c5f4539`): both counts recorded (LPU "7 pins"; dealer "pompe 6 ailettes"). Still UNSCORED.
+- Recorded, no data change: Kromer Novum stays UNSCORED (control lever not an R17 blocker). Fichet 450 2–3 mastered stays levers. Hori Trident spool version stays UNSCORED.
+- Red is 76 rows: 8 SCORED, 1 SCORED_RANGE, 67 UNSCORED.
+
 ## 3.2.1: 2026-11-19, Red-belt data
 
 No rule change.

@@ -10,13 +10,16 @@ Reproduction: `python3 src/olrs.py --verify` checks the ledger, including these 
 |---|---:|---:|
 | SCORED | 7 | 8 |
 | SCORED_RANGE | 1 | 1 |
-| UNSCORED | 66 | 66 |
+| UNSCORED | 66 | 67 |
 | lpu_only on a scored or ranged row | 7 | 6 |
 | Newly scored | — | 1 (MIWA LS7, 28 provisional) |
 | Score that moved | — | none |
 | Top 15 / threshold 760 | 903, reached | unchanged |
+| Red rows | 74 LPU rows | 76 (MIWA 83EC and the S&G 4440 specimen are split rows) |
 
 The new score is MIWA LS7 (`814c5368`), LDS 28, provisional. The catalogue states 7 tumblers and a grooved anti-pick tumbler against the true notch. ASSA 600 (`29ab2852`) stays 21 and drops `lpu_only`. MIWA E6 and 83EC are split because the catalogue gives them different key-dimple counts. Both stay UNSCORED.
+
+Version 3.2.2 applies the Red decisions below. No score moved. The S&G 4440 specimen is a new UNSCORED row, so UNSCORED goes up by one.
 
 ## Per lock
 
@@ -35,7 +38,7 @@ The new score is MIWA LS7 (`814c5368`), LDS 28, provisional. The catalogue state
 | `5b60be8a` | Australian Lock Co. BiLock | 44–49 | yes | No change. 44-49 provisional, lpu_only yes. 12 sliders are Lockwiki. Mastered 3-4 is the LPU version. |
 | `9eb3e9c4` | Banham m2002 | UNSCORED | no | No new published count. Missing: n (part count not stated) |
 | `3af2407a` | BKS Janus | UNSCORED | no | No new published count. Missing: n (LPU gives a range: < 13 pins) |
-| `c640fe2c` | Bramah Modern 7 Wafer | UNSCORED | no | Still UNSCORED. Matt Blaze: the current Bramah uses 7 sliders and one true notch each. LPU tags the row Pump/push. No false gate. |
+| `c640fe2c` | Bramah Modern 7 Wafer | UNSCORED | no | Still UNSCORED. Recoded pump -> 7 sliders (decision 1, Matt Blaze "Bramah Locks"). Blaze says a false notch is "usually" present. "Usually" is not a stated shape. |
 | `ab1cdc56` | Chubb 110 (3g110) / Union 110 (3g110) | 26 | yes | No change. 26, lpu_only yes. 5 levers and false gates are LPU. The curtain is not an input (R25). |
 | `9bb97454` | CISM Atlas | UNSCORED | no | No new published count. Missing: per-row part counts / row relationship for multi-mechanism lock (Magnet+Pump/push) |
 | `add0b067` | Clavis T-20 | UNSCORED | no | No new published count. Missing: n (LPU gives a range: 15-19 pins) |
@@ -48,12 +51,12 @@ The new score is MIWA LS7 (`814c5368`), LDS 28, provisional. The catalogue state
 | `00b569f2` | EVVA Dual | UNSCORED | no | No new published count. Missing: mastered count is a range (>4 mastered elements) |
 | `6852489f` | EVVA ICS | UNSCORED | no | No new published count. Missing: per-row part counts / row relationship for multi-mechanism lock (Slider+Pin-tumbler) |
 | `3b797ff2` | FAB NZS3 | UNSCORED | no | No new published count. Missing: n (part count not stated) |
-| `03cbfaa5` | Fichet 450 / Fichet 484 | UNSCORED | no | No new published count. Missing: mastered count is a range (w/ False gates, 2-3 mastered levers) |
+| `03cbfaa5` | Fichet 450 / Fichet 484 | UNSCORED | no | Still UNSCORED (decision 4). Kept as levers. Mastered count is a range (2-3). |
 | `9d7faa15` | Fontaine Dynaxis | UNSCORED | no | No new published count. Missing: n (part count not stated) |
 | `a57c1e9b` | FTH Thirard Pacific | UNSCORED | no | No new published count. Missing: n (part count not stated) |
 | `9f613c4a` | GOAL V18 / GOAL GP | UNSCORED | no | No new published count. Missing: n (LPU gives a range: <14 pins) |
 | `937eb7a8` | GOAL Z | UNSCORED | no | No new published count. Missing: n (LPU gives a range: 2 or more standard drivers) |
-| `49b2c746` | Hori Trident | UNSCORED | no | No new published count. Missing: n (part count not stated) |
+| `49b2c746` | Hori Trident | UNSCORED | no | Still UNSCORED (decision 5). The 15-pin, 3-direction Hori figure is not tied to the spool-driver version. |
 | `66d1ab72` | IKON SK6 Sperrwelleprofil | UNSCORED | no | No new published count. Missing: n (part count not stated) |
 | `34d27803` | IKON TK5 sperwellenprofil | UNSCORED | no | No new published count. Missing: per-row part counts / row relationship for multi-mechanism lock (Pin-tumbler+Sidepins) |
 | `843896be` | IKON Verso | UNSCORED | no | No new published count. Missing: n (part count not stated) |
@@ -66,10 +69,10 @@ The new score is MIWA LS7 (`814c5368`), LDS 28, provisional. The catalogue state
 | `e3081fd3` | Kaba Penta / Kaba Penta Cross | UNSCORED | no | No new published count. Missing: n (LPU gives a range: <15 pins) |
 | `43deff29` | Kaba Star | UNSCORED | no | No new published count. Missing: n (LPU gives a range: 5+ directions, <16 pins) |
 | `deb35ee7` | Keso 8000Ω² / Keso 6000 FP2 | UNSCORED | no | No new published count. Missing: n (LPU gives a range: >= 13 pins) |
-| `281aa393` | Kromer Novum | UNSCORED | no | No new published count. Missing: blocker status: LPU lists "Additional control lever"; not established whether it gives no feedback (blocker) |
+| `281aa393` | Kromer Novum | UNSCORED | no | Still UNSCORED (decision 2). The "Additional control lever" is not counted as an R17 blocker. |
 | `2d1adbaf` | Maglok | UNSCORED | no | No new published count. Missing: n (part count not stated) |
 | `696d5f2c` | Mauer Crypto | UNSCORED | no | No new published count. Missing: locking mechanism not listed |
-| `169b80e3` | Mauer Praetor B (70079) | UNSCORED | no | Still UNSCORED. Snapshot says 10 levers; a later belt list says 11. No false-gate source. |
+| `169b80e3` | Mauer Praetor B (70079) | UNSCORED | no | Still UNSCORED. Both counts recorded (decision 6): snapshot "10 levers"; v2.3-era LPU extract "11 lever". No false-gate source. |
 | `00a2ff18` | Medeco M4 | UNSCORED | no | No new published count. Missing: mechanism has no position count in table: Sidebar |
 | `9094ca58-83ec` | MIWA 83EC | UNSCORED | no | No new published count. Missing: magnet tumbler count not stated. Catalogue: 83EC key has 4 dimples. A locksmith reads the dimples as pin count. E6 is 9094ca58. |
 | `9094ca58` | MIWA E6 / MIWA 83EC | UNSCORED | no | Split. This id is MIWA E6. Catalogue: 6 key dimples. Magnet tumbler count is not stated. 83EC is 9094ca58-83ec. |
@@ -82,11 +85,12 @@ The new score is MIWA LS7 (`814c5368`), LDS 28, provisional. The catalogue state
 | `5e090448` | Mottura 52 | 37 | yes | No change. 37. 7 levers and false gates are the LPU version and features. No independent count found. |
 | `3daff112` | Mottura Champions C55 / Mottura Champions CP6 | UNSCORED | no | No new published count. Missing: mechanism has no position count in table: Rotors, Trap Pins |
 | `fa0b5d10` | Mul-T-Lock MT5+ Short | UNSCORED | no | No new published count. Missing: pin-in-pin inner/outer counts |
-| `9c5f4539` | Picard Vigie / Heracles Pericles | UNSCORED | no | Still UNSCORED. LPU version says 7 pins. A dealer says a 6-ailette pump cylinder. Pump shape is not stated. |
+| `9c5f4539` | Picard Vigie / Heracles Pericles | UNSCORED | no | Still UNSCORED. Both counts recorded (decision 7): LPU version "7 pins"; dealer "pompe 6 ailettes". Pump shape is not stated. |
 | `9da7a5f2` | Robur 2391 Safe Deposit Lock | UNSCORED | no | No new published count. Missing: per-row part counts / row relationship for multi-mechanism lock (Pin-tumbler+Sidepins) |
 | `112d0034` | Robur 2391 Safe Deposit Lock | UNSCORED | no | No new published count. Missing: per-row part counts / row relationship for multi-mechanism lock (Pin-tumbler+Sidepins) |
 | `4a7db3c6` | Rosengrens 32A / Rosengrens 32A8 | UNSCORED | no | No new published count. Missing: n (part count not stated) |
-| `2ff8a738` | S&G 4440 series | UNSCORED | no | Still UNSCORED. One teardown of a 4440 is 5 guard levers plus 6 renter levers. That is one specimen, not the series, and it does not say false gates. |
+| `2ff8a738-specimen` | S&G 4440 (5 + 6 lever specimen) | UNSCORED | no | New row (decision 3). UNSCORED. 5 serrated guard levers + 6 serrated renter levers. Serrated is not a lever rank. The LPU false-gate tag is on the series, not this specimen. |
+| `2ff8a738` | S&G 4440 series | UNSCORED | no | Still UNSCORED. Series count not stated. The 5 + 6 lever teardown specimen is now its own row, 2ff8a738-specimen (decision 3). |
 | `cf76cfde` | Schlage Everest 29 SL Primus XP | UNSCORED | no | No new published count. Missing: n (part count not stated) |
 | `80b0044b` | Sémag Euromag | UNSCORED | no | No new published count. Missing: per-row part counts / row relationship for multi-mechanism lock (Magnet+Pump/push) |
 | `b5df156e` | Tann | 52 | yes | No change. 52, lpu_only yes. 10 levers and false gates are LPU. No independent count found. |
@@ -98,15 +102,22 @@ The new score is MIWA LS7 (`814c5368`), LDS 28, provisional. The catalogue state
 | `6708838f` | Xylok | UNSCORED | no | No new published count. Missing: n (part count not stated) |
 | `5eac6a29` | Yanai R 2200M | UNSCORED | no | No new published count. Missing: n (LPU gives a range: <14 pins) |
 
+## Decisions made (2026-11-19, Connor)
+
+Applied in 3.2.2. No score moved.
+
+1. **Bramah. Recoded to sliders.** `c640fe2c` is 7 sliders, from Matt Blaze, "Bramah Locks" (21 April 2003, revised 1 May 2003), https://www.mattblaze.org/photos/misc/bramah/ : "The current design uses seven sliders." The same page says "a shallow notch is usually also present to frustrate picking" (a false notch). "Usually" is not a stated shape for every lock, the same as "typically" for ABUS Plus, so the row stays UNSCORED. See decisions needed, item 1.
+2. **Kromer Novum. Kept UNSCORED.** The control lever is not counted as an R17 blocker. No source says it is the Novum's lever or that it gives no feedback.
+3. **S&G 4440. Split.** `2ff8a738` is the series and stays UNSCORED: no series count. `2ff8a738-specimen` is the one picked lock: 5 serrated guard levers plus 6 serrated renter levers, from the picker's video description. It is UNSCORED: serrated is not a lever rank, and no source states a false gate for the specimen. See `data/README.md` and decisions needed, item 2.
+4. **Fichet 450 / 484, 2–3 mastered. Kept as levers.** The version says mastered levers. The wafer recode of the 0- and 1-mastered rows is not copied. Still UNSCORED: the mastered count is a range.
+5. **Hori Trident, spool drivers. Kept UNSCORED.** The 15-pin, 3-direction case is not tied to this version. Same as the Black T-spool row.
+6. **Mauer Praetor B. Both counts recorded, kept UNSCORED.** `data/lpu_snapshot.json` says "10 levers". The v2.3-era LPU extract `archive/v2.3-research/lpu_index_926.json` says "11 lever". No false-gate source.
+7. **Picard Vigie / Héraclès Périclès. Both counts recorded, kept UNSCORED.** LPU says "7 pins, euro profile". The dealer says "Cylindre Héraclès à pompe 6 ailettes". Pump shape is still missing.
+
 ## Decisions needed
 
-Not applied.
+Found while applying the decisions above. Not applied.
 
-1. **Bramah mechanism.** Matt Blaze describes the current lock as 7 sliders. LPU tags `c640fe2c` Pump/push. Neither source states a false gate, so the row would stay UNSCORED either way.
-2. **Kromer Novum control lever.** The row is 8 levers with false gates, plus "Additional control lever". A Kromer patent describes a control lever on a permutation lock. It does not say that lever is the Novum, or that it gives no feedback. R17 is not applied.
-3. **S&G 4440 series.** One teardown is 5+6 levers. The LPU row is the series. A specimen count is not the series count.
-4. **Fichet 450, 2–3 mastered.** The 0-mastered and 1-mastered rows were recoded as wafers. This Red row is still tagged levers, and the version says mastered levers. The wafer recode is not copied onto it.
-5. **Hori Trident, spool drivers.** The manufacturer states a 15-pin, 3-direction case. It does not say the spool-driver version is that case. The Black T-spool row was left unscored for the same reason, plus torpedo pins. Not applied.
-6. **Mauer Praetor B count.** The snapshot says 10 levers. A later belt list says 11. No false-gate source, so the count conflict does not produce a score.
-7. **Picard Vigie / Héraclès Périclès count.** LPU says 7. A dealer says 6 ailettes. Pump shape is still missing.
+1. **Bramah false notch.** Blaze says a false notch is "usually also present". If that counts as a stated false gate, `c640fe2c` is 7 sliders at rank 6 and scores 28. It would be provisional if the one shared spring counts as sprung sliders. The scorer already treats "usually" as not exact (`RANGE` in `src/olrs.py`), so it is not applied.
+2. **S&G 4440 specimen false gates.** The LPU series row is tagged "False gates". If that tag is carried to the specimen (`lpu_only` yes), the specimen is two lever rows at rank 7 and scores 73 with the rows multiplied, or 57 if the guard and renter stacks were merged into one 11-lever row (the README merge rule, which the scorer does not use). Either would enter the top 15. Not applied: the specimen source names serrated levers only.
 

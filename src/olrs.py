@@ -475,22 +475,31 @@ R27 = {
 OV.update(R27)
 MIWA_LS7='https://online.flipbuilder.com/bnqk/lhtg/files/basic-html/page512.html'
 MIWA_EC='https://online.flipbuilder.com/bnqk/lhtg/files/basic-html/page955.html'
+BLAZE_BRAMAH='https://www.mattblaze.org/photos/misc/bramah/'
+SG4440_VIDEO='https://www.youtube.com/watch?v=hpRT83gquZg'
+VIGIE_DEALER='https://www.touteslesserrures.fr/produit/serrure-heracles-3-points-pericles-vigie/'
+# Red decisions (2026-11-19, Connor): text for the rows they touch.
+BRAMAH_MISSING=('shape of slider row not stated (recoded from pump to slider, decision 2026-11-19). Matt Blaze, "Bramah Locks" (2003): '
+    '"The current design uses seven sliders", n=7. Blaze says a shallow false notch is "usually also present". '
+    '"Usually" is not a stated shape for this row. LPU tags the row Pump/push.')
+SG_SERIES_MISSING=('n (part count not stated) for the 4440 series. The one teardown count (5 guard + 6 renter levers) is a single specimen. '
+    'It is its own row, 2ff8a738-specimen (decision 2026-11-19).')
+SG_SPECIMEN_MISSING=('shape of lever row not stated (no false gate stated for this specimen). Specimen in the picker\'s video description: "This model picked was an 11 Lever lock: 5 serrated levers w/ smooth bolt stump on guard side + 6 serrated levers w/ matching serrated bolt stump on renter side." '
+    'Serrated is not a lever rank in the scorer. The LPU false-gate tag is on the series row, not this specimen. Series is 2ff8a738.')
 RED = {
  '814c5368': lambda L: S([(7,'slider',6)],'7 slider false gate','0 (none stated)','sprung slider ranked by gate shape (provisional)',False,
      MIWA_LS7+' (MIWA catalogue: 7 columns of variable tumblers; grooved anti-pick tumblers, true notch hard to distinguish)',
      'PROVISIONAL. LPU tags sprung sliders. Gate shape and n are the catalogue.'),
  '9094ca58': lambda L: U('magnet tumbler count not stated. Catalogue: E6 key has 6 dimples; 83EC has 4. A locksmith reads the dimples as pin count. This row is E6. 83EC is 9094ca58-83ec.',
      MIWA_EC),
- '9c5f4539': lambda L: U('n: sources conflict (LPU version: 7 pins; dealer: pompe 6 ailettes). Shape of the pump row is not stated.',
-     'https://www.touteslesserrures.fr/produit/serrure-heracles-3-points-pericles-vigie/'),
- '2ff8a738': lambda L: U('n not stated for the 4440 series. One teardown describes that specimen as 5 guard levers plus 6 renter levers, serrated. Not a series count, and serrations are not a stated false gate.',
-     'https://www.youtube.com/watch?v=hpRT83gquZg'),
- 'c640fe2c': lambda L: U('shape of pump row not stated. Matt Blaze: the current Bramah uses 7 sliders and one true notch per slider, not a false gate. LPU tags this row Pump/push. Not reclassified.',
-     'https://www.mattblaze.org/photos/misc/bramah/'),
+ '9c5f4539': lambda L: U('n: sources conflict (LPU version in data/lpu_snapshot.json: "7 pins, euro profile"; dealer: "Cylindre Héraclès à pompe 6 ailettes"). Both recorded (decision 2026-11-19). Shape of the pump row is not stated.',
+     L+'; '+VIGIE_DEALER),
+ '2ff8a738': lambda L: U(SG_SERIES_MISSING, L),
+ 'c640fe2c': lambda L: U(BRAMAH_MISSING, BLAZE_BRAMAH+' (Figures 1-2: seven sliders; Figures 11-12: true notch and false notch)'),
  'b8350901': lambda L: U('shape not in rank table: butterfly discs. A high-security catalogue says ABUS Plus locks typically have 10 discs. "Typically" is not an exact count.',
      'https://dokumen.pub/download/catalogue-of-high-security-locks-v100-1nbsped.html'),
- '169b80e3': lambda L: U('shape of lever row not stated. Snapshot version says 10 levers; a later LPU belt list says 11. No false-gate source for the Praetor B.',
-     L),
+ '169b80e3': lambda L: U('shape of lever row not stated (no false-gate source for the Praetor B). n also conflicts, both recorded (decision 2026-11-19): LPU version in data/lpu_snapshot.json (fetched 2026-11-10) is "10 levers"; the v2.3-era LPU extract archive/v2.3-research/lpu_index_926.json is "11 lever".',
+     L+'; archive/v2.3-research/lpu_index_926.json'),
  '4223eb26': lambda L: U('n (open-ended: ALPHA, 12 to a maximum of 20 pins, 4 directions). Anti-picking pins stay unranked.',
      'https://www.kk-alpha.com/lock/mechanical/fblock.html'),
  '17d41d80': lambda L: U('n (open-ended: Vachette AXI\'TEC, up to 29 pins on 5 rows). Pin shape is not stated.',
@@ -499,10 +508,17 @@ RED = {
 OV.update(RED)
 
 def append_product_splits(rows):
-    """Disklock Novel, then MIWA 83EC. Both suffixes stay traceable to the LPU id."""
+    """Disklock Novel, then MIWA 83EC, then the S&G 4440 specimen. Each suffix stays traceable to the LPU id."""
     rows=append_disklock_novel(rows)
     out=[]
     for r in rows:
+        if r['lpu_id']=='2ff8a738':
+            out.append(r)
+            out.append(dict(lpu_id='2ff8a738-specimen', belt=r['belt'], lock='S&G 4440 (5 + 6 lever specimen)',
+                rows='', mastered='', adjustments='', blocker='n', bits='', LDS='', LDS_low='', LDS_high='',
+                status='UNSCORED', missing_input=SG_SPECIMEN_MISSING,
+                sources=SG4440_VIDEO, lpu_only='no', provisional='no'))
+            continue
         if r['lpu_id']!='9094ca58':
             out.append(r); continue
         e6=dict(r); e6['lock']='MIWA E6'
