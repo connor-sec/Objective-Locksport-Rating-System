@@ -19,11 +19,19 @@ ROOT=os.path.dirname(HERE)
 F={1:1.0,2:0.833,3:0.667,4:0.5,5:0.333,6:0.167,7:0.0}
 POS={'pin':6,'dimple':5,'lever':5,'disc':6,'slider':4,'wafer':5,'pump':4,'magnetic':2,
    'rotary':4}  # rotary: MIWA rotary tumblers, s=4 = manufacturer step count (MIWA catalogue p69/p70)
-def prow(n,kind,rank):
-    s=POS[kind]; f=F[min(rank,7)]; q=(1+f)/2
-    c=s**(1-f)*math.log2(s)**f
+def prow_f(n, s, f):
+    """Row probability from a position count s and a feedback value f. f may be a weighted average."""
+    q=(1+f)/2
+    c=s**(1-f)*(math.log2(s)**f)
     if f==1: return c*n
     return c*(1-q**n)/(q**n*(1-q))
+def prow(n,kind,rank):
+    return prow_f(n, POS[kind], F[min(rank,7)])
+def mix_f(parts):
+    """parts are (n, rank). f_eff is the count-weighted average of each pin's f. Returns (n, f_eff)."""
+    active=sum(n for n,_ in parts)
+    fe=sum(n*F[min(rank,7)] for n,rank in parts)/active
+    return active, fe
 def lds(rows,blocker=False):
     P=1
     for r in rows: P*=prow(*r)
@@ -57,7 +65,7 @@ KIND = {'Pin-tumbler':'pin','Dimple':'dimple','Lever':'lever','Lever/sidebar':'l
         'Disc detainer':'disc','Slider':'slider','Sidepins':'slider','Wafer':'wafer',
         'Pump/push':'pump','Magnet':'magnetic'}
 UNRANKED = ['torpedo','shark fin','magic dom','interlocking','tree driver','tree pin','trees','tapered',
-            'trampoline','mushroom','bottlenose','forked','graduated spool','rotating gated','rotating finger',
+            'trampoline','bottlenose','forked','graduated spool','rotating gated','rotating finger',
             'finger pin','fingerpin','opposing overset','pyramid','trap element','trap pin',
             'butterfly','profile disc','recessed','anti-bump pin','as pins','pfaffenhain','dom torpedos','active element']
 def name(x): return ' / '.join((m.get('make','')+' '+m.get('model','')).strip() for m in x['makeModels'])
@@ -78,13 +86,22 @@ def shape_rank(kind, text, feats):
         return None,'shape of '+kind+' row not stated'
     r=None; why=[]
     milled = re.search(r'countermill|undercut milling|serrated/threaded milling|matched sleeve|matching sleeve|matched milling|matching countermilling', t)
+    mushroom = 'mushroom' in t and not re.search(r'(no|without|not)\s+mushroom', t)
+    stated_std = re.search(r'all standard|standard pins|\d+ standard pins|standard drivers|regular pins', t)
+    serr = re.search(r'serrated(?!/threaded milling)', t.replace('serrated/threaded milling',''))
+    # R28: mushroom is rank 3, the same rank as spool. Mushroom with a different rank stays mixed.
+    other_rank = stated_std or serr or re.search(r't-pin|t-spool|barrel|\bgin\b|\bstandard\b|\bregular\b', t)
+    if mushroom and other_rank:
+        return None, 'mixed pin row (R29). Mushroom pins are stated with another pin rank, and the count of each type is not stated.'
     if re.search(r'barrel|gin', t):
         if milled and not re.search(r'no countermilling|no milling', t): r=5; why.append('barrel/gin + countermilling')
         else: return None,'barrel/gin without countermilling (not in rank table)'
     elif re.search(r't-pin|t-spool', t): r=4; why.append('T-pin/T-spool')
+    elif 'spool' in t and mushroom: r=3; why.append('spool/mushroom')
     elif 'spool' in t: r=3; why.append('spool')
-    elif re.search(r'serrated(?!/threaded milling)', t.replace('serrated/threaded milling','')): r=2; why.append('serrated')
-    elif re.search(r'all standard|standard pins|\d+ standard pins|standard drivers|regular pins', t): r=1; why.append('all standard (stated)')
+    elif mushroom: r=3; why.append('mushroom')
+    elif serr: r=2; why.append('serrated')
+    elif stated_std: r=1; why.append('all standard (stated)')
     if r is None: return None,'pin/dimple shape not stated (LPU does not tag standard pins)'
     return r, '+'.join(why)
 
@@ -165,6 +182,19 @@ TOOOL2='https://toool.nl/images/f/f3/Abloypart2.pdf'
 def S(rows, rowtxt, mastered, adj, blk, src, note=''):
     o=dict(rows=rowtxt, mastered=mastered, adjustments=adj, blocker='y' if blk else 'n', bits='', LDS='', status='', missing=note, src=src, _rows=rows, _blk=blk)
     o=finish(o); o['missing']=note; return o
+def SM(parts, rowtxt, mastered, adj, blk, src, note='', mastered_n=0):
+    """One row whose pins do not all share a rank. parts are (n, kind, rank). R29."""
+    kind=parts[0][1]
+    s=POS[kind]
+    active, fe = mix_f([(n, rank) for n,_,rank in parts])
+    n=max(1, active-mastered_n)
+    P=prow_f(n, s, fe)
+    if blk: P*=4
+    W=math.log2(P)
+    ldsv=max(0,min(100,round(100*(W-3)/20)))
+    return dict(rows=f'{rowtxt}, f_eff={fe:.4f}', mastered=mastered, adjustments=adj or 'none', blocker='y' if blk else 'n',
+        bits=f'{W:.2f}', LDS=ldsv, LDS_low=ldsv, LDS_high=ldsv, status='SCORED', missing=note, src=src,
+        lpu_only='yes', provisional='no', _rows=parts, _blk=blk, _mixed=True, _feff=fe)
 def U(missing, src_extra='', rows='', blk='n'):
     return dict(rows=rows, mastered='', adjustments='', blocker=blk, bits='', LDS='', LDS_low='', LDS_high='', status='UNSCORED', missing=missing, src=src_extra, lpu_only='no', provisional='no')
 def from_bounds(bound_rows, rowtxt, mastered, adj, blk, src, note='', provisional='no'):
@@ -308,7 +338,8 @@ def build(entries):
            rows=o['rows'], mastered=o['mastered'], adjustments=o['adjustments'], blocker=o['blocker'], bits=o['bits'],
            LDS=o['LDS'], LDS_low=o.get('LDS_low',''), LDS_high=o.get('LDS_high',''), status=o['status'],
            missing_input=o['missing'], sources=o['src'], lpu_only=o['lpu_only'], provisional=o['provisional'],
-           _line=line(x), _bounds=o.get('_bounds'), _rows=o.get('_rows'), _blk=o.get('_blk')))
+           _line=line(x), _bounds=o.get('_bounds'), _rows=o.get('_rows'), _blk=o.get('_blk'),
+           _mixed=o.get('_mixed', False)))
     return out
 COLS=['lpu_id','belt','lock','rows','mastered','adjustments','blocker','bits','LDS','LDS_low','LDS_high','status','missing_input','sources','lpu_only','provisional']
 def write(fn, rows):
@@ -544,7 +575,7 @@ BLUE = {
      'https://www.abus.com/int/Consumer/Door-security/Door-cylinders/D10PS'),
  '779e7dcb': lambda L: U('n is not applied to this combined row. Yale 500 series: "5 pins" and "Anti pick." Anti-picking pins stay unranked. Yale B is not identified as that cylinder.',
      'https://www.yalehome.com/it/en/products/mechanical/cylinders/standard-pin-tumbler-cylinders/double-euro-profile-cylinders/500-series'),
- '18f3c21f': lambda L: U('n conflicts, neither picked. An EVVA description: "5 or 6 active, spring-loaded scanning elements," and mushroom pins in the compact design. Lockwiki: the EPS "uses six pin tumblers." A dealer page for EPS-5 says a 5-pin system. Mushroom and the LPU trap element are not a rank.',
+ '18f3c21f': lambda L: U('n conflicts, neither picked. An EVVA description: "5 or 6 active, spring-loaded scanning elements," and mushroom pins in the compact design. Lockwiki: the EPS "uses six pin tumblers." A dealer page for EPS-5 says a 5-pin system. Mushroom is rank 3 (R28). The count still conflicts, and the LPU trap element is not a rank.',
      'https://www.lockwiki.com/index.php/EVVA_DPS'),
  'da54208c': lambda L: U('pin shape not in rank table: trap element. Lockwiki: the DPS "uses five pin-tumblers and a single sidebar." The sidebar is not tagged on this row and has no position count. The five is not scored.',
      'https://www.lockwiki.com/index.php/EVVA_DPS'),
@@ -611,8 +642,45 @@ PURPLE = {
  '06ddb074': lambda L: U(SK_GEN3, SMART_AHRENS+'; '+SMART_RESET),
  '41f9efa2': lambda L: U(SK_PARENT, SMART_GENS),
  'dd1bf2af': lambda L: U(SK_SC1, SMART_GENS),
+ '9982c0eb': lambda L: U('dimple row count not stated. LPU version: "9-pins, mushroom drivers." n=9 and mushroom are stated. Mushroom is rank 3 (R28). A dimple lock still needs a stated row count.',
+     L),
 }
 OV.update(PURPLE)
+# Orange audit (2026-11-19).
+EASI='https://brass-works.co.uk/eurospec-ldb5530pvd-easi-t-5-lever-deadlock-bs-76mm-stainless-brass.html'
+ORANGE = {
+ '26315d0f': lambda L: S([(5,'lever',7)],'5 lever false gate','0 (none stated)','lever +1 -> 7',False,
+     L+' (False gates); '+EASI+' (product details: "5 lever BS3621 mortice deadlock"; specification table: "Lock type | 5 lever mortice deadlock")'),
+ '59dab099': lambda L: SM([(3,'pin',3),(2,'pin',1)],'3 pin spool + 2 pin regular','0 (none stated)','f_eff from R29',False,
+     L+' (version: "3 spools, 2 regular pins")'),
+ '5f600c8e': lambda L: SM([(1,'pin',3),(4,'pin',1)],'1 pin spool + 4 pin regular','0 (none stated)','f_eff from R29',False,
+     L+' (version: "1 spool, 4 regular pins")'),
+ '18ecc45b': lambda L: U('n conflicts, neither picked. An ABUS 41 group sheet says "High precision 5-pin cylinder." An older book says the laminated 41 series "uses four mushroom pins." Mushroom is rank 3 (R28), but the counts conflict, so the row is not scored.',
+     'https://mrlock.com/content/41group.pdf'),
+ '05298f91': lambda L: U('per-type counts are not stated (R29). LPU notes: "14 pins in 4 directions, standard and mushroom drivers." The 14 is the total. How many are standard and how many are mushroom is not stated.',
+     L),
+ '72675596': lambda L: U('dimple row count not stated (R29). Notes: "6 pin dimple, 3 spools and 3 T pins." The 3 and 3 are stated. A dimple lock still needs a stated row count.',
+     L),
+ '95a9d73c': lambda L: U('per-type counts are not stated (R29). Version: "mostly standard keypins, 4 spools, 1 serrated pin." "Mostly" is not a count of the standard keypins.',
+     L),
+ 'efca4bf9': lambda L: U('shape not in rank table: tapered. Notes: "1 tapered spool and 5 tapered drivers, keypins tapered as well." Tapered stays unranked, so R29 does not score the row.',
+     L),
+ 'eaba4dd9': lambda L: U('n conflicts, neither picked (R29). Version: "with either 3 spools or dom pin and torpedo." "Either" is not one count, and torpedo is not a rank.',
+     L),
+ '01c9e8d1': lambda L: U('n conflicts, neither picked. Lockwiki: the KeyMark "uses six pin stacks" and "No security pins are used." A core listing offers KeyMark in 5 or 6 pins. X4 spool pins are a different product and are not copied.',
+     'https://www.lockwiki.com/index.php/Medeco_KeyMark'),
+ 'd261a3ba': lambda L: U('n conflicts, neither picked. LPU version: "4 or 5 pin." Pin shape is not stated. ISEO F5 and Gera 5600 are not given separate counts.',
+     L),
+ '677afce6': lambda L: U('n not applied to "Eclipse (any model)." The version says "British Standard - 5 lever, 2007+." The "+" is the year, not a part count. ERA false notching is a different product and is not copied. False gates on this row are the LPU tag for a class, not one model.',
+     L),
+ 'ea1d1d8c': lambda L: U('n (part count not stated) for Schlage Everest. A Primus Everest listing says two sets of 6 pins and a 6 finger-pin sidebar. That is a different product and is not copied.',
+     'https://www.fergusonhome.com/schlage-20-740e/s1224807'),
+ '096ded99': lambda L: U('barrel/gin without countermilling (not in rank table). LPU version: 5 pins.',
+     L),
+ 'ab17daa6': lambda L: U('shape not in rank table: trap element. LPU version: 5 pin. Trap element stays unranked.',
+     L),
+}
+OV.update(ORANGE)
 
 def append_product_splits(rows):
     """Disklock Novel, then MIWA 83EC, then the S&G 4440 specimen. Each suffix stays traceable to the LPU id."""
@@ -735,16 +803,23 @@ def summary(A,B,br,threshold=760):
     return out, top
 def _prow_s(n, s, rank):
     """Same arithmetic as prow(), with s given instead of looked up. Used by --verify."""
-    f=F[min(int(rank),7)]; q=(1+f)/2
-    c=s**(1-f)*math.log2(s)**f
-    if f==1: return c*n
-    return c*(1-q**n)/(q**n*(1-q))
+    return prow_f(n, s, F[min(int(rank),7)])
 def _score_rows(formula_rows, blocker):
     P=1
     for n,s,rank in formula_rows: P*=_prow_s(n,s,rank)
     if blocker: P*=4
     W=math.log2(P)
     return f'{W:.2f}', max(0,min(100,round(100*(W-3)/20)))
+def _score_mix(parts, blocker, mastered=0):
+    """parts are (n, s, rank) for one row. Every part shares s. n is net of mastered."""
+    s=parts[0][1]
+    active=sum(n for n,_,_ in parts)
+    n=max(1, active-mastered)
+    fe=sum(ni*F[min(int(rank),7)] for ni,_,rank in parts)/active
+    P=prow_f(n, s, fe)
+    if blocker: P*=4
+    W=math.log2(P)
+    return f'{W:.2f}', max(0,min(100,round(100*(W-3)/20))), fe, n
 def verify_ledger(ledger_path, score_paths, verbose=True):
     """Rebuild LDS, bits, status and blocker from the ledger and diff the score CSVs.
 
@@ -775,14 +850,36 @@ def verify_ledger(ledger_path, score_paths, verbose=True):
         formula={}
         blocker=None
         missing=None
+        mix=False
+        mastered_n=0
         for r in rows:
-            if r['input'] in ('n','s','rank') and re.fullmatch(r'\d+', (r['value'] or '').strip()):
+            if r['input']=='mix' and (r['value'] or '').strip().lower() in ('y','yes','true','1'):
+                mix=True
+            elif r['input']=='mastered' and re.fullmatch(r'\d+', (r['value'] or '').strip()):
+                mastered_n=int(r['value'])
+            elif r['input'] in ('n','s','rank') and re.fullmatch(r'\d+', (r['value'] or '').strip()):
                 formula.setdefault(r['row'] or '1', {})[r['input']]=int(r['value'])
             elif r['input']=='blocker':
                 blocker=r['value'].strip().lower() in ('y','yes','true','1')
             elif r['input'] in ('n','rank','s'):
                 missing=r['value']
         complete = formula and all(k in rec for rec in formula.values() for k in ('n','s','rank'))
+        if complete and missing is None and mix:
+            parts=[(rec['n'], rec['s'], rec['rank']) for rec in formula.values()]
+            bits, lds, fe, nnet = _score_mix(parts, bool(blocker), mastered_n)
+            n_scored += 1
+            problems=[]
+            if str(got['LDS'])!=str(lds): problems.append(f'LDS ledger {lds} csv {got["LDS"]!r}')
+            if str(got['bits'])!=str(bits): problems.append(f'bits ledger {bits} csv {got["bits"]!r}')
+            if got['status']!='SCORED': problems.append(f'status ledger SCORED csv {got["status"]}')
+            csv_blk = got['blocker'].strip().lower()=='y'
+            if bool(blocker)!=csv_blk: problems.append(f'blocker ledger {blocker} csv {got["blocker"]!r}')
+            if 'lpu_only' in got:
+                flag='yes' if any((r.get('lpu_only')=='yes') for r in rows) else 'no'
+                if got['lpu_only']!=flag: problems.append(f'lpu_only ledger {flag} csv {got["lpu_only"]!r}')
+            if problems:
+                mismatches.append(lid+' '+got['lock']+': '+'; '.join(problems))
+            continue
         if complete and missing is None:
             groups=collections.defaultdict(list)
             for key, rec in formula.items():

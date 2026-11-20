@@ -84,7 +84,7 @@ The top 15 is the Black and Red exact scores only. PACLOCK PL410 (`74c225d1`) go
 | `14481dfb` | EVVA DPI | UNSCORED | no | No published count or shape that the rules can score. Missing: n (part count not stated) |
 | `da54208c` | EVVA DPS | UNSCORED | no | UNSCORED. Lockwiki: DPS is five pin-tumblers and a sidebar. Trap element is not a rank. The five is not scored. |
 | `af99d1cb` | EVVA DPX | UNSCORED | no | No published count or shape that the rules can score. Missing: n (part count not stated) |
-| `18f3c21f` | EVVA EPS | UNSCORED | no | UNSCORED. EPS counts conflict (5 or 6, Lockwiki six, EPS-5 says 5). Mushroom and the trap element are not a rank. |
+| `18f3c21f` | EVVA EPS | UNSCORED | no | UNSCORED. EPS counts conflict (5 or 6, Lockwiki six, EPS-5 says 5). Mushroom is rank 3 (R28). The count still conflicts, and the trap element is not a rank. |
 | `bce6757d` | EVVA GPI/ALS | UNSCORED | no | No published count or shape that the rules can score. Missing: n (part count not stated) |
 | `62bdbd5e` | EVVA NVL / Guard NVL | UNSCORED | no | No published count or shape that the rules can score. Missing: n (part count not stated) |
 | `f938f2fe` | FAB 2000 | UNSCORED | no | No published count or shape that the rules can score. Missing: n (part count not stated) |
@@ -121,7 +121,7 @@ The top 15 is the Black and Red exact scores only. PACLOCK PL410 (`74c225d1`) go
 | `bc6f6e7c` | M&C Matrix | UNSCORED | no | No published count or shape that the rules can score. Missing: n (part count not stated) |
 | `236027a0` | Magnum Mont Blanc | UNSCORED | no | No published count or shape that the rules can score. Missing: n (part count not stated) |
 | `2a02810c` | Mauer Red Line G / Dekaba Guard | UNSCORED | no | No published count or shape that the rules can score. Missing: n (part count not stated) |
-| `72675596` | MCM AS6 | UNSCORED | no | No published count or shape that the rules can score. Missing: n (part count not stated) |
+| `72675596` | MCM AS6 | UNSCORED | no | No published count or shape that the rules can score. Missing: dimple row count not stated (R29). Notes: "6 pin dimple, 3 spools and 3 T pins." The 3 and 3 are stated. A dimple lock still needs a stated row count. |
 | `23c7988c` | Medeco Biaxial | UNSCORED | no | No published count or shape that the rules can score. Missing: mechanism has no position count in table: Sidebar |
 | `69d4ef86` | Medeco BiLevel | UNSCORED | no | UNSCORED. An M3 BiLevel cutaway says 6 pins, rotation, and a sidebar. Rotating pins are not a rank. Not copied here. |
 | `a9e47067` | Medeco Original Camlock | UNSCORED | no | No published count or shape that the rules can score. Missing: mechanism has no position count in table: Sidebar |
@@ -179,7 +179,7 @@ Applied in 3.2.7. Items 1–9 accept the audit recommendations. Item 10 override
 
 1. **Lockwood 334 stays UNSCORED.** `331c9d36-334` keeps both accounts: Lockwiki (shallow spools except one standard pin) and a picker write-up (five spool drivers). Neither is picked. The 5 is not copied onto `331c9d36`.
 2. **Yale 500's 5 is not copied onto Yale B.** `779e7dcb` stays UNSCORED. Anti-picking pins stay unranked.
-3. **EVVA EPS. No count picked.** 5 or 6, Lockwiki's six, and the EPS-5 page's 5 all stay on the row. `18f3c21f` stays UNSCORED.
+3. **EVVA EPS. No count picked.** 5 or 6, Lockwiki's six, and the EPS-5 page's 5 all stay on the row. `18f3c21f` stays UNSCORED. Mushroom is rank 3 (R28). The trap element is not a rank.
 4. **Fontaine. Conflict recorded.** "5 ou 7 paillettes" and "7 barrettes" stay on `7786832f`. No count is picked. It stays UNSCORED.
 5. **No invented Sidebar s.** BKS Detect 3, Medeco Biaxial, Medeco Original Camlock, and Yale 2100 stay UNSCORED.
 6. **Overmilling is not a rank.** Gege pExtra (`aa7fc00e`) stays the 5-pin version and stays UNSCORED. The brochure's 6- and 7-pin cylinders are not this row.
@@ -188,9 +188,9 @@ Applied in 3.2.7. Items 1–9 accept the audit recommendations. Item 10 override
 9. **"Solid" and "variable shape" are not ranks.** N-tra (`2c9d12fc`) and CISA C3000 (`f9aceec0`) stay UNSCORED. "Up to 8" stays open.
 10. **PACLOCK PL410 is the PL410-PRO.** `74c225d1` is scored as 7 spool pins, the same source and rank as the 90A-PRO (`fb5a9eb7`). LDS 14. Not provisional. `lpu_only` no. The PACLOCK catalog lists both as 7-pin "PRO" technology.
 
-## Deferred
+## Lockwood 334
 
-The mixed-pin-row rule is left for later. `331c9d36-334` stays UNSCORED until a rule says which rank a row uses when one source says spools except one standard pin and another says five spools.
+R29 does not score `331c9d36-334`. One source says spools except one standard pin, another says five spools, and the lock can be repinned to 6. Those counts conflict, so none is picked.
 
 ## Decisions needed
 

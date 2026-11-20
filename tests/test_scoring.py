@@ -1,4 +1,5 @@
 """Rank adjustments and UNSCORED triggers, through the LPU reader."""
+import json
 import olrs
 
 def entry(**kw):
@@ -83,9 +84,37 @@ def test_gin_without_countermilling_is_unscored():
     assert 'countermilling' in out['missing']
 
 def test_unranked_shape_is_unscored():
-    out = olrs.generic(entry(version='6 pin', features=['Mushroom']))
+    out = olrs.generic(entry(version='6 pin', features=['Torpedo']))
     assert out['status'] == 'UNSCORED'
     assert 'rank table' in out['missing']
+
+def test_one_type_row_matches_the_weighted_formula():
+    for n in range(1, 9):
+        for kind, s in olrs.POS.items():
+            for rank, f in olrs.F.items():
+                assert olrs.prow(n, kind, rank) == olrs.prow_f(n, s, f)
+
+def test_existing_scored_rows_keep_their_lds():
+    entries = json.load(open(olrs.os.path.join(olrs.ROOT, 'data', 'lpu_snapshot.json'), encoding='utf-8'))
+    br = [e for e in entries if e['belt'].startswith('Black') or e['belt'] == 'Red']
+    ot = [e for e in entries if e['belt'] not in ('Black 1','Black 2','Black 3','Black 4','Black 5','Red','Unranked')]
+    rows = olrs.append_product_splits(olrs.build(br)) + olrs.append_product_splits(olrs.build(ot))
+    for row in rows:
+        if not str(row['status']).startswith('SCORED') or row.get('_mixed'):
+            continue
+        bits, lds = olrs._score_rows([(n, olrs.POS[k], r) for n, k, r in row['_rows']], row['_blk'])
+        assert row['LDS'] == lds
+        assert row['bits'] == bits
+
+def test_mushroom_is_rank_3():
+    out = olrs.generic(entry(version='6 pin', features=['Mushroom']))
+    assert out['status'] == 'SCORED'
+    assert out['_rows'] == [(6, 'pin', 3)]
+
+def test_mushroom_with_standard_stays_mixed():
+    out = olrs.generic(entry(version='6 pin', notes='standard and mushroom drivers'))
+    assert out['status'] == 'UNSCORED'
+    assert 'mixed pin row' in out['missing']
 
 def test_sprung_slider_false_gate_is_provisional():
     out = olrs.build([entry(

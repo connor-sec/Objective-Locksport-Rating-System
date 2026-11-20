@@ -4,6 +4,34 @@ All score changes are listed as old → new. Summary lines use the same rules ea
 
 From 3.0.0 onward the version numbers are semantic versions. A rule change is a minor version. A data correction is a patch. The v1, v2, and v3 headings below are the pre-semver series.
 
+## 3.3.0: 2026-11-19, mushroom pins and mixed pin ranks
+
+Rule change, approved by Connor. The minor version moves 3.2.10 → 3.3.0. Top 15 stays 903.
+
+**R28.** A mushroom pin is rank 3, the same rank as a spool. A row that is only spools and/or mushrooms is one rank-3 row.
+
+**R29.** When a source states the count of every pin type, each pin keeps its rank. The row uses one s and f_eff = sum(n_i × f_i) / A, then the usual formula with n = A − mastered. A one-type row is unchanged. A missing per-type count, a conflict, or an unranked shape leaves the row UNSCORED.
+
+- Defiant exterior (`59dab099`) UNSCORED → 7. Version: "3 spools, 2 regular pins." f_eff = 0.8002. `lpu_only` yes.
+- Defiant interior (`5f600c8e`, Yellow) UNSCORED → 5. Version: "1 spool, 4 regular pins." f_eff = 0.9334. `lpu_only` yes.
+- Lockman Megacross (`9982c0eb`) stays UNSCORED. Version: "9-pins, mushroom drivers." The dimple row count is not stated.
+- ALPHA ED (`05298f91`) stays UNSCORED. Notes: "14 pins in 4 directions, standard and mushroom drivers." The 14 is not split by type.
+- ABUS 41 (`18ecc45b`) stays UNSCORED. The group sheet says a 5-pin cylinder. An older book says four mushroom pins. The counts are not picked.
+- EVVA EPS (`18f3c21f`) stays UNSCORED. A description says mushroom pins. The count is still 5 or 6, and the trap element is not a rank.
+- Lockwood 334 (`331c9d36-334`) stays UNSCORED. "Except one standard pin" conflicts with a write-up of five spools, and the lock can be repinned to 6.
+- MCM AS6 (`72675596`) stays UNSCORED. Notes state 3 spools and 3 T-pins. The dimple row count is not stated.
+- ABUS C73/C83/C90 old pinning (`95a9d73c`) stays UNSCORED. "Mostly standard keypins" is not a count.
+- Yale 1000/1500 (`efca4bf9`) stays UNSCORED. The drivers are tapered, which is not a rank.
+- BKS Rundzylinder 3100 (`5d5f1d87`) is Unranked and is not in the score files. Version: "mushroom spools." No count and no mechanism.
+
+## 3.2.10: 2026-11-19, Orange-belt data
+
+No rule change. The patch version moves 3.2.9 → 3.2.10. Top 15 stays 903. No earlier LDS moved.
+
+- Eurospec Easi-T (`26315d0f`) UNSCORED → 26. A dealer page body says "5 lever BS3621 mortice deadlock." False gates are the LPU feature, so `lpu_only` yes. Not provisional.
+- Defiant (`59dab099`) stays UNSCORED. The version is 3 spools and 2 regular pins. The mixed-pin rule is still deferred.
+- Orange is 3 SCORED, 0 SCORED_RANGE, 81 UNSCORED.
+
 ## 3.2.9: 2026-11-19, Purple decisions recorded
 
 Decisions by Connor. No rule change. The patch version moves 3.2.8 → 3.2.9. Top 15 stays 903.

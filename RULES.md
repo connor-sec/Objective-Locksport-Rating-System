@@ -32,7 +32,7 @@ Sidepins use the slider row (s = 4). `src/olrs.py` maps LPU "Sidepins" to slider
 |---|---|---|
 | 1 | standard | 1.000 |
 | 2 | serrated | 0.833 |
-| 3 | spool | 0.667 |
+| 3 | spool / mushroom | 0.667 |
 | 4 | T-pin / T-spool | 0.500 |
 | 5 | barrel or gin drivers with matched countermilling | 0.333 |
 | 6 | false gate | 0.167 |
@@ -87,7 +87,19 @@ Adjustments change the rank (or, for R18, the kind and s) before R8 runs. In `da
 
 **Trap at rank 6 is PROVISIONAL and is not applied.** v2.3 put trap at rank 6 until a stack-reset test. v3 and 3.1.0 still leave trap outside the rank table, so no score row carries the flag for trap. The same `provisional` column is what will carry it if a later decision applies trap = 6.
 
-**DISAGREEMENT (which strings count).** The README list is: torpedo, shark-fin, Magic DOM, interlocking, tree and tapered drivers, trampoline, mushroom, bottlenose, forked, graduated spools, rotating gated or finger pins, sprung sliders, opposing overset, pyramid, trap elements, butterfly and profile discs, active elements.
+**R28. Mushroom pins. Resolved 2026-11-19, approved by Connor.** A mushroom pin is rank 3, the same rank as a spool. A row whose pins are all spools, all mushrooms, or both is one rank-3 row. It is not a mixed-pin row. Mushroom together with a different rank is a mixed-pin row and is scored only under R29.
+
+**R29. Mixed pin ranks. Resolved 2026-11-19, approved by Connor.** Each pin keeps its own rank when the source states the count of every pin type in the row, for example "3 spools, 2 regular pins." If any type's count is not stated, the row stays UNSCORED. "Usually" and "typically" are not counts. Conflicting counts are recorded and not picked. A title is not a source.
+
+All the pins share one s, the position count of the mechanism. Let n_i be the stated count of type i and f_i its rank-table f. The active count is A = sum(n_i). The count that enters the formula is n = max(1, A − mastered), the same net used for a one-type row. The effective feedback is
+
+f_eff = sum(n_i × f_i) / A
+
+Then q = (1 + f_eff) / 2, c = s^(1 − f_eff) × (log2 s)^f_eff, and P = c × n when f_eff = 1, otherwise P = c × (1 − q^n) / (q^n × (1 − q)). A row of one pin type uses that type's f, so its LDS is unchanged.
+
+A shape with no rank (torpedo, shark fin, anti-picking pins, tapered, tree, counter milling alone, overmilling, and the other R19 shapes) makes the row UNSCORED if it is one of the stated pins. Serrated pins keep rank 2. Serrated sliders and levers stay outside the rank table. Barrel or gin pins use the rank-table entry: rank 5 only with matched countermilling. Spool and mushroom together are rank 3, not a mix. `lpu_only` is yes when any of the pin counts or shapes comes only from LPU.
+
+**DISAGREEMENT (which strings count).** The README list was: torpedo, shark-fin, Magic DOM, interlocking, tree and tapered drivers, trampoline, mushroom, bottlenose, forked, graduated spools, rotating gated or finger pins, sprung sliders, opposing overset, pyramid, trap elements, butterfly and profile discs, active elements. R28 took mushroom out of that list.
 
 The scorer's `UNRANKED` list also matches these strings, which the README does not name: recessed, anti-bump pin, as pins, pfaffenhain, dom torpedos, trap pin. It matches `shark fin` with a space, not the hyphenated `shark-fin`. It matches `finger pin` and `fingerpin` even when the word "rotating" is absent. R27 overrides that token: those pins are sliders, not an unranked shape.
 

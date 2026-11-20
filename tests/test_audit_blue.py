@@ -30,6 +30,6 @@ def test_blue_scores():
     text = (ROOT / 'research' / 'audit_blue.md').read_text(encoding='utf-8')
     assert '903, reached' in text
     assert '## Decisions made (2026-11-19, Connor)' in text
-    assert '## Deferred' in text
+    assert 'R29 does not score' in text
     assert '## Decisions needed' in text
     assert 'None.' in text.split('## Decisions needed', 1)[1]

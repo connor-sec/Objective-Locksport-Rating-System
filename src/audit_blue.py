@@ -16,7 +16,7 @@ FOUND = {
     'ea0efaca': 'UNSCORED. Split. Bravus.1000 catalogue: 6 spring-loaded locking elements. Trap element is not a rank. 2000 and 3000 are separate rows.',
     'f96de7cc': 'UNSCORED. ABUS D10PS: 10 locking elements in 2 rows, and anti-picking pins. Anti-picking pins stay unranked.',
     '779e7dcb': 'UNSCORED. Yale 500 series: 5 pins and anti-pick. Not copied onto Yale B. Anti-picking pins stay unranked.',
-    '18f3c21f': 'UNSCORED. EPS counts conflict (5 or 6, Lockwiki six, EPS-5 says 5). Mushroom and the trap element are not a rank.',
+    '18f3c21f': 'UNSCORED. EPS counts conflict (5 or 6, Lockwiki six, EPS-5 says 5). Mushroom is rank 3 (R28). The count still conflicts, and the trap element is not a rank.',
     'da54208c': 'UNSCORED. Lockwiki: DPS is five pin-tumblers and a sidebar. Trap element is not a rank. The five is not scored.',
     'eec4bd4a': 'UNSCORED. DOM ix 5KG: 5 active elements and 4 anti-picking elements. A gut names torpedo pins. Neither is a rank.',
     '7786832f': 'UNSCORED. Fontaine: "5 ou 7 paillettes" and "7 barrettes." Neither count is picked. No false-gate source.',
@@ -133,7 +133,7 @@ def build_report():
     a('')
     a('1. **Lockwood 334 stays UNSCORED.** `331c9d36-334` keeps both accounts: Lockwiki (shallow spools except one standard pin) and a picker write-up (five spool drivers). Neither is picked. The 5 is not copied onto `331c9d36`.')
     a('2. **Yale 500\'s 5 is not copied onto Yale B.** `779e7dcb` stays UNSCORED. Anti-picking pins stay unranked.')
-    a('3. **EVVA EPS. No count picked.** 5 or 6, Lockwiki\'s six, and the EPS-5 page\'s 5 all stay on the row. `18f3c21f` stays UNSCORED.')
+    a('3. **EVVA EPS. No count picked.** 5 or 6, Lockwiki\'s six, and the EPS-5 page\'s 5 all stay on the row. `18f3c21f` stays UNSCORED. Mushroom is rank 3 (R28). The trap element is not a rank.')
     a('4. **Fontaine. Conflict recorded.** "5 ou 7 paillettes" and "7 barrettes" stay on `7786832f`. No count is picked. It stays UNSCORED.')
     a('5. **No invented Sidebar s.** BKS Detect 3, Medeco Biaxial, Medeco Original Camlock, and Yale 2100 stay UNSCORED.')
     a('6. **Overmilling is not a rank.** Gege pExtra (`aa7fc00e`) stays the 5-pin version and stays UNSCORED. The brochure\'s 6- and 7-pin cylinders are not this row.')
@@ -142,9 +142,9 @@ def build_report():
     a('9. **"Solid" and "variable shape" are not ranks.** N-tra (`2c9d12fc`) and CISA C3000 (`f9aceec0`) stay UNSCORED. "Up to 8" stays open.')
     a('10. **PACLOCK PL410 is the PL410-PRO.** `74c225d1` is scored as 7 spool pins, the same source and rank as the 90A-PRO (`fb5a9eb7`). LDS 14. Not provisional. `lpu_only` no. The PACLOCK catalog lists both as 7-pin "PRO" technology.')
     a('')
-    a('## Deferred')
+    a('## Lockwood 334')
     a('')
-    a('The mixed-pin-row rule is left for later. `331c9d36-334` stays UNSCORED until a rule says which rank a row uses when one source says spools except one standard pin and another says five spools.')
+    a('R29 does not score `331c9d36-334`. One source says spools except one standard pin, another says five spools, and the lock can be repinned to 6. Those counts conflict, so none is picked.')
     a('')
     a('## Decisions needed')
     a('')
