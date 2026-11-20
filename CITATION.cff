@@ -5,10 +5,10 @@ type: dataset
 authors:
   - family-names: Haft
     given-names: Connor
-version: 3.3.3
+version: 3.3.4
 date-released: 2026-11-19
 repository-code: https://github.com/connor-sec/Objective-Locksport-Rating-System
 abstract: >-
   Lock Difficulty Score (LDS), a 0–100 score computed from a lock's published
-  construction. Version 3.3.3 is the Yellow-belt data patch. GEZE Standard
-  is LDS 3. The top 15 stays 903.
+  construction. Version 3.3.4 records the Yellow decisions. No score moved.
+  GEZE Standard stays LDS 3. The top 15 stays 903.

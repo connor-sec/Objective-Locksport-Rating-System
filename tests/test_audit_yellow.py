@@ -33,5 +33,6 @@ def test_yellow_scores():
     assert '903, reached' in text
     assert 'not the page title' in text
     assert '20250728070025' in text
-    assert '## Decisions needed' in text
+    assert '## Decisions made (2026-11-19, Connor)' in text
+    assert 'None.' in text.split('## Decisions needed', 1)[1]
     assert '5 standard pins' in text

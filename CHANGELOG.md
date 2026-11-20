@@ -4,6 +4,16 @@ All score changes are listed as old → new. Summary lines use the same rules ea
 
 From 3.0.0 onward the version numbers are semantic versions. A rule change is a minor version. A data correction is a patch. The v1, v2, and v3 headings below are the pre-semver series.
 
+## 3.3.4: 2026-11-19, Yellow decisions recorded
+
+Decisions by Connor. No rule change. No LDS moved. The patch version moves 3.3.3 → 3.3.4. Top 15 stays 903.
+
+- Master Lock 140 (`2455f0ae`) stays UNSCORED. "May" is not a count, and the spool accounts conflict.
+- Defiant interior (`5f600c8e`) stays 5.
+- Master Lock 130 / 9130 EURD (`866660d6`) stays UNSCORED and is not split.
+- Master Lock 930 (`759d0d0f`) stays UNSCORED. The 930DPF and 930DLHPF 5-pin count is not copied.
+- Yellow stays 4 SCORED, 0 SCORED_RANGE, 68 UNSCORED.
+
 ## 3.3.3: 2026-11-19, Yellow-belt data
 
 No rule change. The patch version moves 3.3.2 → 3.3.3. Top 15 stays 903. No earlier LDS moved.
