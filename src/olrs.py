@@ -92,7 +92,7 @@ def shape_rank(kind, text, feats):
     # R28: mushroom is rank 3, the same rank as spool. Mushroom with a different rank stays mixed.
     other_rank = stated_std or serr or re.search(r't-pin|t-spool|barrel|\bgin\b|\bstandard\b|\bregular\b', t)
     if mushroom and other_rank:
-        return None, 'mixed pin row, rank not chosen (deferred). Mushroom pins are stated with another pin rank.'
+        return None, 'mixed pin row (R29). Mushroom pins are stated with another pin rank, and the count of each type is not stated.'
     if re.search(r'barrel|gin', t):
         if milled and not re.search(r'no countermilling|no milling', t): r=5; why.append('barrel/gin + countermilling')
         else: return None,'barrel/gin without countermilling (not in rank table)'

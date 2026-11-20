@@ -188,9 +188,9 @@ Applied in 3.2.7. Items 1–9 accept the audit recommendations. Item 10 override
 9. **"Solid" and "variable shape" are not ranks.** N-tra (`2c9d12fc`) and CISA C3000 (`f9aceec0`) stay UNSCORED. "Up to 8" stays open.
 10. **PACLOCK PL410 is the PL410-PRO.** `74c225d1` is scored as 7 spool pins, the same source and rank as the 90A-PRO (`fb5a9eb7`). LDS 14. Not provisional. `lpu_only` no. The PACLOCK catalog lists both as 7-pin "PRO" technology.
 
-## Deferred
+## Lockwood 334
 
-The mixed-pin-row rule is left for later. `331c9d36-334` stays UNSCORED until a rule says which rank a row uses when one source says spools except one standard pin and another says five spools.
+R29 does not score `331c9d36-334`. One source says spools except one standard pin, another says five spools, and the lock can be repinned to 6. Those counts conflict, so none is picked.
 
 ## Decisions needed
 
