@@ -657,7 +657,7 @@ ORANGE = {
  '59dab099': lambda L: SM([(3,'pin',3),(2,'pin',1)],'3 pin spool + 2 pin regular','0 (none stated)','f_eff from R29',False,
      L+' (version: "3 spools, 2 regular pins")'),
  '5f600c8e': lambda L: SM([(1,'pin',3),(4,'pin',1)],'1 pin spool + 4 pin regular','0 (none stated)','f_eff from R29',False,
-     L+' (version: "1 spool, 4 regular pins")'),
+     L+' (version: "1 spool, 4 regular pins"). Other guts (one spool, three spools, or all standard) do not name the interior pinning and are not used.'),
  '18ecc45b': lambda L: U('n conflicts, neither picked. An ABUS 41 group sheet says "High precision 5-pin cylinder." An older book says the laminated 41 series "uses four mushroom pins." Mushroom is rank 3 (R28), but the counts conflict, so the row is not scored.',
      'https://mrlock.com/content/41group.pdf'),
  '05298f91': lambda L: U('per-type counts are not stated (R29). LPU notes: "14 pins in 4 directions, standard and mushroom drivers." The 14 is the total. How many are standard and how many are mushroom is not stated.',
@@ -714,6 +714,24 @@ GREEN = {
      PROSER),
 }
 OV.update(GREEN)
+# Yellow audit (2026-11-19). No rule change.
+M140='https://solutions.masterlock.com/Technical_Literature/Master_Lock/Locks%3A_Padlocks-Keyed_and_Combination/Locks%3A_Combination_and_Keyed/Keyed%3A_Solid_Body/140_Series'
+M140W='https://www.lockwiki.com/index.php/Master_Lock_No_140'
+M130='https://solutions.masterlock.com/Technical_Literature/Master_Lock/Locks%3A_Padlocks-Keyed_and_Combination/Locks%3A_Combination_and_Keyed/Keyed%3A_Solid_Body/130D'
+M930='https://solutions.masterlock.com/Technical_Literature/Master_Lock/Locks%3A_Padlocks-Keyed_and_Combination/Locks%3A_Combination_and_Keyed/Keyed%3A_Solid_Body/930DPF_and_930DLHPF'
+YELLOW = {
+ '6a51a8b7': lambda L: S([(5,'pin',1)],'5 pin standard','0 (none stated)','none',False,
+     L+' (version: "5 standard pins")'),
+ '2455f0ae': lambda L: U('pin shape not one count. The 140 series page says "The 4-pin cylinder prevents picking" and the table lists "W130/4 pin." Lockwiki: "may contain spooled security pins." "Older versions of the lock use one spool pin in the third chamber, more recent versions may have the spool in a random position or no spool at all." "May" is not a count.',
+     M140+'; '+M140W),
+ 'a0d1bf97': lambda L: U('shape not in rank table: anti-bump pin. The A5200N row is "APTC12/5 pin." LPU version: "all standards + 1 anti-bump pin." Anti-bump stays unranked, so the standards are not scored.',
+     A5200),
+ '866660d6': lambda L: U('pin shape not stated. The 130D page says "The 4-pin cylinder prevents picking" and the table lists "W130/4 pin." 9130 EURD is on this LPU row and is not named on that page.',
+     M130),
+ '759d0d0f': lambda L: U('n not copied. A page for 930DPF and 930DLHPF says "The 5-pin cylinder prevents picking" and the table lists "W900/5 pin." Those model names are not this row.',
+     M930),
+}
+OV.update(YELLOW)
 
 def append_product_splits(rows):
     """Disklock Novel, then MIWA 83EC, then the S&G 4440 specimen. Each suffix stays traceable to the LPU id."""
