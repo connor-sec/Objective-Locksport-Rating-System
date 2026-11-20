@@ -4,6 +4,16 @@ All score changes are listed as old → new. Summary lines use the same rules ea
 
 From 3.0.0 onward the version numbers are semantic versions. A rule change is a minor version. A data correction is a patch. The v1, v2, and v3 headings below are the pre-semver series.
 
+## 3.2.9: 2026-11-19, Purple decisions recorded
+
+Decisions by Connor. No rule change. The patch version moves 3.2.8 → 3.2.9. Top 15 stays 903.
+
+- ASSA 600 oval (`45e3cde7`) 21 → UNSCORED. Barrel spools were only in the post title. The body still sources 6 pins and counter milling. Counter milling alone is not a rank. `45e3cde7-other` stays UNSCORED.
+- SmartKey is split into five generations. `06ddb074` stays generation III. `41f9efa2` stays the Gens I and II row, with `41f9efa2-gen1` and `41f9efa2-gen2`. `dd1bf2af` stays SC1 gen I. Generations IV and V are `06ddb074-gen4` and `06ddb074-gen5`. None is scored. Serrations and false notches are not a slider rank, and no generation's own source states a count and a rank.
+- Anchor Las stays UNSCORED. Desmo 8 mastered stays UNSCORED. Western Electric 29B stays 26, `lpu_only` yes.
+- `122b5621` is unchanged. Its barrel and milling tags are the LPU feature list, not a title.
+- Purple is 7 SCORED, 2 SCORED_RANGE, 115 UNSCORED.
+
 ## 3.2.8: 2026-11-19, Purple-belt data
 
 No rule change. The patch version moves 3.2.7 → 3.2.8. Top 15 stays 903. No earlier LDS moved.

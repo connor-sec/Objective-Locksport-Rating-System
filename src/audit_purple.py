@@ -14,14 +14,14 @@ REPORT = os.path.join(ROOT, 'research', 'audit_purple.md')
 
 FOUND = {
     '039a239f': 'UNSCORED -> 36. Desmo overview: 6-slider variant, 3 per side, springless, each slider has two false gates. Not provisional. lpu_only no.',
-    '45e3cde7': 'UNSCORED -> 21. Picker write-up of one ASSA 600 barrel oval: "6 pins and counter milling." Not copied onto Max+ or Ruko. lpu_only no.',
+    '45e3cde7': 'Scored 21 in 3.2.8, then UNSCORED in 3.2.9. The body says "6 pins and counter milling." n=6 is kept. Counter milling alone is not a rank. Barrel spools are only in the post title.',
     '5958a65b': 'UNSCORED -> 26. Blaze: the 29B has five levers. False gates are the LPU feature, so lpu_only yes. The 30C false-gate figure is not copied. Not provisional.',
     'e2742f70': 'UNSCORED. The overview has not seen how mastering changes the false gates. The unmastered 8-slider gates are not copied. Mastered count is 1-3.',
     'bbce33e0': 'UNSCORED. Catalogue: 6, 8, or 9 discs by model. A picker write-up says 11 discs. Neither count is picked for this combined row.',
     'a062f1ee': 'UNSCORED. Bravus.4000: 15 spring-loaded locking elements on three rows. Trap element is not a rank.',
-    '06ddb074': 'UNSCORED. SmartKey system: Lockwiki says five sliders with serrations. A locksmith article says false notches. Serrations are not a slider rank. Not picked.',
-    '41f9efa2': 'UNSCORED. Same SmartKey note as Gen III. Generations are not given separate counts.',
-    'dd1bf2af': 'UNSCORED. Same SmartKey note as Gen III. Generations are not given separate counts.',
+    '06ddb074': 'UNSCORED (decision 2026-11-19). Generation III. No source states a gen III slider count. Square sidebar is described. Serrations and false notches are not a rank. Generations IV and V are 06ddb074-gen4 and 06ddb074-gen5.',
+    '41f9efa2': 'UNSCORED (decision 2026-11-19). This LPU name is Gens I and II together. Generation I is 41f9efa2-gen1. Generation II is 41f9efa2-gen2.',
+    'dd1bf2af': 'UNSCORED (decision 2026-11-19). SC1 gen I. The gen 1/2 specimen is not copied onto this keyway.',
     '23919b4e': 'No change. 26, lpu_only yes. 5 levers and false gates are the LPU version.',
     'ef221c67': 'No change. 17, lpu_only yes. 5 pin gin and a matching sleeve are the LPU version.',
     'f70b9b33': 'No change. 24-28 provisional, lpu_only yes. 12 sliders, mastered 7-8, are the LPU version.',
@@ -87,14 +87,14 @@ def build_report():
     a(f"| SCORED_RANGE | 2 | {counts['SCORED_RANGE']} |")
     a(f"| UNSCORED | 117 | {counts['UNSCORED']} |")
     a(f"| lpu_only on a scored or ranged row | 7 | {lpu_yes} |")
-    a('| Newly scored | — | 3 |')
+    a('| Newly scored | — | 2 |')
     a('| Score that moved | — | none |')
     a('| Mixed-pin rows | — | 0 |')
     a('| Top 15 / threshold 760 | 903, reached | unchanged |')
     a('')
-    a('The top 15 is the Black and Red exact scores only. ASSA Desmo 6 (`039a239f`) is 36. Western Electric 29B (`5958a65b`) is 26. ASSA 600 barrel (`45e3cde7`) is 21. None of those enters the top 15, and no earlier LDS moved. Two extra UNSCORED rows are not in the 124: `5958a65b-29a` (29A) and `45e3cde7-other` (Max+ and Ruko 600).')
+    a('The top 15 is the Black and Red exact scores only. ASSA Desmo 6 (`039a239f`) is 36. Western Electric 29B (`5958a65b`) is 26. ASSA 600 oval (`45e3cde7`) was 21 and is UNSCORED again. Nothing enters the top 15, and no earlier LDS moved. Extra UNSCORED rows outside the 124: `5958a65b-29a`, `45e3cde7-other`, `41f9efa2-gen1`, `41f9efa2-gen2`, `06ddb074-gen4`, and `06ddb074-gen5`.')
     a('')
-    a('No Purple row states two ranked pin shapes in one row. `45e3cde7` and `122b5621` pair barrel drivers with serrated/threaded milling. That pair is the existing rank-5 combination, not the deferred mixed-pin case.')
+    a('No Purple row states two ranked pin shapes in one row. `122b5621` (ASSA Guideline) has LPU features "Barrel drivers" and "Serrated/threaded milling" and the version "6 pin with active side pins." Those tags are the LPU feature list, not a post title. The row is unchanged and stays UNSCORED, because the side-pin count is not stated. `45e3cde7` is not that pair.')
     a('')
     a('## Per lock')
     a('')
@@ -115,16 +115,35 @@ def build_report():
     a('')
     a('`5958a65b` is the 29B. `5958a65b-29a` is the 29A and stays UNSCORED. A post title that says the 29A is a five-lever lock is not a source.')
     a('')
-    a('`45e3cde7` is the ASSA 600 barrel oval. `45e3cde7-other` is ASSA Max+ Restricted and Ruko 600. The oval\'s 6 pins are not copied onto them.')
+    a('`45e3cde7` is the ASSA 600 oval and is UNSCORED. The body sources n=6 and counter milling. `45e3cde7-other` is ASSA Max+ Restricted and Ruko 600. The oval count is not copied onto them.')
+    a('')
+    a('## SmartKey generations')
+    a('')
+    a('Connor: SmartKey has five generations. The LPU names stay on their ids. A generation that the LPU row does not name gets a suffix on the closest row. None is scored. Serrations and false notches are not a slider rank. A count is not copied from one generation onto another. The patent says "a plurality of racks," which is not a count. Lockwiki\'s five wafers describe the system, not one generation.')
+    a('')
+    a('| Row | Generation | What the sources say |')
+    a('|---|---|---|')
+    a('| `41f9efa2` | Gens I and II, the LPU row | Points at `41f9efa2-gen1` and `41f9efa2-gen2`. |')
+    a('| `41f9efa2-gen1` | I | A gen 1/2 note says 3 wafers were removed and 2 left. That specimen is not assigned to gen I alone. Ledger 2009: original rounded sidebar, then a longer sidebar in a V slot, no generation number. Ahrens: gen 1 has a V-shaped sidebar. |')
+    a('| `41f9efa2-gen2` | II | No count of its own. Ahrens: gen 2 is the KEVO and, as he understands it, similar to gen 3; he had not handled one. Other notes group gen 1 and 2 as a rounded sidebar. Conflict recorded. |')
+    a('| `dd1bf2af` | SC1 gen I | The LPU name. The gen 1/2 specimen is not copied here. |')
+    a('| `06ddb074` | III | Ahrens and a picker: square sidebar. Ledger 2009 describes a V slot and does not number it. A reset-tool page says five wafer holes and calls the square sidebar generation 4 or 3. Not picked. |')
+    a('| `06ddb074-gen4` | IV | Closest LPU row is Gen III. A note: sidebar access is blocked. The reset-tool page\'s "4 or 3" is not picked. No slider count. |')
+    a('| `06ddb074-gen5` | V | Closest LPU row is Gen III. Ledger: fifth generation, rounded sidebar after a square one, some wafer cuts read the same. A gen 5 note: depths 1, 2, and 3 look alike. No slider count. |')
+    a('')
+    a('## Decisions made (2026-11-19, Connor)')
+    a('')
+    a('Applied in 3.2.9. No rule change.')
+    a('')
+    a('1. **SmartKey is five generations.** The rows above are the split. None is scored.')
+    a('2. **Anchor Las stays UNSCORED.** Catalogue 6, 8, and 9 discs by model, and a picker write-up of 11, stay recorded. The row is not one model.')
+    a('3. **ASSA Desmo, 8 sliders, 1–3 mastered, stays UNSCORED.** The unmastered gates are not copied.')
+    a('4. **Western Electric 29B stays 26.** `lpu_only` yes. Not provisional.')
+    a('5. **ASSA 600 oval goes from 21 to UNSCORED.** Barrel spools were only in the post title. The body\'s 6 pins and counter milling stay. Counter milling alone is not a rank. The Max+ / Ruko split stays.')
     a('')
     a('## Decisions needed')
     a('')
-    a('Not applied beyond the standing rules. A recommendation follows each one.')
-    a('')
-    a('1. **Kwikset SmartKey shape.** Lockwiki says five sliders and serrations on the sidebar edge. A locksmith article calls those edges false notches. Serrations are not a slider rank. Recommendation: keep Gen III, Gens I and II, and the SC1 gen I UNSCORED. Do not pick between the two words, and do not give each generation its own count.')
-    a('2. **Anchor Las disc count.** The 2025 catalogue gives 6, 8, or 9 discs by model. A picker write-up says 11 discs for one lock. Recommendation: keep the combined row UNSCORED. Do not pick a count until the row is one model.')
-    a('3. **ASSA Desmo, 8 sliders, 1–3 mastered.** The overview says the author has not seen how mastering changes the false gates. Recommendation: do not copy the unmastered gates, and do not score the mastered range.')
-    a('4. **Western Electric 29B false gates.** Blaze states five levers for the 29B. His "false gate below the true gate" figure is in the 30C section and was not copied. The score uses the LPU False gates tag, so `lpu_only` is yes. Recommendation: keep 26. Unscore it only if that tag should not be used once a teardown of the 29B does not itself state a false gate.')
+    a('None.')
     a('')
     return '\n'.join(lines) + '\n'
 
