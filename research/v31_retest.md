@@ -80,7 +80,7 @@ Gating below means the LPU feature `Active sidebar`. That is the tag Appendix C 
 
 Ids are read from `OLRS_appendix_D1_curtain_locks.md`. The rule held in reserve is the withdrawn draft in `archive/OLRS_LDS_v2.3.md` §3.6b: if the curtain must be parked before the binding lever can be reached, apply one keyway demotion to the lever row. v3.1 does not do that. Curtain is not an input.
 
-**15 of 31 have a v3.1 score** (exact or range). **10 are in the score files and UNSCORED. 6 are Unranked in the snapshot, and the scorer does not write that belt, so they have no v3.1 score. 0 are not in the snapshot.**
+**16 of 31 have a v3.1 score** (exact or range). **9 are in the score files and UNSCORED. 6 are Unranked in the snapshot, and the scorer does not write that belt, so they have no v3.1 score. 0 are not in the snapshot.**
 
 | id | Belt | Status | Score | Lever row already at the rank cap? |
 |---|---|---|---|---|
@@ -97,6 +97,7 @@ Ids are read from `OLRS_appendix_D1_curtain_locks.md`. The rule held in reserve 
 | `23919b4e` | Purple | SCORED | 26 | yes |
 | `1f3a8ff9` | Purple | SCORED | 31 | yes |
 | `bb317675` | Purple | SCORED | 26 | yes |
+| `5958a65b` | Purple | SCORED | 26 | yes |
 | `ab1cdc56` | Red | SCORED | 26 | yes |
 | `5a4310d5` | Black 5 | SCORED | 52 | yes |
 | `a460c971` | Yellow | UNSCORED | UNSCORED — shape of lever row not stated | no |
@@ -106,7 +107,6 @@ Ids are read from `OLRS_appendix_D1_curtain_locks.md`. The rule held in reserve 
 | `26315d0f` | Orange | UNSCORED | UNSCORED — n (LPU gives a range: British Standard - 5 lever, Brass key, 2004+) | no |
 | `0e97c099` | Green | UNSCORED | UNSCORED — n (part count not stated) | no |
 | `66f5175a` | Green | UNSCORED | UNSCORED — shape of lever row not stated | no |
-| `5958a65b` | Purple | UNSCORED | UNSCORED — n (part count not stated) | no |
 | `5cba063b` | Black 2 | UNSCORED | UNSCORED — n (part count not stated) | no |
 | `e718b140` | Black 5 | UNSCORED | UNSCORED — n (part count not stated) | no |
 
@@ -118,7 +118,7 @@ In the snapshot as Unranked, and not in the score files: `c1c7e9d2` (Unranked, c
 
 Section 4 says the 16 scored locks total 622 across a best 15, and that International Master (720) and Grandmaster (920) cannot be earned yet. The best 15 of those worksheet scores is **622**, which matches 622. 622 is below 920, so that claim was true of the worksheet set under the old threshold.
 
-v3.1 uses a fixed Grandmaster threshold of **760**, not 920. Exact SCORED locks now: **56**. Sum of every exact LDS: **1918**. Top 15 exact scores, max 2 per product line: **903**. Locks at 55+: **10**. Locks at 68+: **3**.
+v3.1 uses a fixed Grandmaster threshold of **760**, not 920. Exact SCORED locks now: **58**. Sum of every exact LDS: **1980**. Top 15 exact scores, max 2 per product line: **903**. Locks at 55+: **10**. Locks at 68+: **3**.
 
 The published top 15 is 903, which is above 760 and above 720. The point gates in the old title table that can be checked from scores — 3 locks at 55+, 1 lock at 68+, and a best-15 total — are met by the corpus. The claim that Grandmaster is unreachable on points does **not** hold under v3.1. Whether any one picker has the opens is not in this repo, so the "cannot be earned yet" sentence about people can't be tested.
 
@@ -155,7 +155,7 @@ Section 4's catalogue sizes (pin 438, dimple 251, lever 109, slider 74, disc 37,
 | Wafer | 28 |
 | Pump/push | 43 |
 
-Wafer and disc are still the thin classes. The specific catalogue numbers do not hold. "Scoreable from published detail" was their browser census, not a list we can rerun. Current exact scores plus ranges are 68 locks, not their pin-80 / dimple-63 / lever-46 figures.
+Wafer and disc are still the thin classes. The specific catalogue numbers do not hold. "Scoreable from published detail" was their browser census, not a list we can rerun. Current exact scores plus ranges are 70 locks, not their pin-80 / dimple-63 / lever-46 figures.
 
 ## e. Addendum A-1 corrections
 

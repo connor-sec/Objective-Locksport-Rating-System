@@ -237,7 +237,8 @@ NOT_LPU_ONLY={'c800618f','c7d2eca1','2ae1e0b8','8ad36e8a','fb5a9eb7','85d93eb1',
  'a2bd7f1e','ccdbffbf',  # MIWA LB and WR: count and false-gate groove are in the MIWA catalogues
  '29ab2852','814c5368',  # ASSA 600 gut; MIWA LS7 catalogue
  '1459e2c6','594b1a1c',  # Desmo 8: Lockwiki; Gerda HSS: picker write-up
- '74c225d1'}  # PL410 identified as PL410-PRO; same 7 spool source as 90A-PRO
+ '74c225d1',  # PL410 identified as PL410-PRO; same 7 spool source as 90A-PRO
+ '039a239f'}  # Desmo 6: overview PDF
 PROVISIONAL_IDS={'533c7408','1e197456','ccdbffbf'}  # WR tumblers are sprung (catalogue: tumbler springs)
 def _sprung(x):
     t=(' '.join([x.get('version') or '']+list(x.get('features') or [])+[x.get('notes') or ''])).lower().replace('unsprung slider','')
@@ -575,12 +576,85 @@ BLUE = {
      'https://www.reddit.com/r/lockpicking/comments/1mq0j66/magmaus_sdl50_disc_detainer_picked/'),
 }
 OV.update(BLUE)
+# Purple audit (2026-11-19).
+DESMO_PDF='https://assamow.com/desmow-rev-1.4.pdf'
+BLAZE_WE='https://www.mattblaze.org/photos/misc/wecolock/'
+ASSA600_POST='https://www.reddit.com/r/lockpicking/comments/1w8ora7/assa_600_oval_with_barrel_spools_purple/'
+WE29A_MISSING=('n (part count not stated) for the 29A. A post title says "Five-lever" and is not a source. Blaze gives five levers for the 29B, which is 5958a65b. That count is not copied here.')
+ASSA600_MISSING=('pin shape not stated. Picker write-up body: "This lock has 6 pins and counter milling in the core." n=6 is sourced. Counter milling alone is not a rank. Barrel spools are only in the post title, and titles are not sources. Max+ and Ruko 600 are 45e3cde7-other.')
+ASSA600_OTHER_MISSING=('n (part count not stated) for ASSA Max+ Restricted and Ruko 600. The oval write-up body says 6 pins and counter milling. The title is not a source. That count is not copied here. The oval is 45e3cde7.')
+SMART_GENS='https://www.reddit.com/r/lockpicking/comments/10zr3di/kwikset_smartkey_advice/'
+SMART_AHRENS='https://www.art-of-lockpicking.com/chris-ahrens/'
+SMART_2009='https://www.locksmithledger.com/locks/article/10228872/kwikset-smartkey-is-improved'
+SMART_GEN5='https://www.locksmithledger.com/keys-tools/article/55385948/for-the-locksmith-time-is-money'
+SMART_GEN5PDF='https://img1.wsimg.com/blobby/go/18c3f02f-4bfa-447f-8698-3af53f0946c0/downloads/LTKSD%20and%20Kwikset%20GEN%205%20locks.pdf'
+SMART_RESET='https://upfrontsolutions.biz/downloads/MySmartKeyResetToolInstructions.pdf'
+SK_PARENT=('This LPU row is Gens I and II together (decision 2026-11-19). Generation I is 41f9efa2-gen1. Generation II is 41f9efa2-gen2. SC1 gen I stays dd1bf2af. Neither generation is scored.')
+SK_GEN1=('slider shape is not a rank, and the count is not separated from gen II. A written note on a gen 1/2 lock says the writer removed 3 wafers and left 2. Locksmith Ledger (2009) describes an original rounded sidebar and a later longer sidebar in a V slot, with no generation number and no slider count. Ahrens: gen 1 has a V-shaped sidebar. Serrations and false notches are not a slider rank.')
+SK_GEN2=('n not stated for generation II alone. The gen 1/2 wafer note is not assigned here. Ahrens says he has not handled a gen 2, that gen 2 is the KEVO, and that it is similar to gen 3. Other write-ups group gen 1 and 2 as a rounded sidebar. The conflict is recorded and not picked.')
+SK_SC1=('n not stated for the SC1 gen I. The gen 1/2 specimen is not copied onto this keyway. Serrations and false notches are not a slider rank.')
+SK_GEN3=('n not stated for generation III alone. Ahrens and a picker write-up: gen 3 has a square sidebar. Locksmith Ledger (2009) describes an improved V-slot sidebar and does not number it. A reset-tool page says five wafer holes and calls the square sidebar generation 4 or 3. That conflict is not picked. The system-level five is not copied. Serrations and false notches are not a slider rank.')
+SK_GEN4=('n not stated for generation IV. A written note: gen 4 blocks sidebar access. A reset-tool page calls a square sidebar generation 4 or 3. No slider count is stated for gen IV alone.')
+SK_GEN5=('n not stated for generation V. Locksmith Ledger: the fifth generation has a rounded sidebar, where the previous sidebar was square, and some wafer cuts read the same. A gen 5 note says depths 1, 2, and 3 look alike and compares them with gen 1-4 wafers. Neither states a slider count.')
+PURPLE = {
+ '039a239f': lambda L: S([(3,'slider',6),(3,'slider',6)],'3 slider false gate x 3 slider false gate','0','none',False,
+     DESMO_PDF+' (6-slider variant, 3 sliders on each side, springless, each slider has two false gates)'),
+ '45e3cde7': lambda L: U(ASSA600_MISSING, ASSA600_POST),
+ '5958a65b': lambda L: S([(5,'lever',7)],'5 lever false gate','0 (none stated)','lever +1 -> 7',False,
+     L+' (False gates); '+BLAZE_WE+' (29B: "five levers"). Blaze\'s "false gate below the true gate" figure is cited for the 30C and is not copied.'),
+ 'e2742f70': lambda L: U('shape of slider row not stated for the mastered variant. The Desmo overview says master keying places multiple true gates and that the author has not seen how that changes the false gates. The unmastered 8-slider gates are not copied. Mastered count is 1-3.',
+     DESMO_PDF),
+ 'bbce33e0': lambda L: U('n conflicts, neither picked. The 2025 Anchor catalogue gives 6, 8, or 9 discs by model. A picker write-up says "11 discs with false gates" for one Anchor lock. A comment says an 820 has 12 discs; the catalogue lists the 820-2 as 9 discs.',
+     'https://anchorlas.se/app/uploads/2025/10/Product-Catalogue-2025-ANCHOR-LAS.pdf'),
+ 'a062f1ee': lambda L: U('shape not in rank table: trap element. ABUS catalogue, Bravus.4000: "15 spring-loaded locking elements on three locking rows." Trap element is not a rank.',
+     'https://www.profilzylinder-shop.de/assets/downloads/abus-bravus.pdf'),
+ '06ddb074': lambda L: U(SK_GEN3, SMART_AHRENS+'; '+SMART_RESET),
+ '41f9efa2': lambda L: U(SK_PARENT, SMART_GENS),
+ 'dd1bf2af': lambda L: U(SK_SC1, SMART_GENS),
+}
+OV.update(PURPLE)
 
 def append_product_splits(rows):
     """Disklock Novel, then MIWA 83EC, then the S&G 4440 specimen. Each suffix stays traceable to the LPU id."""
     rows=append_disklock_novel(rows)
     out=[]
     for r in rows:
+        if r['lpu_id']=='5958a65b':
+            b29=dict(r); b29['lock']='Western Electric 29B'
+            out.append(b29)
+            out.append(dict(lpu_id='5958a65b-29a', belt=r['belt'], lock='Western Electric 29A',
+                rows='', mastered='', adjustments='', blocker='n', bits='', LDS='', LDS_low='', LDS_high='',
+                status='UNSCORED', missing_input=WE29A_MISSING, sources=BLAZE_WE, lpu_only='no', provisional='no'))
+            continue
+        if r['lpu_id']=='45e3cde7':
+            a600=dict(r); a600['lock']='ASSA 600 oval'
+            out.append(a600)
+            out.append(dict(lpu_id='45e3cde7-other', belt=r['belt'], lock='ASSA Max+ Restricted / Ruko 600',
+                rows='', mastered='', adjustments='', blocker='n', bits='', LDS='', LDS_low='', LDS_high='',
+                status='UNSCORED', missing_input=ASSA600_OTHER_MISSING, sources=ASSA600_POST, lpu_only='no', provisional='no'))
+            continue
+        if r['lpu_id']=='41f9efa2':
+            out.append(r)
+            out.append(dict(lpu_id='41f9efa2-gen1', belt=r['belt'], lock='Kwikset SmartKey generation I',
+                rows='', mastered='', adjustments='', blocker='n', bits='', LDS='', LDS_low='', LDS_high='',
+                status='UNSCORED', missing_input=SK_GEN1, sources=SMART_GENS+'; '+SMART_2009+'; '+SMART_AHRENS,
+                lpu_only='no', provisional='no'))
+            out.append(dict(lpu_id='41f9efa2-gen2', belt=r['belt'], lock='Kwikset SmartKey generation II',
+                rows='', mastered='', adjustments='', blocker='n', bits='', LDS='', LDS_low='', LDS_high='',
+                status='UNSCORED', missing_input=SK_GEN2, sources=SMART_AHRENS+'; '+SMART_GENS,
+                lpu_only='no', provisional='no'))
+            continue
+        if r['lpu_id']=='06ddb074':
+            out.append(r)
+            out.append(dict(lpu_id='06ddb074-gen4', belt=r['belt'], lock='Kwikset SmartKey generation IV',
+                rows='', mastered='', adjustments='', blocker='n', bits='', LDS='', LDS_low='', LDS_high='',
+                status='UNSCORED', missing_input=SK_GEN4, sources=SMART_GENS+'; '+SMART_RESET,
+                lpu_only='no', provisional='no'))
+            out.append(dict(lpu_id='06ddb074-gen5', belt=r['belt'], lock='Kwikset SmartKey generation V',
+                rows='', mastered='', adjustments='', blocker='n', bits='', LDS='', LDS_low='', LDS_high='',
+                status='UNSCORED', missing_input=SK_GEN5, sources=SMART_GEN5+'; '+SMART_GEN5PDF,
+                lpu_only='no', provisional='no'))
+            continue
         if r['lpu_id']=='ea0efaca':
             b1000=dict(r); b1000['lock']='ABUS Bravus 1000'
             out.append(b1000)
