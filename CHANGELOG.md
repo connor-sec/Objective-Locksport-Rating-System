@@ -4,6 +4,22 @@ All score changes are listed as old → new. Summary lines use the same rules ea
 
 From 3.0.0 onward the version numbers are semantic versions. A rule change is a minor version. A data correction is a patch. The v1, v2, and v3 headings below are the pre-semver series.
 
+## 3.2.7: 2026-11-19, Blue decisions recorded
+
+Decisions by Connor. No rule change. The patch version moves 3.2.6 → 3.2.7. Top 15 stays 903.
+
+- PACLOCK PL410 (`74c225d1`) UNSCORED → 14. Connor identifies the row as the PL410-PRO. 7 spool pins, the same source and rank as the 90A-PRO (`fb5a9eb7`). Not provisional. `lpu_only` no.
+- Decisions 1–9 are accepted as recommended. No other score moved. The mixed-pin-row rule is deferred. Lockwood 334 stays UNSCORED.
+- Blue is 11 SCORED, 0 SCORED_RANGE, 133 UNSCORED.
+
+## 3.2.6: 2026-11-19, Blue-belt data
+
+No rule change. No score moved. The patch version moves 3.2.5 → 3.2.6. Top 15 stays 903.
+
+- Blue stays 10 SCORED / 0 SCORED_RANGE / 134 UNSCORED. `lpu_only` on a scored Blue row stays 8. Nothing new was scored.
+- Recorded counts that the rules do not score: ABUS D10 (10, anti-picking), Bravus 1000/2000/3000 (split; trap element), CISA C3000 (6, variable shape), ISEO F6 (6, picking-resistant), DOM ix 5KG (5 active, anti-picking and torpedo), Integrator (7, shape unstated).
+- Conflicts recorded and not picked: EVVA EPS, Fontaine, Lockwood 334 (split as `331c9d36-334`). Yale 500's 5 pins are not copied onto Yale B. Kryptonite Evolution's 5 discs and the Magmaus SDL50's 10 discs are not copied onto the combined rows.
+
 ## 3.2.5: 2026-11-19, Brown decisions recorded
 
 Decisions by Connor. No rule change. No score moved. The patch version moves 3.2.4 → 3.2.5. Top 15 stays 903.

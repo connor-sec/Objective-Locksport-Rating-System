@@ -236,7 +236,8 @@ NOT_LPU_ONLY={'c800618f','c7d2eca1','2ae1e0b8','8ad36e8a','fb5a9eb7','85d93eb1',
  '5a4310d5',  # 30C: n, false gate, and lever-freeze are all in the Blaze teardown
  'a2bd7f1e','ccdbffbf',  # MIWA LB and WR: count and false-gate groove are in the MIWA catalogues
  '29ab2852','814c5368',  # ASSA 600 gut; MIWA LS7 catalogue
- '1459e2c6','594b1a1c'}  # Desmo 8: Lockwiki; Gerda HSS: picker write-up
+ '1459e2c6','594b1a1c',  # Desmo 8: Lockwiki; Gerda HSS: picker write-up
+ '74c225d1'}  # PL410 identified as PL410-PRO; same 7 spool source as 90A-PRO
 PROVISIONAL_IDS={'533c7408','1e197456','ccdbffbf'}  # WR tumblers are sprung (catalogue: tumbler springs)
 def _sprung(x):
     t=(' '.join([x.get('version') or '']+list(x.get('features') or [])+[x.get('notes') or ''])).lower().replace('unsprung slider','')
@@ -523,12 +524,81 @@ RED = {
      L),
 }
 OV.update(RED)
+# Blue audit (2026-11-19). Counts below are recorded. None of them is scored.
+BRAVUS='https://www.profilzylinder-shop.de/assets/downloads/abus-bravus.pdf'
+LOCKWOOD_334='https://www.lockwiki.com/index.php/Lockwood_334_series'
+BRAVUS_1000_MISSING=('shape not in rank table: trap element. ABUS catalogue, Bravus.1000: "6 spring-loaded locking elements." '
+    'Trap element is not a rank. Bravus.2000 is ea0efaca-2000. Bravus.3000 is ea0efaca-3000.')
+BRAVUS_2000_MISSING=('shape not in rank table: trap element. ABUS catalogue, Bravus.2000: "10 spring-loaded locking elements in two rows." '
+    'Trap element is not a rank. Bravus.1000 is ea0efaca.')
+BRAVUS_3000_MISSING=('n (open-ended) and trap element is not a rank. ABUS catalogue, Bravus.3000: "10 spring-loaded locking elements and up to 6 coded pins on three locking rows." '
+    '"Up to" is not exact. Bravus.1000 is ea0efaca.')
+LOCKWOOD_PARENT_MISSING=('n (part count not stated) for Lockwood 356S63, 214A40, 215A40, and 270S70. '
+    'The 334 series is 331c9d36-334. Its count is not copied here.')
+LOCKWOOD_334_MISSING=('shape of the pin row conflicts, both recorded, neither picked. Lockwiki Lockwood 334 series: "5 pins, and can be repinned to 6" and shallow spools except one standard pin. '
+    'A picker write-up of one 334B45 says five spool drivers and no standard driver. Not copied onto 356S63, 214A40, 215A40, or 270S70.')
+BLUE = {
+ 'ea0efaca': lambda L: U(BRAVUS_1000_MISSING, BRAVUS),
+ 'f96de7cc': lambda L: U('pin shape not in rank table: anti-picking pins. ABUS D10PS: "10 locking elements in 2 independent rows of pins" and "Anti-picking pins." Anti-picking pins stay unranked.',
+     'https://www.abus.com/int/Consumer/Door-security/Door-cylinders/D10PS'),
+ '779e7dcb': lambda L: U('n is not applied to this combined row. Yale 500 series: "5 pins" and "Anti pick." Anti-picking pins stay unranked. Yale B is not identified as that cylinder.',
+     'https://www.yalehome.com/it/en/products/mechanical/cylinders/standard-pin-tumbler-cylinders/double-euro-profile-cylinders/500-series'),
+ '18f3c21f': lambda L: U('n conflicts, neither picked. An EVVA description: "5 or 6 active, spring-loaded scanning elements," and mushroom pins in the compact design. Lockwiki: the EPS "uses six pin tumblers." A dealer page for EPS-5 says a 5-pin system. Mushroom and the LPU trap element are not a rank.',
+     'https://www.lockwiki.com/index.php/EVVA_DPS'),
+ 'da54208c': lambda L: U('pin shape not in rank table: trap element. Lockwiki: the DPS "uses five pin-tumblers and a single sidebar." The sidebar is not tagged on this row and has no position count. The five is not scored.',
+     'https://www.lockwiki.com/index.php/EVVA_DPS'),
+ 'eec4bd4a': lambda L: U('pin shape not in rank table: anti-picking elements, and a gut names torpedo pins. DOM ix 5KG catalogue: 5 active locking elements and 4 anti-picking elements. A specimen gut names torpedo key pins. Torpedo and anti-picking pins are not a rank.',
+     'https://www.dom-security.com/de/en/products/dom-ix-5kg; https://wiki.koksa.org/DOM_ix_5KG', blk='y'),
+ '7786832f': lambda L: U('n conflicts, neither picked. A Fontaine pump key page: "pompe 5 ou 7 paillettes" and "7 barrettes de contrôle." No false-gate statement for this lock.',
+     'https://minute-cle.com/cles-a-pompe/cle-fontaine-modele-pompe/'),
+ '331c9d36': lambda L: U(LOCKWOOD_PARENT_MISSING, LOCKWOOD_334),
+ 'aa7fc00e': lambda L: U('pin shape not in rank table. LPU version: 5 pin. Overmilling and a brochure\'s "special tumbler pins" are not a rank. That brochure also offers 5, 6, or 7 tumbler pins. The 6- and 7-pin cylinders are not this row.',
+     'https://abcdocz.com/doc/1296412/gege-pextra-brochure'),
+ 'f9aceec0': lambda L: U('pin shape not in rank table: variable shape drivers. CISA C3000: "6-pin key bitting system" and "Variable shape hardened steel drivers."',
+     'https://slotenmakergeert.be/c3000s.pdf'),
+ '7128b1da': lambda L: U('pin shape not in rank table: picking-resistant counterpins. ISEO F6: "6 pins" and "2 picking-resistant counterpins." Picking-resistant pins stay unranked.',
+     'https://www.iseo.com/en/products/mechanical/cylinders/cylinders-with-vertical-key/f6'),
+ '6e0bfdd2': lambda L: U('pin shape not stated, and the dimple row count is not stated. Mul-T-Lock: "7-pin tumbler mechanism." The service manual: "7 chambers, 7 plug pins and 7 body pins." The Integrator plug pin is not a ranked shape.',
+     'https://www.mul-t-lock.com/us/en/products/key-platforms/integrator'),
+ '2c9d12fc': lambda L: U('n (open-ended radial pins). keyTec N-tra: "6 spring-mounted solid pin tumblers and up to 8 radial pins." "Up to" is not exact. "Solid" is not a stated standard pin.',
+     'https://www.sullus.com/mwdownloads/download/link/id/178'),
+ 'a2a10bc7': lambda L: U('shape of lever row not stated. Locktrader: "Mechanism: 5 Lever." Carlisle Glass: "5 Brass Levers." No false-gate source for the 975. False notching on the ERA Invincible mortice is not copied here.',
+     'https://www.locktrader.co.uk/era-975-5-lever-padlock.html'),
+ 'c8c0ee06': lambda L: U('n (part count not stated) for this row. A written description of a Kryptonite Evolution says "a five disc lock." That model is not this row. The count is not copied.',
+     'https://www.reddit.com/r/lockpicking/comments/177hdvo/kryptonite_evolution_disc_detainer_picked/'),
+ '69d4ef86': lambda L: U('n (part count not stated) for this row. A factory cutaway of the M3 BiLevel says both cylinders are 6 pin, with pin rotation and a sidebar, and the M3 adds a slider. Rotating pins are not a rank. That cutaway is not copied onto this row.',
+     'http://mitchcapper.com/cutaways/factory/9-medeco-m3-and-m3-bilevel/'),
+ '74c225d1': lambda L: S([(7,'pin',3)],'7 pin spool','0 (none stated)','none',False,
+     L+'; 7 pin spool: '+CAT+' ("PACLOCK 90A-PRO"); Connor 2026-11-19 identifies this PL410 row as the PL410-PRO. PACLOCK catalog: https://paclock.com/wp-content/uploads/PACLOCK-Catalog.pdf (PL410-PRO and 90A-PRO, 7-Pin "PRO" technology)',
+     'Connor 2026-11-19: the PL410 row is the PL410-PRO. Scored as 7 spool pins, same source and rank as 90A-PRO (fb5a9eb7).'),
+ 'ab9df828': lambda L: U('n (part count not stated) for this combined row. A written description of a Magmaus SDL50 says "10 discs." Kawaha is not given that count. The SDL50 count is not copied here.',
+     'https://www.reddit.com/r/lockpicking/comments/1mq0j66/magmaus_sdl50_disc_detainer_picked/'),
+}
+OV.update(BLUE)
 
 def append_product_splits(rows):
     """Disklock Novel, then MIWA 83EC, then the S&G 4440 specimen. Each suffix stays traceable to the LPU id."""
     rows=append_disklock_novel(rows)
     out=[]
     for r in rows:
+        if r['lpu_id']=='ea0efaca':
+            b1000=dict(r); b1000['lock']='ABUS Bravus 1000'
+            out.append(b1000)
+            out.append(dict(lpu_id='ea0efaca-2000', belt=r['belt'], lock='ABUS Bravus 2000',
+                rows='', mastered='', adjustments='', blocker='n', bits='', LDS='', LDS_low='', LDS_high='',
+                status='UNSCORED', missing_input=BRAVUS_2000_MISSING, sources=BRAVUS, lpu_only='no', provisional='no'))
+            out.append(dict(lpu_id='ea0efaca-3000', belt=r['belt'], lock='ABUS Bravus 3000',
+                rows='', mastered='', adjustments='', blocker='n', bits='', LDS='', LDS_low='', LDS_high='',
+                status='UNSCORED', missing_input=BRAVUS_3000_MISSING, sources=BRAVUS, lpu_only='no', provisional='no'))
+            continue
+        if r['lpu_id']=='331c9d36':
+            out.append(r)
+            out.append(dict(lpu_id='331c9d36-334', belt=r['belt'], lock='Lockwood 334 series',
+                rows='', mastered='', adjustments='', blocker='n', bits='', LDS='', LDS_low='', LDS_high='',
+                status='UNSCORED', missing_input=LOCKWOOD_334_MISSING,
+                sources=LOCKWOOD_334+'; https://www.reddit.com/r/lockpicking/comments/1ijhjlu/blue_belt_application_lockwood_334b45_lock_writeup/',
+                lpu_only='no', provisional='no'))
+            continue
         if r['lpu_id']=='2ff8a738':
             out.append(r)
             out.append(dict(lpu_id='2ff8a738-specimen', belt=r['belt'], lock='S&G 4440 (5 + 6 lever specimen)',
@@ -712,7 +782,7 @@ def main():
     br=[x for x in d if x['belt'].startswith('Black') or x['belt']=='Red']
     ot=[x for x in d if x['belt'] in ORDER and x not in br]
     for E in (br,ot): E.sort(key=lambda x:(ORDER[x['belt']],name(x).lower()))
-    A=append_product_splits(build(br)); B=build(ot)
+    A=append_product_splits(build(br)); B=append_product_splits(build(ot))
     os.makedirs(a.out,exist_ok=True)
     write(os.path.join(a.out,'olrs_scores.csv'),A); write(os.path.join(a.out,'olrs_scores_other_belts.csv'),B)
     lines,top=summary(A,B,br)
