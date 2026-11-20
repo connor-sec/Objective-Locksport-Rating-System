@@ -208,9 +208,11 @@ b35bf986,Purple,"US Star Tech ""Hi Security""",,,,n,,,,,UNSCORED,n (part count n
 a42a815e,Purple,Yale 2000 Plus,,,,n,,,,,UNSCORED,mechanism has no position count in table: Sidebar,https://lpubelts.com/locks/a42a815e.html,no,no
 1be10736,Purple,Yale 5000,,,,n,,,,,UNSCORED,per-row part counts / row relationship for multi-mechanism lock (Pin-tumbler+Slider),https://lpubelts.com/locks/1be10736.html,no,no
 ebe9ee59,Purple,Yale Superior / Yale Platinum / Millenco Magnum (7 or 9 pins),,,,n,,,,,UNSCORED,per-row part counts / row relationship for multi-mechanism lock (Dimple+Slider),https://lpubelts.com/locks/ebe9ee59.html,no,no
-ea0efaca,Blue,ABUS Bravus 1000 / ABUS Bravus 2000 / ABUS Bravus 3000,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/ea0efaca.html,no,no
+ea0efaca,Blue,ABUS Bravus 1000,,,,n,,,,,UNSCORED,"shape not in rank table: trap element. ABUS catalogue, Bravus.1000: ""6 spring-loaded locking elements."" Trap element is not a rank. Bravus.2000 is ea0efaca-2000. Bravus.3000 is ea0efaca-3000.",https://www.profilzylinder-shop.de/assets/downloads/abus-bravus.pdf,no,no
+ea0efaca-2000,Blue,ABUS Bravus 2000,,,,n,,,,,UNSCORED,"shape not in rank table: trap element. ABUS catalogue, Bravus.2000: ""10 spring-loaded locking elements in two rows."" Trap element is not a rank. Bravus.1000 is ea0efaca.",https://www.profilzylinder-shop.de/assets/downloads/abus-bravus.pdf,no,no
+ea0efaca-3000,Blue,ABUS Bravus 3000,,,,n,,,,,UNSCORED,"n (open-ended) and trap element is not a rank. ABUS catalogue, Bravus.3000: ""10 spring-loaded locking elements and up to 6 coded pins on three locking rows."" ""Up to"" is not exact. Bravus.1000 is ea0efaca.",https://www.profilzylinder-shop.de/assets/downloads/abus-bravus.pdf,no,no
 85d93eb1,Blue,ABUS C73 / ABUS C83 / ABUS C90 (new pinning: security keypins + serrated and spooled t-pins),5 pin T-pin,0 (none stated),none,n,5.66,13,13,13,SCORED,"LPU also lists ""security keypins"" (shape unstated); user coding takes T-pin as worst","https://lpubelts.com/locks/85d93eb1.html (new pinning: serrated and spooled t-pins); 5 pin, worst = T-pin: user file lds_v22.py (LDS v2.2 reference CATALOGUE) (""ABUS C83"")",no,no
-f96de7cc,Blue,ABUS D10,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/f96de7cc.html,no,no
+f96de7cc,Blue,ABUS D10,,,,n,,,,,UNSCORED,"pin shape not in rank table: anti-picking pins. ABUS D10PS: ""10 locking elements in 2 independent rows of pins"" and ""Anti-picking pins."" Anti-picking pins stay unranked.",https://www.abus.com/int/Consumer/Door-security/Door-cylinders/D10PS,no,no
 5c0d870b,Blue,ABUS E20 / ABUS E30 / ABUS E60 / ABUS E70 / Wuerth NP (6-pin),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/5c0d870b.html,no,no
 ab236116,Blue,ABUS E90,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/ab236116.html,no,no
 9ec8706c,Blue,ABUS EC 75/50 / ABUS 75IB/50,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/9ec8706c.html,no,no
@@ -249,12 +251,12 @@ ae0d35bc,Blue,Baton 6000 series (not Abloy keyway),,,,n,,,,,UNSCORED,n (part cou
 9d337b72,Blue,Chubb 2m22 (6 lever),,,,n,,,,,UNSCORED,shape of lever row not stated,https://lpubelts.com/locks/9d337b72.html,no,no
 5b842c0e,Blue,Chubb Cruiser (5 lever),5 lever false gates,0 (none stated),lever +1,n,8.28,26,26,26,SCORED,,https://lpubelts.com/locks/5b842c0e.html,yes,no
 066d1e3b,Blue,CISA Astral S,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/066d1e3b.html,no,no
-f9aceec0,Blue,CISA C3000,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/f9aceec0.html,no,no
+f9aceec0,Blue,CISA C3000,,,,n,,,,,UNSCORED,"pin shape not in rank table: variable shape drivers. CISA C3000: ""6-pin key bitting system"" and ""Variable shape hardened steel drivers.""",https://slotenmakergeert.be/c3000s.pdf,no,no
 1add3dd0,Blue,Cobra C3 Sidewinder,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/1add3dd0.html,no,no
 b91162e7,Blue,DeGuard interactive clone (4 pins),,,,n,,,,,UNSCORED,pin-in-pin inner/outer counts,https://lpubelts.com/locks/b91162e7.html,no,no
 59d8bfc1,Blue,"Dejo 7 pin (tapered spools, trees, no milling)",,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/59d8bfc1.html,no,no
 a165bc09,Blue,DOM ix 5 HT,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/a165bc09.html,no,no
-eec4bd4a,Blue,DOM ix 5KG,,,,y,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/eec4bd4a.html,no,no
+eec4bd4a,Blue,DOM ix 5KG,,,,y,,,,,UNSCORED,"pin shape not in rank table: anti-picking elements, and a gut names torpedo pins. DOM ix 5KG catalogue: 5 active locking elements and 4 anti-picking elements. A specimen gut names torpedo key pins. Torpedo and anti-picking pins are not a rank.",https://www.dom-security.com/de/en/products/dom-ix-5kg; https://wiki.koksa.org/DOM_ix_5KG,no,no
 96591a8f,Blue,DOM Plura,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/96591a8f.html,no,no
 81338028,Blue,DOM RN (standard cylinder),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/81338028.html,no,no
 1dd28bf9,Blue,DOM RS Sigma / DOM RS Sirius,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/1dd28bf9.html,no,no
@@ -266,20 +268,20 @@ eec4bd4a,Blue,DOM ix 5KG,,,,y,,,,,UNSCORED,n (part count not stated),https://lpu
 d9c48db1,Blue,Dorma DC4300 / Elite DC4300,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/d9c48db1.html,no,no
 0f7eb0f2,Blue,ERA Big 6 (6 lever),6 lever false gates,0 (none stated),lever +1,n,9.30,31,31,31,SCORED,,https://lpubelts.com/locks/0f7eb0f2.html,yes,no
 e2d201c9,Blue,ERA Fortress (5 lever),5 lever false gates,0 (none stated),lever +1,n,8.28,26,26,26,SCORED,,https://lpubelts.com/locks/e2d201c9.html,yes,no
-a2a10bc7,Blue,ERA Insurance (975) (5 lever),,,,n,,,,,UNSCORED,shape of lever row not stated,https://lpubelts.com/locks/a2a10bc7.html,no,no
+a2a10bc7,Blue,ERA Insurance (975) (5 lever),,,,n,,,,,UNSCORED,"shape of lever row not stated. Locktrader: ""Mechanism: 5 Lever."" Carlisle Glass: ""5 Brass Levers."" No false-gate source for the 975. False notching on the ERA Invincible mortice is not copied here.",https://www.locktrader.co.uk/era-975-5-lever-padlock.html,no,no
 14481dfb,Blue,EVVA DPI (pin-tumbler version),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/14481dfb.html,no,no
-da54208c,Blue,EVVA DPS (pin-tumbler version),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/da54208c.html,no,no
+da54208c,Blue,EVVA DPS (pin-tumbler version),,,,n,,,,,UNSCORED,"pin shape not in rank table: trap element. Lockwiki: the DPS ""uses five pin-tumblers and a single sidebar."" The sidebar is not tagged on this row and has no position count. The five is not scored.",https://www.lockwiki.com/index.php/EVVA_DPS,no,no
 af99d1cb,Blue,EVVA DPX (pin-tumbler version),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/af99d1cb.html,no,no
-18f3c21f,Blue,EVVA EPS (pin-tumbler version),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/18f3c21f.html,no,no
+18f3c21f,Blue,EVVA EPS (pin-tumbler version),,,,n,,,,,UNSCORED,"n conflicts, neither picked. An EVVA description: ""5 or 6 active, spring-loaded scanning elements,"" and mushroom pins in the compact design. Lockwiki: the EPS ""uses six pin tumblers."" A dealer page for EPS-5 says a 5-pin system. Mushroom and the LPU trap element are not a rank.",https://www.lockwiki.com/index.php/EVVA_DPS,no,no
 bce6757d,Blue,EVVA GPI/ALS,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/bce6757d.html,no,no
 62bdbd5e,Blue,EVVA NVL / Guard NVL,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/62bdbd5e.html,no,no
 f938f2fe,Blue,FAB 2000,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/f938f2fe.html,no,no
 aee424c0,Blue,FAB 3* Profi / FAB 4* Profi,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/aee424c0.html,no,no
 275d33c9,Blue,Federal Lock 6KD3110,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/275d33c9.html,no,no
-7786832f,Blue,Fontaine,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/7786832f.html,no,no
+7786832f,Blue,Fontaine,,,,n,,,,,UNSCORED,"n conflicts, neither picked. A Fontaine pump key page: ""pompe 5 ou 7 paillettes"" and ""7 barrettes de contrôle."" No false-gate statement for this lock.",https://minute-cle.com/cles-a-pompe/cle-fontaine-modele-pompe/,no,no
 4bbc3040,Blue,Gege ANS-2 (5 pins),,,,n,,,,,UNSCORED,pin/dimple shape not stated (LPU does not tag standard pins),https://lpubelts.com/locks/4bbc3040.html,no,no
 2801996f,Blue,GEGE AP1000 / GEGE AP2000 / GEGE AP3000 (5 pins),,,,n,,,,,UNSCORED,pin/dimple shape not stated (LPU does not tag standard pins),https://lpubelts.com/locks/2801996f.html,no,no
-aa7fc00e,Blue,"Gege pExtra / Alfa ""pExtra"" (5 pin)",,,,n,,,,,UNSCORED,pin/dimple shape not stated (LPU does not tag standard pins),https://lpubelts.com/locks/aa7fc00e.html,no,no
+aa7fc00e,Blue,"Gege pExtra / Alfa ""pExtra"" (5 pin)",,,,n,,,,,UNSCORED,"pin shape not in rank table. LPU version: 5 pin. Overmilling and a brochure's ""special tumbler pins"" are not a rank. That brochure also offers 5, 6, or 7 tumbler pins. The 6- and 7-pin cylinders are not this row.",https://abcdocz.com/doc/1296412/gege-pextra-brochure,no,no
 8f219086,Blue,Gera 3000 / Gera 3100 (6 pin),,,,n,,,,,UNSCORED,pin/dimple shape not stated (LPU does not tag standard pins),https://lpubelts.com/locks/8f219086.html,no,no
 959a6b9d,Blue,GOAL S (5 pins),,,,n,,,,,UNSCORED,pin/dimple shape not stated (LPU does not tag standard pins),https://lpubelts.com/locks/959a6b9d.html,no,no
 d1896bf9,Blue,IKON P0 N6 / IKON P0 AEP10,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/d1896bf9.html,no,no
@@ -289,17 +291,18 @@ bc6c2d51,Blue,IKON RW6,,,,n,,,,,UNSCORED,n (part count not stated),https://lpube
 948f9068,Blue,IKON Undercut,,,,n,,,,,UNSCORED,per-row part counts / row relationship for multi-mechanism lock (Pin-tumbler+Sidepins),https://lpubelts.com/locks/948f9068.html,no,no
 9b94b1c0,Blue,"iNAHO Tierkey (3 row, short format)",,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/9b94b1c0.html,no,no
 ebcb29b9,Blue,Ingersoll 6 Lever Padlock,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/ebcb29b9.html,no,no
-7128b1da,Blue,ISEO F6,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/7128b1da.html,no,no
+7128b1da,Blue,ISEO F6,,,,n,,,,,UNSCORED,"pin shape not in rank table: picking-resistant counterpins. ISEO F6: ""6 pins"" and ""2 picking-resistant counterpins."" Picking-resistant pins stay unranked.",https://www.iseo.com/en/products/mechanical/cylinders/cylinders-with-vertical-key/f6,no,no
 5c2f5101,Blue,"Kaba 8 (2 row and 3 row, <9 pins)",,,,n,,,,,UNSCORED,"n (LPU gives a range: 2 row and 3 row, <9 pins)",https://lpubelts.com/locks/5c2f5101.html,no,no
 40e50dd4,Blue,"Kaken KX3 (exterior, <6 sliders/wafers)",,,,n,,,,,UNSCORED,per-row part counts / row relationship for multi-mechanism lock (Pin-tumbler+Slider+Wafer),https://lpubelts.com/locks/40e50dd4.html,no,no
 9811b260,Blue,"Kale Kilit 164 GNC (6 pin, standard profile)",,,,n,,,,,UNSCORED,pin/dimple shape not stated (LPU does not tag standard pins),https://lpubelts.com/locks/9811b260.html,no,no
 b01220ea,Blue,Kale Kilit 164 YGS SE,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/b01220ea.html,no,no
-ab9df828,Blue,Kawaha Kawaha / Magmaus Magmaus,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/ab9df828.html,no,no
+ab9df828,Blue,Kawaha Kawaha / Magmaus Magmaus,,,,n,,,,,UNSCORED,"n (part count not stated) for this combined row. A written description of a Magmaus SDL50 says ""10 discs."" Kawaha is not given that count. The SDL50 count is not copied here.",https://www.reddit.com/r/lockpicking/comments/1mq0j66/magmaus_sdl50_disc_detainer_picked/,no,no
 54dc69e8,Blue,"Kenaurd Dimple Lock (pin-in-pin, 5 pins)",,,,n,,,,,UNSCORED,pin-in-pin inner/outer counts,https://lpubelts.com/locks/54dc69e8.html,no,no
 fe000caa,Blue,"Kenaurd Dimple Lock (5 pin, with serrated drivers)",,,,n,,,,,UNSCORED,pin-in-pin inner/outer counts,https://lpubelts.com/locks/fe000caa.html,no,no
-c8c0ee06,Blue,Kryptonite Disk Detainer,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/c8c0ee06.html,no,no
+c8c0ee06,Blue,Kryptonite Disk Detainer,,,,n,,,,,UNSCORED,"n (part count not stated) for this row. A written description of a Kryptonite Evolution says ""a five disc lock."" That model is not this row. The count is not copied.",https://www.reddit.com/r/lockpicking/comments/177hdvo/kryptonite_evolution_disc_detainer_picked/,no,no
 adc2d335,Blue,Lince C4,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/adc2d335.html,no,no
-331c9d36,Blue,Lockwood 334B45 / Lockwood 356S63 / Lockwood 214A40 / Lockwood 215A40 / Lockwood 270S70 (with spools),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/331c9d36.html,no,no
+331c9d36,Blue,Lockwood 334B45 / Lockwood 356S63 / Lockwood 214A40 / Lockwood 215A40 / Lockwood 270S70 (with spools),,,,n,,,,,UNSCORED,"n (part count not stated) for Lockwood 356S63, 214A40, 215A40, and 270S70. The 334 series is 331c9d36-334. Its count is not copied here.",https://www.lockwiki.com/index.php/Lockwood_334_series,no,no
+331c9d36-334,Blue,Lockwood 334 series,,,,n,,,,,UNSCORED,"shape of the pin row conflicts, both recorded, neither picked. Lockwiki Lockwood 334 series: ""5 pins, and can be repinned to 6"" and shallow spools except one standard pin. A picker write-up of one 334B45 says five spool drivers and no standard driver. Not copied onto 356S63, 214A40, 215A40, or 270S70.",https://www.lockwiki.com/index.php/Lockwood_334_series; https://www.reddit.com/r/lockpicking/comments/1ijhjlu/blue_belt_application_lockwood_334b45_lock_writeup/,no,no
 f6b001ed,Blue,Lockwood V7,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/f6b001ed.html,no,no
 17270f9c,Blue,Lucznik E8,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/17270f9c.html,no,no
 1c01212e,Blue,Lucznik LC / GTV MPS / Mila Evo,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/1c01212e.html,no,no
@@ -309,7 +312,7 @@ bc6f6e7c,Blue,M&C Matrix (no sidebar),,,,n,,,,,UNSCORED,n (part count not stated
 2a02810c,Blue,Mauer Red Line G / Dekaba Guard,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/2a02810c.html,no,no
 72675596,Blue,MCM AS6,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/72675596.html,no,no
 23c7988c,Blue,Medeco Biaxial (4 pins),,,,n,,,,,UNSCORED,mechanism has no position count in table: Sidebar,https://lpubelts.com/locks/23c7988c.html,no,no
-69d4ef86,Blue,Medeco BiLevel,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/69d4ef86.html,no,no
+69d4ef86,Blue,Medeco BiLevel,,,,n,,,,,UNSCORED,"n (part count not stated) for this row. A factory cutaway of the M3 BiLevel says both cylinders are 6 pin, with pin rotation and a sidebar, and the M3 adds a slider. Rotating pins are not a rank. That cutaway is not copied onto this row.",http://mitchcapper.com/cutaways/factory/9-medeco-m3-and-m3-bilevel/,no,no
 a9e47067,Blue,Medeco Original Camlock (<5 pins),,,,n,,,,,UNSCORED,mechanism has no position count in table: Sidebar,https://lpubelts.com/locks/a9e47067.html,no,no
 0684a655,Blue,Medeco X4 (Non-SFIC),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/0684a655.html,no,no
 f3a2aa78,Blue,Metal Zx5J,,,,n,,,,,UNSCORED,per-row part counts / row relationship for multi-mechanism lock (Dimple+Slider),https://lpubelts.com/locks/f3a2aa78.html,no,no
@@ -320,13 +323,13 @@ b1834e81,Blue,Mottura Champions C28 / Mottura Champions C29,,,,n,,,,,UNSCORED,n 
 0418a174,Blue,Mul-T-Lock Classic (standard drivers),,,,n,,,,,UNSCORED,pin-in-pin inner/outer counts,https://lpubelts.com/locks/0418a174.html,no,no
 aec0c82d,Blue,"Mul-T-Lock Classic / Mul-T-Lock Interactive (4 pins, 4 spooled drivers)",,,,n,,,,,UNSCORED,pin-in-pin inner/outer counts,https://lpubelts.com/locks/aec0c82d.html,no,no
 a0ec1618,Blue,"Mul-T-Lock Classic / Mul-T-Lock Interactive (5 pins, 3 or fewer spooled drivers)",,,,n,,,,,UNSCORED,pin-in-pin inner/outer counts,https://lpubelts.com/locks/a0ec1618.html,no,no
-6e0bfdd2,Blue,Mul-T-Lock Integrator,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/6e0bfdd2.html,no,no
+6e0bfdd2,Blue,Mul-T-Lock Integrator,,,,n,,,,,UNSCORED,"pin shape not stated, and the dimple row count is not stated. Mul-T-Lock: ""7-pin tumbler mechanism."" The service manual: ""7 chambers, 7 plug pins and 7 body pins."" The Integrator plug pin is not a ranked shape.",https://www.mul-t-lock.com/us/en/products/key-platforms/integrator,no,no
 0dd5b1db,Blue,OMEC Series 320,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/0dd5b1db.html,no,no
 1d80c9bb,Blue,Omellow R3,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/1d80c9bb.html,no,no
 3bfcd36c,Blue,Opel Top Security,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/3bfcd36c.html,no,no
 3af6c54b,Blue,Opnus XZ,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/3af6c54b.html,no,no
 fb5a9eb7,Blue,PACLOCK 90A Pro,7 pin spool,0 (none stated),none,n,5.73,14,14,14,SCORED,,"https://lpubelts.com/locks/fb5a9eb7.html; 7 pin spool: user file lds_v22.py (LDS v2.2 reference CATALOGUE) (""PACLOCK 90A-PRO"")",no,no
-74c225d1,Blue,PACLOCK PL410,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/74c225d1.html,no,no
+74c225d1,Blue,PACLOCK PL410,,,,n,,,,,UNSCORED,"n (part count not stated) for PACLOCK PL410. The PACLOCK catalog describes the PL410-PRO, with the 90A-PRO, as 7-pin ""PRO"" technology. This row is not named PL410-PRO, and the pin shape is not stated. The 90A Pro spool rank is not copied.",https://paclock.com/wp-content/uploads/PACLOCK-Catalog.pdf,no,no
 ca6f4eaf,Blue,Pisla 860,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/ca6f4eaf.html,no,no
 f8445741,Blue,Ruko 500 (with barrel drivers and matched sleeve),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/f8445741.html,no,no
 0a12f032,Blue,Securit S20##,,,,n,,,,,UNSCORED,locking mechanism not listed,https://lpubelts.com/locks/0a12f032.html,no,no
@@ -344,11 +347,11 @@ b0d2e04c,Blue,Takigen 10-pin / Takigen C288,,,,n,,,,,UNSCORED,n (part count not 
 97c2b9be,Blue,VSR 2-row,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/97c2b9be.html,no,no
 fa9fb7e1,Blue,War-Lock PLK-10,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/fa9fb7e1.html,no,no
 0a7b9888,Blue,Wilka Primus HX,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/0a7b9888.html,no,no
-2c9d12fc,Blue,Winkhaus N-Tra,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/2c9d12fc.html,no,no
+2c9d12fc,Blue,Winkhaus N-Tra,,,,n,,,,,UNSCORED,"n (open-ended radial pins). keyTec N-tra: ""6 spring-mounted solid pin tumblers and up to 8 radial pins."" ""Up to"" is not exact. ""Solid"" is not a stated standard pin.",https://www.sullus.com/mwdownloads/download/link/id/178,no,no
 c643eca2,Blue,Winkhaus RPE,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/c643eca2.html,no,no
 fe088de0,Blue,Winkhaus Titan,,,,n,,,,,UNSCORED,per-row part counts / row relationship for multi-mechanism lock (Pin-tumbler+Sidepins),https://lpubelts.com/locks/fe088de0.html,no,no
 7164f69d,Blue,Yale 2100,,,,n,,,,,UNSCORED,mechanism has no position count in table: Sidebar,https://lpubelts.com/locks/7164f69d.html,no,no
-779e7dcb,Blue,Yale 500 / Yale B,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/779e7dcb.html,no,no
+779e7dcb,Blue,Yale 500 / Yale B,,,,n,,,,,UNSCORED,"n is not applied to this combined row. Yale 500 series: ""5 pins"" and ""Anti pick."" Anti-picking pins stay unranked. Yale B is not identified as that cylinder.",https://www.yalehome.com/it/en/products/mechanical/cylinders/standard-pin-tumbler-cylinders/double-euro-profile-cylinders/500-series,no,no
 c1e91978,Blue,Yale KM 1 star Superior,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/c1e91978.html,no,no
 30a4fef5,Blue,Yale Superior / Yale Platinum / Millenco Magnum (<7 pins),,,,n,,,,,UNSCORED,per-row part counts / row relationship for multi-mechanism lock (Dimple+Slider),https://lpubelts.com/locks/30a4fef5.html,no,no
 5e3397a9,Blue,"Zeta Padlock (Models: ZR45, ZR55, ZU55)",,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/5e3397a9.html,no,no
