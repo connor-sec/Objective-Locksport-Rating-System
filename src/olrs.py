@@ -732,6 +732,22 @@ YELLOW = {
      M930),
 }
 OV.update(YELLOW)
+# White audit (2026-11-19). No rule change.
+def _w1(L):
+    return U('pin shape not stated. The product page says "Non-rekeyable, 4-pin W1 cylinder helps prevent picking." "Helps prevent picking" is not a pin shape. LockEpedia\'s "4 standard pins" sentence is on the No. 5 page and is not copied.', L)
+WHITE = {
+ '5a91e6a5': lambda L: _w1('https://www.masterlock.com/products/product/1'),
+ '38289b36': lambda L: _w1('https://www.masterlock.com/products/product/2'),
+ '562e964e': lambda L: U('pin shape not stated. The product page says "Non-rekeyable, 4-pin W1 cylinder helps prevent picking." Lockwiki lists "# of Components 4" and does not state a pin shape. "Key pins do not appear to be brass" is not a rank. LockEpedia\'s "4 standard pins" sentence is on the No. 5 page and is not copied.',
+     'https://www.masterlock.com/products/product/3; https://www.lockwiki.com/index.php/Master_Lock_No_3'),
+ 'dff62f52': lambda L: _w1('https://www.masterlock.com/products/product/4'),
+ 'f10deed6': lambda L: _w1('https://www.masterlock.com/products/product/6'),
+ '4bbeeb48': lambda L: U('pin shape not stated. The product page says "Non-rekeyable, 4-pin W7 cylinder helps prevent picking." The W7 is not the W1. The No. 5 standard-pin sentence is not copied.',
+     'https://www.masterlock.com/products/product/7'),
+ '79adf554': lambda L: _w1('https://www.masterlock.com/products/product/8'),
+ '9423b4a4': lambda L: U('pin shape not stated. LPU version: "10mm (2pins)." The 2 is stated. Standard is not stated.', L),
+}
+OV.update(WHITE)
 
 def append_product_splits(rows):
     """Disklock Novel, then MIWA 83EC, then the S&G 4440 specimen. Each suffix stays traceable to the LPU id."""

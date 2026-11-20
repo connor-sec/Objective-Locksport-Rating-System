@@ -4,6 +4,16 @@ All score changes are listed as old → new. Summary lines use the same rules ea
 
 From 3.0.0 onward the version numbers are semantic versions. A rule change is a minor version. A data correction is a patch. The v1, v2, and v3 headings below are the pre-semver series.
 
+## 3.3.5: 2026-11-19, White-belt data
+
+No rule change. No LDS moved. The patch version moves 3.3.4 → 3.3.5. Top 15 stays 903.
+
+- White stays 1 SCORED, 0 SCORED_RANGE, 17 UNSCORED. Master Lock #5 (`c800618f`) stays 2.
+- Master Lock #1, #2, #3, #4, #6, and #8 stay UNSCORED. Each product page says "Non-rekeyable, 4-pin W1 cylinder helps prevent picking." That is not a pin shape. LockEpedia's "4 standard pins" sentence stays on the No. 5 and is not copied.
+- Master Lock #3 (`562e964e`): Lockwiki archive `20241111173841` loads and says "# of Components 4." It does not say standard.
+- Master Lock #7 (`4bbeeb48`) stays UNSCORED. The page says "Non-rekeyable, 4-pin W7 cylinder helps prevent picking." The W7 is not the W1.
+- ALPHA 1000 10mm (`9423b4a4`) stays UNSCORED. The version says "10mm (2pins)." Standard is not stated. The 15–35mm row stays open because it says "up to."
+
 ## 3.3.4: 2026-11-19, Yellow decisions recorded
 
 Decisions by Connor. No rule change. No LDS moved. The patch version moves 3.3.3 → 3.3.4. Top 15 stays 903.
