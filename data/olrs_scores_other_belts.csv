@@ -6,7 +6,7 @@ da8331ef,Brown,ABUS XP20s / ABUS XP2s / ABUS XP2 / CISA AP3 / CISA AP4S / Bricar
 19fce24d,Brown,"Aegis HPC lock / Kodai G15 (18 pin, 3 rows all spools)",18 dimple spool,0 (none stated),"restricted keyway, >=3 rows +1",n,11.23,41,41,41,SCORED,,https://lpubelts.com/locks/19fce24d.html,yes,no
 db380ba0,Brown,Agent GMD-500,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/db380ba0.html,no,no
 d8abe040,Brown,Alke,,,,n,,,,,UNSCORED,locking mechanism not listed,https://lpubelts.com/locks/d8abe040.html,no,no
-05298f91,Brown,ALPHA ED (cam lock),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/05298f91.html,no,no
+05298f91,Brown,ALPHA ED (cam lock),,,,n,,,,,UNSCORED,"mixed pin row, rank not chosen (deferred). LPU notes: ""14 pins in 4 directions, standard and mushroom drivers."" Standard is rank 1 and mushroom is rank 3 (R28). No rule says which rank the row uses.",https://lpubelts.com/locks/05298f91.html,no,no
 054731a5,Brown,ALPHA FB (<12 pins),,,,n,,,,,UNSCORED,n (LPU gives a range: <12 pins),https://lpubelts.com/locks/054731a5.html,no,no
 2c58f220,Brown,ALPHA YKK AP,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/2c58f220.html,no,no
 f85f4ac0,Brown,Anbo X18u / Lex X18 / GLK X18 / Apec XS (Clavis Q18 clones),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/f85f4ac0.html,no,no
@@ -161,7 +161,7 @@ bb317675,Purple,Legge BS Sash lock (5 lever),5 lever false gates,0 (none stated)
 c5b7e63b,Purple,LIPS Keso (door cylinder) / LIPS Octro (<13 pins),,,,n,,,,,UNSCORED,n (LPU gives a range: <13 pins),https://lpubelts.com/locks/c5b7e63b.html,no,no
 434b5b25,Purple,LIPS Keso padlock,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/434b5b25.html,no,no
 50d411f4,Purple,Liquidonics Miracle Magnetic,,,,n,,,,,UNSCORED,per-row part counts / row relationship for multi-mechanism lock (Magnet+Pin-tumbler),https://lpubelts.com/locks/50d411f4.html,no,no
-9982c0eb,Purple,"Lockman Megacross (9-pins, mushroom drivers)",,,,n,,,,,UNSCORED,shape not in rank table: mushroom,https://lpubelts.com/locks/9982c0eb.html,no,no
+9982c0eb,Purple,"Lockman Megacross (9-pins, mushroom drivers)",,,,n,,,,,UNSCORED,"dimple row count not stated. LPU version: ""9-pins, mushroom drivers."" n=9 and mushroom are stated. Mushroom is rank 3 (R28). A dimple lock still needs a stated row count.",https://lpubelts.com/locks/9982c0eb.html,no,no
 883fb3cd,Purple,"Lockwood MT5 (VPI, heavily mastered *****)",,,,y,,,,,UNSCORED,per-row part counts / row relationship for multi-mechanism lock (Dimple+Slider),https://lpubelts.com/locks/883fb3cd.html,no,no
 71833308,Purple,Lockwood Twin,,,,n,,,,,UNSCORED,per-row part counts / row relationship for multi-mechanism lock (Pin-tumbler+Sidepins),https://lpubelts.com/locks/71833308.html,no,no
 6efe5f67,Purple,M&C Color / M&C Color Pro / M&C Color+ / M&C Minos / Vachette V-DIS / Vachette V-DIS+ (≥4 sliders),,,,n,,,,,UNSCORED,per-row part counts / row relationship for multi-mechanism lock (Dimple+Slider),https://lpubelts.com/locks/6efe5f67.html,no,no
@@ -278,7 +278,7 @@ a2a10bc7,Blue,ERA Insurance (975) (5 lever),,,,n,,,,,UNSCORED,"shape of lever ro
 14481dfb,Blue,EVVA DPI (pin-tumbler version),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/14481dfb.html,no,no
 da54208c,Blue,EVVA DPS (pin-tumbler version),,,,n,,,,,UNSCORED,"pin shape not in rank table: trap element. Lockwiki: the DPS ""uses five pin-tumblers and a single sidebar."" The sidebar is not tagged on this row and has no position count. The five is not scored.",https://www.lockwiki.com/index.php/EVVA_DPS,no,no
 af99d1cb,Blue,EVVA DPX (pin-tumbler version),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/af99d1cb.html,no,no
-18f3c21f,Blue,EVVA EPS (pin-tumbler version),,,,n,,,,,UNSCORED,"n conflicts, neither picked. An EVVA description: ""5 or 6 active, spring-loaded scanning elements,"" and mushroom pins in the compact design. Lockwiki: the EPS ""uses six pin tumblers."" A dealer page for EPS-5 says a 5-pin system. Mushroom and the LPU trap element are not a rank.",https://www.lockwiki.com/index.php/EVVA_DPS,no,no
+18f3c21f,Blue,EVVA EPS (pin-tumbler version),,,,n,,,,,UNSCORED,"n conflicts, neither picked. An EVVA description: ""5 or 6 active, spring-loaded scanning elements,"" and mushroom pins in the compact design. Lockwiki: the EPS ""uses six pin tumblers."" A dealer page for EPS-5 says a 5-pin system. Mushroom is rank 3 (R28). The count still conflicts, and the LPU trap element is not a rank.",https://www.lockwiki.com/index.php/EVVA_DPS,no,no
 bce6757d,Blue,EVVA GPI/ALS,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/bce6757d.html,no,no
 62bdbd5e,Blue,EVVA NVL / Guard NVL,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/62bdbd5e.html,no,no
 f938f2fe,Blue,FAB 2000,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/f938f2fe.html,no,no
@@ -522,7 +522,7 @@ efca4bf9,Green,Yale 1000 / Yale 1500,,,,n,,,,,UNSCORED,n (part count not stated)
 34532c45,Green,Yardeni 6,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/34532c45.html,no,no
 4f6bcdb7,Green,Zarker J45/J45S,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/4f6bcdb7.html,no,no
 80667814,Orange,"ABUS 24/70 Diskus (normal pin-tumbler, not dimple)",,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/80667814.html,no,no
-18ecc45b,Orange,ABUS 41 (40mm or larger (5 pins)),,,,n,,,,,UNSCORED,"n conflicts, neither picked. An ABUS 41 group sheet says ""High precision 5-pin cylinder."" An older book says the laminated 41 series ""uses four mushroom pins."" Mushroom is not a rank. The current sheet does not state a pin shape.",https://mrlock.com/content/41group.pdf,no,no
+18ecc45b,Orange,ABUS 41 (40mm or larger (5 pins)),,,,n,,,,,UNSCORED,"n conflicts, neither picked. An ABUS 41 group sheet says ""High precision 5-pin cylinder."" An older book says the laminated 41 series ""uses four mushroom pins."" Mushroom is rank 3 (R28), but the counts conflict, so the row is not scored.",https://mrlock.com/content/41group.pdf,no,no
 67b285d9,Orange,"ABUS 45/40 (brass body, 40mm or larger)",,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/67b285d9.html,no,no
 0feafca7,Orange,ABUS 5/45 Silver Rock,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/0feafca7.html,no,no
 16e9d2ab,Orange,ABUS 54TI/50 Titalium,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/16e9d2ab.html,no,no

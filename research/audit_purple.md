@@ -97,7 +97,7 @@ No Purple row states two ranked pin shapes in one row. `122b5621` (ASSA Guidelin
 | `c5b7e63b` | LIPS Keso (door cylinder) / LIPS Octro | UNSCORED | no | No published count or shape that the rules can score. Missing: n (LPU gives a range: <13 pins) |
 | `434b5b25` | LIPS Keso padlock | UNSCORED | no | No published count or shape that the rules can score. Missing: n (part count not stated) |
 | `50d411f4` | Liquidonics Miracle Magnetic | UNSCORED | no | No published count or shape that the rules can score. Missing: per-row part counts / row relationship for multi-mechanism lock (Magnet+Pin-tumbler) |
-| `9982c0eb` | Lockman Megacross | UNSCORED | no | No published count or shape that the rules can score. Missing: shape not in rank table: mushroom |
+| `9982c0eb` | Lockman Megacross | UNSCORED | no | No published count or shape that the rules can score. Missing: dimple row count not stated. LPU version: "9-pins, mushroom drivers." n=9 and mushroom are stated. Mushroom is rank 3 (R28). A dimple lock still needs a stated row count. |
 | `883fb3cd` | Lockwood MT5 | UNSCORED | no | No published count or shape that the rules can score. Missing: per-row part counts / row relationship for multi-mechanism lock (Dimple+Slider) |
 | `71833308` | Lockwood Twin | UNSCORED | no | No published count or shape that the rules can score. Missing: per-row part counts / row relationship for multi-mechanism lock (Pin-tumbler+Sidepins) |
 | `6efe5f67` | M&C Color / M&C Color Pro / M&C Color+ / M&C Minos / Vachette V-DIS / Vachette V-DIS+ | UNSCORED | no | No published count or shape that the rules can score. Missing: per-row part counts / row relationship for multi-mechanism lock (Dimple+Slider) |

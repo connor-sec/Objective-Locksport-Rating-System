@@ -8,13 +8,13 @@ UNSCORED locks: **803**. SCORED locks are not counted here.
 
 | Rank | Missing input | Locks |
 |---|---|---|
-| 1 | n (part count not stated) | 478 |
+| 1 | n (part count not stated) | 477 |
 | 2 | n (LPU gives a range) | 73 |
 | 3 | per-row part counts | 65 |
 | 4 | pin/dimple shape not stated | 40 |
 | 5 | mechanism has no position count | 25 |
 | 6 | pin-in-pin | 20 |
-| 7 | shape not in rank table | 15 |
+| 7 | shape not in rank table | 14 |
 | 8 | shape of lever row not stated | 13 |
 | 9 | n: sources conflict | 8 |
 | 10 | locking mechanism not listed | 8 |
@@ -34,39 +34,41 @@ UNSCORED locks: **803**. SCORED locks are not counted here.
 | 24 | magnet tumbler count not stated. Catalogue: E6 key has 6 dimples; 83EC has 4. A locksmith reads the dimples as | 1 |
 | 25 | magnet tumbler count not stated. Catalogue: 83EC key has 4 dimples. A locksmith reads the dimples as pin count | 1 |
 | 26 | n (open-ended: Vachette AXI'TEC, up to 29 pins on 5 rows). Pin shape is not stated. | 1 |
-| 27 | shape of slider row not stated. LPU version: 10 sliders, no mastered pins. The 8-slider Desmo false gates are not copied onto the RCX | 1 |
-| 28 | shape of lever row not stated. Counts conflict, both recorded, neither picked | 1 |
-| 29 | shape of lever row not stated. n conflicts, both recorded | 1 |
-| 30 | n conflicts, neither picked. The 2025 Anchor catalogue gives 6, 8, or 9 discs by model. A picker write-up says | 1 |
-| 31 | pin shape not stated. Picker write-up body: "This lock has 6 pins and counter milling in the core." n=6 is sou | 1 |
-| 32 | shape of slider row not stated for the mastered variant. The Desmo overview says master keying places multiple true gates and that the author has not seen how that changes the false gates. The unmastered 8-slider gates are not copied. Mastered count is 1-3. | 1 |
-| 33 | n not stated for generation III alone. Ahrens and a picker write-up: gen 3 has a square sidebar. Locksmith Led | 1 |
-| 34 | n not stated for generation IV. A written note: gen 4 blocks sidebar access. A reset-tool page calls a square  | 1 |
-| 35 | n not stated for generation V. Locksmith Ledger: the fifth generation has a rounded sidebar, where the previou | 1 |
-| 36 | This LPU row is Gens I and II together (decision 2026-11-19). Generation I is 41f9efa2-gen1. Generation II is  | 1 |
-| 37 | slider shape is not a rank, and the count is not separated from gen II. A written note on a gen 1/2 lock says  | 1 |
-| 38 | n not stated for generation II alone. The gen 1/2 wafer note is not assigned here. Ahrens says he has not hand | 1 |
-| 39 | n not stated for the SC1 gen I. The gen 1/2 specimen is not copied onto this keyway. Serrations and false notc | 1 |
-| 40 | n (open-ended) and trap element is not a rank. ABUS catalogue, Bravus.3000: "10 spring-loaded locking elements | 1 |
-| 41 | pin shape not in rank table: anti-picking pins. ABUS D10PS: "10 locking elements in 2 independent rows of pins | 1 |
-| 42 | pin shape not in rank table: variable shape drivers. CISA C3000: "6-pin key bitting system" and "Variable shap | 1 |
-| 43 | pin shape not in rank table: anti-picking elements, and a gut names torpedo pins. DOM ix 5KG catalogue: 5 acti | 1 |
-| 44 | shape of lever row not stated. Locktrader: "Mechanism: 5 Lever." Carlisle Glass: "5 Brass Levers." No false-gate source for the 975. False notching on the ERA Invincible mortice is not copied here. | 1 |
-| 45 | pin shape not in rank table: trap element. Lockwiki: the DPS "uses five pin-tumblers and a single sidebar." Th | 1 |
-| 46 | n conflicts, neither picked. An EVVA description: "5 or 6 active, spring-loaded scanning elements," and mushro | 1 |
-| 47 | n conflicts, neither picked. A Fontaine pump key page: "pompe 5 ou 7 paillettes" and "7 barrettes de contrôle. | 1 |
-| 48 | pin shape not in rank table. LPU version: 5 pin. Overmilling and a brochure's "special tumbler pins" are not a | 1 |
-| 49 | pin shape not in rank table: picking-resistant counterpins. ISEO F6: "6 pins" and "2 picking-resistant counter | 1 |
-| 50 | shape of the pin row conflicts, both recorded, neither picked. Lockwiki Lockwood 334 series: "5 pins, and can be repinned to 6" and shallow spools except one standard pin. A picker write-up of one 334B45 says five spool drivers and no standard driver. Not copied onto 356S63, 214A40, 215A40, or 270S70. | 1 |
-| 51 | pin shape not stated, and the dimple row count is not stated. Mul-T-Lock: "7-pin tumbler mechanism." The servi | 1 |
-| 52 | n (open-ended radial pins). keyTec N-tra: "6 spring-mounted solid pin tumblers and up to 8 radial pins." "Up t | 1 |
-| 53 | n is not applied to this combined row. Yale 500 series: "5 pins" and "Anti pick." Anti-picking pins stay unran | 1 |
-| 54 | n conflicts, neither picked. An ABUS 41 group sheet says "High precision 5-pin cylinder." An older book says t | 1 |
-| 55 | barrel/gin without countermilling | 1 |
-| 56 | mixed pin row, rank not chosen (deferred). Version: "3 spools, 2 regular pins." Spool is rank 3 and regular is | 1 |
-| 57 | n not applied to "Eclipse (any model)." The version says "British Standard - 5 lever, 2007+." The "+" is the y | 1 |
-| 58 | n conflicts, neither picked. LPU version: "4 or 5 pin." Pin shape is not stated. ISEO F5 and Gera 5600 are not | 1 |
-| 59 | n conflicts, neither picked. Lockwiki: the KeyMark "uses six pin stacks" and "No security pins are used." A co | 1 |
+| 27 | mixed pin row, rank not chosen (deferred). LPU notes: "14 pins in 4 directions, standard and mushroom drivers. | 1 |
+| 28 | shape of slider row not stated. LPU version: 10 sliders, no mastered pins. The 8-slider Desmo false gates are not copied onto the RCX | 1 |
+| 29 | shape of lever row not stated. Counts conflict, both recorded, neither picked | 1 |
+| 30 | shape of lever row not stated. n conflicts, both recorded | 1 |
+| 31 | n conflicts, neither picked. The 2025 Anchor catalogue gives 6, 8, or 9 discs by model. A picker write-up says | 1 |
+| 32 | pin shape not stated. Picker write-up body: "This lock has 6 pins and counter milling in the core." n=6 is sou | 1 |
+| 33 | shape of slider row not stated for the mastered variant. The Desmo overview says master keying places multiple true gates and that the author has not seen how that changes the false gates. The unmastered 8-slider gates are not copied. Mastered count is 1-3. | 1 |
+| 34 | n not stated for generation III alone. Ahrens and a picker write-up: gen 3 has a square sidebar. Locksmith Led | 1 |
+| 35 | n not stated for generation IV. A written note: gen 4 blocks sidebar access. A reset-tool page calls a square  | 1 |
+| 36 | n not stated for generation V. Locksmith Ledger: the fifth generation has a rounded sidebar, where the previou | 1 |
+| 37 | This LPU row is Gens I and II together (decision 2026-11-19). Generation I is 41f9efa2-gen1. Generation II is  | 1 |
+| 38 | slider shape is not a rank, and the count is not separated from gen II. A written note on a gen 1/2 lock says  | 1 |
+| 39 | n not stated for generation II alone. The gen 1/2 wafer note is not assigned here. Ahrens says he has not hand | 1 |
+| 40 | n not stated for the SC1 gen I. The gen 1/2 specimen is not copied onto this keyway. Serrations and false notc | 1 |
+| 41 | dimple row count | 1 |
+| 42 | n (open-ended) and trap element is not a rank. ABUS catalogue, Bravus.3000: "10 spring-loaded locking elements | 1 |
+| 43 | pin shape not in rank table: anti-picking pins. ABUS D10PS: "10 locking elements in 2 independent rows of pins | 1 |
+| 44 | pin shape not in rank table: variable shape drivers. CISA C3000: "6-pin key bitting system" and "Variable shap | 1 |
+| 45 | pin shape not in rank table: anti-picking elements, and a gut names torpedo pins. DOM ix 5KG catalogue: 5 acti | 1 |
+| 46 | shape of lever row not stated. Locktrader: "Mechanism: 5 Lever." Carlisle Glass: "5 Brass Levers." No false-gate source for the 975. False notching on the ERA Invincible mortice is not copied here. | 1 |
+| 47 | pin shape not in rank table: trap element. Lockwiki: the DPS "uses five pin-tumblers and a single sidebar." Th | 1 |
+| 48 | n conflicts, neither picked. An EVVA description: "5 or 6 active, spring-loaded scanning elements," and mushro | 1 |
+| 49 | n conflicts, neither picked. A Fontaine pump key page: "pompe 5 ou 7 paillettes" and "7 barrettes de contrôle. | 1 |
+| 50 | pin shape not in rank table. LPU version: 5 pin. Overmilling and a brochure's "special tumbler pins" are not a | 1 |
+| 51 | pin shape not in rank table: picking-resistant counterpins. ISEO F6: "6 pins" and "2 picking-resistant counter | 1 |
+| 52 | shape of the pin row conflicts, both recorded, neither picked. Lockwiki Lockwood 334 series: "5 pins, and can be repinned to 6" and shallow spools except one standard pin. A picker write-up of one 334B45 says five spool drivers and no standard driver. Not copied onto 356S63, 214A40, 215A40, or 270S70. | 1 |
+| 53 | pin shape not stated, and the dimple row count is not stated. Mul-T-Lock: "7-pin tumbler mechanism." The servi | 1 |
+| 54 | n (open-ended radial pins). keyTec N-tra: "6 spring-mounted solid pin tumblers and up to 8 radial pins." "Up t | 1 |
+| 55 | n is not applied to this combined row. Yale 500 series: "5 pins" and "Anti pick." Anti-picking pins stay unran | 1 |
+| 56 | n conflicts, neither picked. An ABUS 41 group sheet says "High precision 5-pin cylinder." An older book says t | 1 |
+| 57 | barrel/gin without countermilling | 1 |
+| 58 | mixed pin row, rank not chosen (deferred). Version: "3 spools, 2 regular pins." Spool is rank 3 and regular is | 1 |
+| 59 | n not applied to "Eclipse (any model)." The version says "British Standard - 5 lever, 2007+." The "+" is the y | 1 |
+| 60 | n conflicts, neither picked. LPU version: "4 or 5 pin." Pin shape is not stated. ISEO F5 and Gera 5600 are not | 1 |
+| 61 | n conflicts, neither picked. Lockwiki: the KeyMark "uses six pin stacks" and "No security pins are used." A co | 1 |
 
 ## By input type
 

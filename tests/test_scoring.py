@@ -83,9 +83,19 @@ def test_gin_without_countermilling_is_unscored():
     assert 'countermilling' in out['missing']
 
 def test_unranked_shape_is_unscored():
-    out = olrs.generic(entry(version='6 pin', features=['Mushroom']))
+    out = olrs.generic(entry(version='6 pin', features=['Torpedo']))
     assert out['status'] == 'UNSCORED'
     assert 'rank table' in out['missing']
+
+def test_mushroom_is_rank_3():
+    out = olrs.generic(entry(version='6 pin', features=['Mushroom']))
+    assert out['status'] == 'SCORED'
+    assert out['_rows'] == [(6, 'pin', 3)]
+
+def test_mushroom_with_standard_stays_mixed():
+    out = olrs.generic(entry(version='6 pin', notes='standard and mushroom drivers'))
+    assert out['status'] == 'UNSCORED'
+    assert 'mixed pin row' in out['missing']
 
 def test_sprung_slider_false_gate_is_provisional():
     out = olrs.build([entry(

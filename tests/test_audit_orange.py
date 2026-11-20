@@ -24,4 +24,8 @@ def test_orange_scores():
     assert '903, reached' in text
     assert '## Quote check' in text
     assert 'not taken from the page title' in text
-    assert '## Decisions needed' in text
+    assert '## Decisions made (2026-11-19, Connor)' in text
+    assert 'None.' in text.split('## Decisions needed', 1)[1]
+    assert scores['9982c0eb']['status'] == 'UNSCORED'
+    assert '9-pins, mushroom drivers' in scores['9982c0eb']['missing_input']
+    assert 'mixed pin row' in scores['05298f91']['missing_input']

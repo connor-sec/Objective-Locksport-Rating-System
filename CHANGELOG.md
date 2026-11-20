@@ -4,6 +4,16 @@ All score changes are listed as old → new. Summary lines use the same rules ea
 
 From 3.0.0 onward the version numbers are semantic versions. A rule change is a minor version. A data correction is a patch. The v1, v2, and v3 headings below are the pre-semver series.
 
+## 3.3.0: 2026-11-19, mushroom pins are rank 3
+
+Rule change, approved by Connor. The minor version moves 3.2.10 → 3.3.0. R28: a mushroom pin is rank 3, the same rank as a spool. A row that is only spools and/or mushrooms is one rank-3 row. Mushroom with another rank stays a deferred mixed-pin row. No LDS moved. Top 15 stays 903.
+
+- Lockman Megacross (`9982c0eb`) stays UNSCORED. Version: "9-pins, mushroom drivers." The dimple row count is not stated.
+- ALPHA ED (`05298f91`) stays UNSCORED. Notes: "14 pins in 4 directions, standard and mushroom drivers." Standard and mushroom are a mixed row.
+- ABUS 41 (`18ecc45b`) stays UNSCORED. The group sheet says a 5-pin cylinder. An older book says four mushroom pins. The counts are not picked.
+- EVVA EPS (`18f3c21f`) stays UNSCORED. A description says mushroom pins in the compact design. The count is still 5 or 6, and the trap element is not a rank.
+- BKS Rundzylinder 3100 (`5d5f1d87`) is Unranked and is not in the score files. Version: "mushroom spools." No count and no mechanism.
+
 ## 3.2.10: 2026-11-19, Orange-belt data
 
 No rule change. The patch version moves 3.2.9 → 3.2.10. Top 15 stays 903. No earlier LDS moved.

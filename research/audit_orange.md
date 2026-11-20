@@ -28,7 +28,7 @@ The top 15 is the Black and Red exact scores only. Eurospec Easi-T (`26315d0f`) 
 | id | Name | Score | lpu_only | What this pass did |
 |---|---|---|---|---|
 | `80667814` | ABUS 24/70 Diskus | UNSCORED | no | No published count or shape that the rules can score. Missing: n (part count not stated) |
-| `18ecc45b` | ABUS 41 | UNSCORED | no | UNSCORED. ABUS 41 group sheet: "High precision 5-pin cylinder." An older book: the laminated 41 series "uses four mushroom pins." Neither count is picked. Mushroom is not a rank. |
+| `18ecc45b` | ABUS 41 | UNSCORED | no | UNSCORED (decision 2026-11-19). Group sheet: "High precision 5-pin cylinder." Older book: the laminated 41 series "uses four mushroom pins." Counts conflict, so R28 does not score it. |
 | `67b285d9` | ABUS 45/40 | UNSCORED | no | No published count or shape that the rules can score. Missing: n (part count not stated) |
 | `0feafca7` | ABUS 5/45 Silver Rock | UNSCORED | no | No published count or shape that the rules can score. Missing: n (part count not stated) |
 | `16e9d2ab` | ABUS 54TI/50 Titalium | UNSCORED | no | No published count or shape that the rules can score. Missing: n (part count not stated) |
@@ -116,13 +116,29 @@ The top 15 is the Black and Red exact scores only. Eurospec Easi-T (`26315d0f`) 
 
 One row. `59dab099` Defiant, version "3 spools, 2 regular pins." Spool is rank 3 and regular is rank 1. The deferred rule says not to choose. It stays UNSCORED.
 
+## Mushroom pins (R28, 3.3.0)
+
+Mushroom is rank 3, the same rank as spool. A row that is only spool and/or mushroom is one rank-3 row. Mushroom with another rank stays mixed. No LDS moved.
+
+| id | Belt | Old | New | Quote |
+|---|---|---|---|---|
+| `9982c0eb` | Purple | UNSCORED, mushroom unranked | UNSCORED, dimple row count missing | LPU version: "9-pins, mushroom drivers." |
+| `05298f91` | Brown | UNSCORED, n not stated | UNSCORED, mixed pin, deferred | LPU notes: "14 pins in 4 directions, standard and mushroom drivers." |
+| `18ecc45b` | Orange | UNSCORED | UNSCORED | Older book: the laminated 41 series "uses four mushroom pins." The group sheet says a 5-pin cylinder. Not picked. |
+| `18f3c21f` | Blue | UNSCORED | UNSCORED | An EVVA description: "mushroom pins in the compact design." The count is 5 or 6, and the trap element is not a rank. |
+| `5d5f1d87` | Unranked | not in the score files | not scored | Version: "mushroom spools." No count and no mechanism. |
+
+## Decisions made (2026-11-19, Connor)
+
+Applied in 3.3.0. R28 is the rule change. The five Orange items are data decisions.
+
+1. **Eclipse, any model, stays UNSCORED.** The row is a class. ERA false notching is not copied.
+2. **ABUS 41 stays UNSCORED.** Both counts stay recorded. R28 does not pick between 5 pins and 4 mushroom pins.
+3. **Medeco KeyMark stays UNSCORED.** Lockwiki's six and the listing's 5 or 6 stay recorded. X4 spools are not copied.
+4. **ISEO F5 / Gera 5600 stays UNSCORED.** "4 or 5 pin" is not picked. The names are not split.
+5. **Defiant stays UNSCORED.** "3 spools, 2 regular pins" is still a deferred mixed-pin row. It is not a mushroom row.
+
 ## Decisions needed
 
-Not applied. A recommendation follows each one.
-
-1. **Eclipse, any model.** The version says "British Standard - 5 lever, 2007+." The "+" is a year. The row is a class, and ERA false notching is a different product. Recommendation: keep UNSCORED until the row is one Eclipse model with its own gate sentence.
-2. **ABUS 41 count.** A current group sheet says a 5-pin cylinder. An older book says the laminated 41 series uses four mushroom pins. Recommendation: record both and do not pick. Mushroom is not a rank even if the four were chosen.
-3. **Medeco KeyMark count.** Lockwiki says six pin stacks and no security pins. A core listing offers 5 or 6 pins. X4 spool pins are a different product. Recommendation: do not pick a count and do not copy the X4 spools.
-4. **ISEO F5 / Gera 5600.** The version says "4 or 5 pin," and the two names are one row. Recommendation: do not pick a count and do not split without a source that separates them.
-5. **Defiant mixed pins.** Three spools and two regular pins. Recommendation: leave the rank unchosen until the mixed-pin rule says which rank a row uses.
+None.
 

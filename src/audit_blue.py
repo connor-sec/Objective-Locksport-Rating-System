@@ -16,7 +16,7 @@ FOUND = {
     'ea0efaca': 'UNSCORED. Split. Bravus.1000 catalogue: 6 spring-loaded locking elements. Trap element is not a rank. 2000 and 3000 are separate rows.',
     'f96de7cc': 'UNSCORED. ABUS D10PS: 10 locking elements in 2 rows, and anti-picking pins. Anti-picking pins stay unranked.',
     '779e7dcb': 'UNSCORED. Yale 500 series: 5 pins and anti-pick. Not copied onto Yale B. Anti-picking pins stay unranked.',
-    '18f3c21f': 'UNSCORED. EPS counts conflict (5 or 6, Lockwiki six, EPS-5 says 5). Mushroom and the trap element are not a rank.',
+    '18f3c21f': 'UNSCORED. EPS counts conflict (5 or 6, Lockwiki six, EPS-5 says 5). Mushroom is rank 3 (R28). The count still conflicts, and the trap element is not a rank.',
     'da54208c': 'UNSCORED. Lockwiki: DPS is five pin-tumblers and a sidebar. Trap element is not a rank. The five is not scored.',
     'eec4bd4a': 'UNSCORED. DOM ix 5KG: 5 active elements and 4 anti-picking elements. A gut names torpedo pins. Neither is a rank.',
     '7786832f': 'UNSCORED. Fontaine: "5 ou 7 paillettes" and "7 barrettes." Neither count is picked. No false-gate source.',
@@ -133,7 +133,7 @@ def build_report():
     a('')
     a('1. **Lockwood 334 stays UNSCORED.** `331c9d36-334` keeps both accounts: Lockwiki (shallow spools except one standard pin) and a picker write-up (five spool drivers). Neither is picked. The 5 is not copied onto `331c9d36`.')
     a('2. **Yale 500\'s 5 is not copied onto Yale B.** `779e7dcb` stays UNSCORED. Anti-picking pins stay unranked.')
-    a('3. **EVVA EPS. No count picked.** 5 or 6, Lockwiki\'s six, and the EPS-5 page\'s 5 all stay on the row. `18f3c21f` stays UNSCORED.')
+    a('3. **EVVA EPS. No count picked.** 5 or 6, Lockwiki\'s six, and the EPS-5 page\'s 5 all stay on the row. `18f3c21f` stays UNSCORED. Mushroom is rank 3 (R28). The trap element is not a rank.')
     a('4. **Fontaine. Conflict recorded.** "5 ou 7 paillettes" and "7 barrettes" stay on `7786832f`. No count is picked. It stays UNSCORED.')
     a('5. **No invented Sidebar s.** BKS Detect 3, Medeco Biaxial, Medeco Original Camlock, and Yale 2100 stay UNSCORED.')
     a('6. **Overmilling is not a rank.** Gege pExtra (`aa7fc00e`) stays the 5-pin version and stays UNSCORED. The brochure\'s 6- and 7-pin cylinders are not this row.')

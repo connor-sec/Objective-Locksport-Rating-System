@@ -29,7 +29,7 @@ The top 15 is the Black and Red exact scores only. These Brown scores do not ent
 | `19fce24d` | Aegis HPC lock / Kodai G15 | 41 | yes | No change. 41, lpu_only yes. 18 dimple spools are the LPU version. No independent source found. |
 | `db380ba0` | Agent GMD-500 | UNSCORED | no | No new published count that the rules can score. Missing: n (part count not stated) |
 | `d8abe040` | Alke | UNSCORED | no | No new published count that the rules can score. Missing: locking mechanism not listed |
-| `05298f91` | ALPHA ED | UNSCORED | no | No new published count that the rules can score. Missing: n (part count not stated) |
+| `05298f91` | ALPHA ED | UNSCORED | no | No new published count that the rules can score. Missing: mixed pin row, rank not chosen (deferred). LPU notes: "14 pins in 4 directions, standard and mushroom drivers." Standard is rank 1 and mushroom is rank 3 (R28). No rule says which rank the row uses. |
 | `054731a5` | ALPHA FB | UNSCORED | no | No new published count that the rules can score. Missing: n (LPU gives a range: <12 pins) |
 | `2c58f220` | ALPHA YKK AP | UNSCORED | no | No new published count that the rules can score. Missing: n (part count not stated) |
 | `f85f4ac0` | Anbo X18u / Lex X18 / GLK X18 / Apec XS | UNSCORED | no | No new published count that the rules can score. Missing: n (part count not stated) |

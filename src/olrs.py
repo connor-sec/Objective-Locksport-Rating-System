@@ -57,7 +57,7 @@ KIND = {'Pin-tumbler':'pin','Dimple':'dimple','Lever':'lever','Lever/sidebar':'l
         'Disc detainer':'disc','Slider':'slider','Sidepins':'slider','Wafer':'wafer',
         'Pump/push':'pump','Magnet':'magnetic'}
 UNRANKED = ['torpedo','shark fin','magic dom','interlocking','tree driver','tree pin','trees','tapered',
-            'trampoline','mushroom','bottlenose','forked','graduated spool','rotating gated','rotating finger',
+            'trampoline','bottlenose','forked','graduated spool','rotating gated','rotating finger',
             'finger pin','fingerpin','opposing overset','pyramid','trap element','trap pin',
             'butterfly','profile disc','recessed','anti-bump pin','as pins','pfaffenhain','dom torpedos','active element']
 def name(x): return ' / '.join((m.get('make','')+' '+m.get('model','')).strip() for m in x['makeModels'])
@@ -78,13 +78,22 @@ def shape_rank(kind, text, feats):
         return None,'shape of '+kind+' row not stated'
     r=None; why=[]
     milled = re.search(r'countermill|undercut milling|serrated/threaded milling|matched sleeve|matching sleeve|matched milling|matching countermilling', t)
+    mushroom = 'mushroom' in t and not re.search(r'(no|without|not)\s+mushroom', t)
+    stated_std = re.search(r'all standard|standard pins|\d+ standard pins|standard drivers|regular pins', t)
+    serr = re.search(r'serrated(?!/threaded milling)', t.replace('serrated/threaded milling',''))
+    # R28: mushroom is rank 3, the same rank as spool. Mushroom with a different rank stays mixed.
+    other_rank = stated_std or serr or re.search(r't-pin|t-spool|barrel|\bgin\b|\bstandard\b|\bregular\b', t)
+    if mushroom and other_rank:
+        return None, 'mixed pin row, rank not chosen (deferred). Mushroom pins are stated with another pin rank.'
     if re.search(r'barrel|gin', t):
         if milled and not re.search(r'no countermilling|no milling', t): r=5; why.append('barrel/gin + countermilling')
         else: return None,'barrel/gin without countermilling (not in rank table)'
     elif re.search(r't-pin|t-spool', t): r=4; why.append('T-pin/T-spool')
+    elif 'spool' in t and mushroom: r=3; why.append('spool/mushroom')
     elif 'spool' in t: r=3; why.append('spool')
-    elif re.search(r'serrated(?!/threaded milling)', t.replace('serrated/threaded milling','')): r=2; why.append('serrated')
-    elif re.search(r'all standard|standard pins|\d+ standard pins|standard drivers|regular pins', t): r=1; why.append('all standard (stated)')
+    elif mushroom: r=3; why.append('mushroom')
+    elif serr: r=2; why.append('serrated')
+    elif stated_std: r=1; why.append('all standard (stated)')
     if r is None: return None,'pin/dimple shape not stated (LPU does not tag standard pins)'
     return r, '+'.join(why)
 
@@ -544,7 +553,7 @@ BLUE = {
      'https://www.abus.com/int/Consumer/Door-security/Door-cylinders/D10PS'),
  '779e7dcb': lambda L: U('n is not applied to this combined row. Yale 500 series: "5 pins" and "Anti pick." Anti-picking pins stay unranked. Yale B is not identified as that cylinder.',
      'https://www.yalehome.com/it/en/products/mechanical/cylinders/standard-pin-tumbler-cylinders/double-euro-profile-cylinders/500-series'),
- '18f3c21f': lambda L: U('n conflicts, neither picked. An EVVA description: "5 or 6 active, spring-loaded scanning elements," and mushroom pins in the compact design. Lockwiki: the EPS "uses six pin tumblers." A dealer page for EPS-5 says a 5-pin system. Mushroom and the LPU trap element are not a rank.',
+ '18f3c21f': lambda L: U('n conflicts, neither picked. An EVVA description: "5 or 6 active, spring-loaded scanning elements," and mushroom pins in the compact design. Lockwiki: the EPS "uses six pin tumblers." A dealer page for EPS-5 says a 5-pin system. Mushroom is rank 3 (R28). The count still conflicts, and the LPU trap element is not a rank.',
      'https://www.lockwiki.com/index.php/EVVA_DPS'),
  'da54208c': lambda L: U('pin shape not in rank table: trap element. Lockwiki: the DPS "uses five pin-tumblers and a single sidebar." The sidebar is not tagged on this row and has no position count. The five is not scored.',
      'https://www.lockwiki.com/index.php/EVVA_DPS'),
@@ -611,6 +620,8 @@ PURPLE = {
  '06ddb074': lambda L: U(SK_GEN3, SMART_AHRENS+'; '+SMART_RESET),
  '41f9efa2': lambda L: U(SK_PARENT, SMART_GENS),
  'dd1bf2af': lambda L: U(SK_SC1, SMART_GENS),
+ '9982c0eb': lambda L: U('dimple row count not stated. LPU version: "9-pins, mushroom drivers." n=9 and mushroom are stated. Mushroom is rank 3 (R28). A dimple lock still needs a stated row count.',
+     L),
 }
 OV.update(PURPLE)
 # Orange audit (2026-11-19).
@@ -620,8 +631,10 @@ ORANGE = {
      L+' (False gates); '+EASI+' (product details: "5 lever BS3621 mortice deadlock"; specification table: "Lock type | 5 lever mortice deadlock")'),
  '59dab099': lambda L: U('mixed pin row, rank not chosen (deferred). Version: "3 spools, 2 regular pins." Spool is rank 3 and regular is rank 1. No rule says which rank the row uses.',
      L),
- '18ecc45b': lambda L: U('n conflicts, neither picked. An ABUS 41 group sheet says "High precision 5-pin cylinder." An older book says the laminated 41 series "uses four mushroom pins." Mushroom is not a rank. The current sheet does not state a pin shape.',
+ '18ecc45b': lambda L: U('n conflicts, neither picked. An ABUS 41 group sheet says "High precision 5-pin cylinder." An older book says the laminated 41 series "uses four mushroom pins." Mushroom is rank 3 (R28), but the counts conflict, so the row is not scored.',
      'https://mrlock.com/content/41group.pdf'),
+ '05298f91': lambda L: U('mixed pin row, rank not chosen (deferred). LPU notes: "14 pins in 4 directions, standard and mushroom drivers." Standard is rank 1 and mushroom is rank 3 (R28). No rule says which rank the row uses.',
+     L),
  '01c9e8d1': lambda L: U('n conflicts, neither picked. Lockwiki: the KeyMark "uses six pin stacks" and "No security pins are used." A core listing offers KeyMark in 5 or 6 pins. X4 spool pins are a different product and are not copied.',
      'https://www.lockwiki.com/index.php/Medeco_KeyMark'),
  'd261a3ba': lambda L: U('n conflicts, neither picked. LPU version: "4 or 5 pin." Pin shape is not stated. ISEO F5 and Gera 5600 are not given separate counts.',
