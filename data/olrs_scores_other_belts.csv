@@ -618,7 +618,7 @@ c7d2eca1,Yellow,ABUS 55/30,4 pin standard,0 (none stated),none,n,3.37,2,2,2,SCOR
 9d830052,Yellow,ABUS Nautic T84MB/40 / ABUS 84/35,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/9d830052.html,no,no
 abdf3acd,Yellow,"ACE Laminated padlock (40mm or larger, 4 pins)",,,,n,,,,,UNSCORED,pin/dimple shape not stated (LPU does not tag standard pins),https://lpubelts.com/locks/abdf3acd.html,no,no
 82ea52a4,Yellow,ALPHA 1000 (40mm up to 45mm (4pins / spools)),,,,n,,,,,UNSCORED,n (LPU gives a range: 40mm up to 45mm (4pins / spools)),https://lpubelts.com/locks/82ea52a4.html,no,no
-a0d1bf97,Yellow,American Lock 5200 (bump stop model: all standards + 1 anti-bump pin),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/a0d1bf97.html,no,no
+a0d1bf97,Yellow,American Lock 5200 (bump stop model: all standards + 1 anti-bump pin),,,,n,,,,,UNSCORED,"shape not in rank table: anti-bump pin. The A5200N row is ""APTC12/5 pin."" LPU version: ""all standards + 1 anti-bump pin."" Anti-bump stays unranked, so the standards are not scored.",https://solutions.masterlock.com/Technical_Literature/American_Lock/Padlocks/Padlocks%3A_Steel/A5200_Series,no,no
 a1581afe,Yellow,ARFE (padlock),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/a1581afe.html,no,no
 bc6cc2b5,Yellow,ASSA 8450 / ASSA 10450 (camlock),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/bc6cc2b5.html,no,no
 aa15b066,Yellow,BASI CO,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/aa15b066.html,no,no
@@ -639,7 +639,7 @@ b517a7ef,Yellow,"Burg Wächter ""SecuLock"" 405 40",,,,n,,,,,UNSCORED,n (part co
 90267144,Yellow,Börkey,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/90267144.html,no,no
 4938772f,Yellow,Citadel (padlock),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/4938772f.html,no,no
 9f67db53,Yellow,Classic Standard,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/9f67db53.html,no,no
-5f600c8e,Yellow,"Defiant 5-pin Deadbolt (interior pinning, 1 spool, 4 regular pins)","1 pin spool + 4 pin regular, f_eff=0.9334",0 (none stated),f_eff from R29,n,3.92,5,5,5,SCORED,,"https://lpubelts.com/locks/5f600c8e.html (version: ""1 spool, 4 regular pins"")",yes,no
+5f600c8e,Yellow,"Defiant 5-pin Deadbolt (interior pinning, 1 spool, 4 regular pins)","1 pin spool + 4 pin regular, f_eff=0.9334",0 (none stated),f_eff from R29,n,3.92,5,5,5,SCORED,,"https://lpubelts.com/locks/5f600c8e.html (version: ""1 spool, 4 regular pins""). Other guts (one spool, three spools, or all standard) do not name the interior pinning and are not used.",yes,no
 a8d996c0,Yellow,Dulimex DX,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/a8d996c0.html,no,no
 2f634d15,Yellow,Eagle 37110,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/2f634d15.html,no,no
 75d883a0,Yellow,Egret 5-pin Padlock,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/75d883a0.html,no,no
@@ -649,7 +649,7 @@ c2306424,Yellow,ERA Mortise (2 lever),2 lever false gates,0 (none stated),lever 
 5e3f057f,Yellow,FF,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/5e3f057f.html,no,no
 ba5584ca,Yellow,Generic/Unknown 3 Lever Cabinet lock,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/ba5584ca.html,no,no
 be3fef00,Yellow,Generic/Unknown 3 Lever Mortice lock,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/be3fef00.html,no,no
-6a51a8b7,Yellow,GEZE Standard (5 standard pins),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/6a51a8b7.html,no,no
+6a51a8b7,Yellow,GEZE Standard (5 standard pins),5 pin standard,0 (none stated),none,n,3.69,3,3,3,SCORED,,"https://lpubelts.com/locks/6a51a8b7.html (version: ""5 standard pins"")",yes,no
 1575614d,Yellow,GLK 60G50 (60mm padlock),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/1575614d.html,no,no
 63a898da,Yellow,GLK G10,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/63a898da.html,no,no
 234de3bc,Yellow,Guri,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/234de3bc.html,no,no
@@ -660,9 +660,9 @@ d98f267e,Yellow,ISEO F3 / Gera 5900,,,,n,,,,,UNSCORED,n (part count not stated),
 7c2ce5b8,Yellow,Locinox Standard,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/7c2ce5b8.html,no,no
 098cc99c,Yellow,Lockwood 312 / Lockwood 412,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/098cc99c.html,no,no
 7c79137c,Yellow,MAKO 227,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/7c79137c.html,no,no
-866660d6,Yellow,Master Lock 130 / Master Lock 9130 EURD,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/866660d6.html,no,no
-2455f0ae,Yellow,"Master Lock 140 Series / Master Lock 9140 EURD (Ex: 140, 141, 142, etc.)",,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/2455f0ae.html,no,no
-759d0d0f,Yellow,Master Lock 930,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/759d0d0f.html,no,no
+866660d6,Yellow,Master Lock 130 / Master Lock 9130 EURD,,,,n,,,,,UNSCORED,"pin shape not stated. The 130D page says ""The 4-pin cylinder prevents picking"" and the table lists ""W130/4 pin."" 9130 EURD is on this LPU row and is not named on that page.",https://solutions.masterlock.com/Technical_Literature/Master_Lock/Locks%3A_Padlocks-Keyed_and_Combination/Locks%3A_Combination_and_Keyed/Keyed%3A_Solid_Body/130D,no,no
+2455f0ae,Yellow,"Master Lock 140 Series / Master Lock 9140 EURD (Ex: 140, 141, 142, etc.)",,,,n,,,,,UNSCORED,"pin shape not one count. The 140 series page says ""The 4-pin cylinder prevents picking"" and the table lists ""W130/4 pin."" Lockwiki: ""may contain spooled security pins."" ""Older versions of the lock use one spool pin in the third chamber, more recent versions may have the spool in a random position or no spool at all."" ""May"" is not a count.",https://solutions.masterlock.com/Technical_Literature/Master_Lock/Locks%3A_Padlocks-Keyed_and_Combination/Locks%3A_Combination_and_Keyed/Keyed%3A_Solid_Body/140_Series; https://www.lockwiki.com/index.php/Master_Lock_No_140,no,no
+759d0d0f,Yellow,Master Lock 930,,,,n,,,,,UNSCORED,"n not copied. A page for 930DPF and 930DLHPF says ""The 5-pin cylinder prevents picking"" and the table lists ""W900/5 pin."" Those model names are not this row.",https://solutions.masterlock.com/Technical_Literature/Master_Lock/Locks%3A_Padlocks-Keyed_and_Combination/Locks%3A_Combination_and_Keyed/Keyed%3A_Solid_Body/930DPF_and_930DLHPF,no,no
 df703850,Yellow,Master Lock DG,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/df703850.html,no,no
 d5053e6d,Yellow,Master Lock Magnum,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/d5053e6d.html,no,no
 6af6f704,Yellow,Master Lock V-line 4140,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/6af6f704.html,no,no
