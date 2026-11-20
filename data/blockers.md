@@ -8,13 +8,13 @@ UNSCORED locks: **801**. SCORED locks are not counted here.
 
 | Rank | Missing input | Locks |
 |---|---|---|
-| 1 | n (part count not stated) | 472 |
+| 1 | n (part count not stated) | 465 |
 | 2 | n (LPU gives a range) | 73 |
 | 3 | per-row part counts | 65 |
 | 4 | pin/dimple shape not stated | 40 |
 | 5 | mechanism has no position count | 25 |
 | 6 | pin-in-pin | 20 |
-| 7 | shape not in rank table | 15 |
+| 7 | shape not in rank table | 17 |
 | 8 | shape of lever row not stated | 13 |
 | 9 | n: sources conflict | 8 |
 | 10 | locking mechanism not listed | 8 |
@@ -63,20 +63,25 @@ UNSCORED locks: **801**. SCORED locks are not counted here.
 | 53 | pin shape not stated, and the dimple row count is not stated. Mul-T-Lock: "7-pin tumbler mechanism." The servi | 1 |
 | 54 | n (open-ended radial pins). keyTec N-tra: "6 spring-mounted solid pin tumblers and up to 8 radial pins." "Up t | 1 |
 | 55 | n is not applied to this combined row. Yale 500 series: "5 pins" and "Anti pick." Anti-picking pins stay unran | 1 |
-| 56 | per-type counts are not stated (R29). Version: "mostly standard keypins, 4 spools, 1 serrated pin." "Mostly" i | 1 |
-| 57 | n conflicts, neither picked (R29). Version: "with either 3 spools or dom pin and torpedo." "Either" is not one | 1 |
-| 58 | n conflicts, neither picked. An ABUS 41 group sheet says "High precision 5-pin cylinder." An older book says t | 1 |
-| 59 | barrel/gin without countermilling | 1 |
-| 60 | n not applied to "Eclipse (any model)." The version says "British Standard - 5 lever, 2007+." The "+" is the y | 1 |
-| 61 | n conflicts, neither picked. LPU version: "4 or 5 pin." Pin shape is not stated. ISEO F5 and Gera 5600 are not | 1 |
-| 62 | n conflicts, neither picked. Lockwiki: the KeyMark "uses six pin stacks" and "No security pins are used." A co | 1 |
+| 56 | pin shape not one count. Lockwiki body: "The 72/40 has 6 pins." The 72/30 "has 5 pins" and is not this row. Bo | 1 |
+| 57 | per-type counts are not stated (R29). Version: "mostly standard keypins, 4 spools, 1 serrated pin." "Mostly" i | 1 |
+| 58 | pin shape not stated. The A5200 table lists "APTC12/5 pin" and "W17/5 pin." The 5 is stated. No source on that | 1 |
+| 59 | n conflicts, neither picked (R29). Version: "with either 3 spools or dom pin and torpedo." "Either" is not one | 1 |
+| 60 | n not picked. The 6835 and S6835 page says "Master Lock uses a 5 spool pin tumbler cylinder." The same page li | 1 |
+| 61 | n not one count. The ProSeries manual says the cylinder "may be combinated with 4, 5, or 6 pins." That is a se | 1 |
+| 62 | pin shape not in the rank table. The PACLOCK catalog: the UCS cylinder is a "6-pin cylinder" with "stainless s | 1 |
+| 63 | n conflicts, neither picked. An ABUS 41 group sheet says "High precision 5-pin cylinder." An older book says t | 1 |
+| 64 | barrel/gin without countermilling | 1 |
+| 65 | n not applied to "Eclipse (any model)." The version says "British Standard - 5 lever, 2007+." The "+" is the y | 1 |
+| 66 | n conflicts, neither picked. LPU version: "4 or 5 pin." Pin shape is not stated. ISEO F5 and Gera 5600 are not | 1 |
+| 67 | n conflicts, neither picked. Lockwiki: the KeyMark "uses six pin stacks" and "No security pins are used." A co | 1 |
 
 ## By input type
 
 | Input | Locks |
 |---|---|
-| n | 702 |
-| rank | 59 |
+| n | 697 |
+| rank | 64 |
 | s | 33 |
 | mastered | 6 |
 | blocker | 1 |
@@ -87,7 +92,7 @@ A product line is every LPU entry that shares a make and model, the same groupin
 
 | Rank | Product line | UNSCORED | Most common missing input |
 |---|---|---|---|
-| 1 | (unknown) | 12 | n (part count not stated) (2) |
+| 1 | (unknown) | 13 | n (part count not stated) (3) |
 | 2 | mul-t-lock jr | 6 | pin-in-pin (6) |
 | 3 | evva dpi | 6 | n (part count not stated) (4) |
 | 4 | kaba 20 | 5 | n (LPU gives a range) (5) |

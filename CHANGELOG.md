@@ -4,6 +4,20 @@ All score changes are listed as old → new. Summary lines use the same rules ea
 
 From 3.0.0 onward the version numbers are semantic versions. A rule change is a minor version. A data correction is a patch. The v1, v2, and v3 headings below are the pre-semver series.
 
+## 3.3.1: 2026-11-19, Green-belt data
+
+No rule change. The patch version moves 3.3.0 → 3.3.1. Top 15 stays 903. No earlier LDS moved.
+
+- Master Lock 410 (`c942490e`) UNSCORED → 11. Lockwiki body: "The 410 LOTO is a 6-pin core containing 5 spools and 1 lightly serrated pin, in random positions." f_eff = 0.6947. `lpu_only` no. Not provisional.
+- ABUS 72/40 (`74a00ae3`) stays UNSCORED. Lockwiki: "The 72/40 has 6 pins." BosnianBill: "usually has one standard and five spool pins" and serrated pins have also been seen. "Usually" is not a count. `74a00ae3-34cs` is the 34CS55 and stays UNSCORED. The 6 is not copied.
+- Master 6835 (`366d5f50`) stays UNSCORED. The page says "5 spool pin tumbler cylinder" and also lists S6835 as "W401/6 pin." The spool sentence is not picked.
+- American 5200 (`81fbd528`) stays UNSCORED. The table says "APTC12/5 pin." The driver shape is not stated.
+- PACLOCK UCS (`f54c8493`) stays UNSCORED. The catalog says a 6-pin cylinder and security pins that create "false sets." A false set is not a false gate.
+- GOAL P (`ed71438c`) stays UNSCORED. Notes: "6 pins with spool drivers and overmilling." Overmilling is not a rank.
+- ABUS W14 (`304df868`) stays UNSCORED. Notes require a Pfaffenhain barrel pin. That shape is not a rank.
+- Master Lock Pro Series (`2bf16de8`) stays UNSCORED. The manual says the cylinder "may be combinated with 4, 5, or 6 pins." That is a service option, not a factory count.
+- Green is 6 SCORED, 1 SCORED_RANGE, 153 UNSCORED.
+
 ## 3.3.0: 2026-11-19, mushroom pins and mixed pin ranks
 
 Rule change, approved by Connor. The minor version moves 3.2.10 → 3.3.0. Top 15 stays 903.

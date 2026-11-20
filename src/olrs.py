@@ -268,7 +268,8 @@ NOT_LPU_ONLY={'c800618f','c7d2eca1','2ae1e0b8','8ad36e8a','fb5a9eb7','85d93eb1',
  '29ab2852','814c5368',  # ASSA 600 gut; MIWA LS7 catalogue
  '1459e2c6','594b1a1c',  # Desmo 8: Lockwiki; Gerda HSS: picker write-up
  '74c225d1',  # PL410 identified as PL410-PRO; same 7 spool source as 90A-PRO
- '039a239f'}  # Desmo 6: overview PDF
+ '039a239f',  # Desmo 6: overview PDF
+ 'c942490e'}  # Master 410: Lockwiki body states 5 spools and 1 serrated pin
 PROVISIONAL_IDS={'533c7408','1e197456','ccdbffbf'}  # WR tumblers are sprung (catalogue: tumbler springs)
 def _sprung(x):
     t=(' '.join([x.get('version') or '']+list(x.get('features') or [])+[x.get('notes') or ''])).lower().replace('unsprung slider','')
@@ -681,6 +682,34 @@ ORANGE = {
      L),
 }
 OV.update(ORANGE)
+# Green audit (2026-11-19). No rule change.
+M410='https://www.lockwiki.com/index.php/Master_Lock_No_410'
+M6835='https://solutions.masterlock.com/Technical_Literature/Master_Lock/Locks%3A_Padlocks-Keyed_and_Combination/Locks%3A_Combination_and_Keyed/Keyed%3A_Solid_Body/6835_and_S6835_Series'
+A5200='https://solutions.masterlock.com/Technical_Literature/American_Lock/Padlocks/Padlocks%3A_Steel/A5200_Series'
+ABUS72='https://www.lockwiki.com/index.php/ABUS_72'
+BILL72='https://locklab.com/locks-to-learn-on/'
+UCS='https://paclock.com/wp-content/uploads/PACLOCK-Catalog.pdf'
+ABUS34_MISSING='n (part count not stated) for the 34CS55. The 72/40\'s 6 pins are not copied onto this product.'
+PROSER='https://cdn.masterlock.com/masterlock/resources/documents/pdf/7000-0031_Technical_Manual.pdf'
+GREEN = {
+ 'c942490e': lambda L: SM([(5,'pin',3),(1,'pin',2)],'5 pin spool + 1 pin serrated','0 (none stated)','f_eff from R29',False,
+     M410+' (body: "The 410 LOTO is a 6-pin core containing 5 spools and 1 lightly serrated pin, in random positions.")'),
+ '366d5f50': lambda L: U('n not picked. The 6835 and S6835 page says "Master Lock uses a 5 spool pin tumbler cylinder." The same page lists 6835 as "W6000/5 pin" and S6835 as "W401/6 pin." The spool sentence covers both, so it is not used.',
+     M6835),
+ '74a00ae3': lambda L: U('pin shape not one count. Lockwiki body: "The 72/40 has 6 pins." The 72/30 "has 5 pins" and is not this row. BosnianBill: "usually has one standard and five spool pins" and "I have also encountered these with serrated pins." "Usually" is not a count.',
+     ABUS72+'; '+BILL72),
+ '81fbd528': lambda L: U('pin shape not stated. The A5200 table lists "APTC12/5 pin" and "W17/5 pin." The 5 is stated. No source on that page states the driver shape.',
+     A5200),
+ 'f54c8493': lambda L: U('pin shape not in the rank table. The PACLOCK catalog: the UCS cylinder is a "6-pin cylinder" with "stainless steel security pins" that create "false sets." A false set is not a false gate. The 90A spool score is not copied.',
+     UCS),
+ 'ed71438c': lambda L: U('shape not in rank table: overmilling. LPU notes: "6 pins with spool drivers and overmilling." Overmilling stays unranked, so the spools are not scored.',
+     L),
+ '304df868': lambda L: U('shape not in rank table: pfaffenhain. Notes: "5-pin version requires Pfaffenhain barrel pin, otherwise orange."',
+     L),
+ '2bf16de8': lambda L: U('n not one count. The ProSeries manual says the cylinder "may be combinated with 4, 5, or 6 pins." That is a service option, not a factory count, and no pin shape is stated.',
+     PROSER),
+}
+OV.update(GREEN)
 
 def append_product_splits(rows):
     """Disklock Novel, then MIWA 83EC, then the S&G 4440 specimen. Each suffix stays traceable to the LPU id."""
@@ -732,6 +761,13 @@ def append_product_splits(rows):
             out.append(dict(lpu_id='ea0efaca-3000', belt=r['belt'], lock='ABUS Bravus 3000',
                 rows='', mastered='', adjustments='', blocker='n', bits='', LDS='', LDS_low='', LDS_high='',
                 status='UNSCORED', missing_input=BRAVUS_3000_MISSING, sources=BRAVUS, lpu_only='no', provisional='no'))
+            continue
+        if r['lpu_id']=='74a00ae3':
+            a72=dict(r); a72['lock']='ABUS 72/40'
+            out.append(a72)
+            out.append(dict(lpu_id='74a00ae3-34cs', belt=r['belt'], lock='ABUS 34CS55 Platinum',
+                rows='', mastered='', adjustments='', blocker='n', bits='', LDS='', LDS_low='', LDS_high='',
+                status='UNSCORED', missing_input=ABUS34_MISSING, sources=ABUS72, lpu_only='no', provisional='no'))
             continue
         if r['lpu_id']=='331c9d36':
             out.append(r)
