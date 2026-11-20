@@ -36,7 +36,7 @@ def lds(rows,blocker=False):
 # (name, rows, blocker, expected).  v3 values; v1 values in REFS_V1 for the record.
 REFS=[('Master Lock #5',[(4,'pin',1)],0,2),('Abloy Classic',[(9,'disc',6)],0,38),
  ('Kaba Penta',[(17,'dimple',4)],0,39),('Fichet 450',[(5,'wafer',6),(5,'wafer',6)],0,57),
- ('ASSA Twin 6000',[(6,'pin',5),(5,'slider',2)],0,40),('BiLock 12 unmastered',[(6,'slider',6),(6,'slider',6)],0,62),
+ ('6 pin r5 x 5 slider r2',[(6,'pin',5),(5,'slider',2)],0,40),('BiLock 12 unmastered',[(6,'slider',6),(6,'slider',6)],0,62),
  ('Abloy Protec2',[(11,'disc',7)],1,68),('NATO Mersey 14',[(14,'lever',7)],1,82)]
 REFS_V1=[('Fichet 450',[(8,'lever',7)],1,52),('ASSA Twin 6000',[(6,'pin',5),(5,'slider',6)],0,55)]
 def check_refs(verbose=True):
@@ -219,7 +219,8 @@ OV = {
  'b5df156e': lambda L: S([(10,'lever',7)],'10 lever false gate','0 (none stated)','lever +1 -> 7',False, L+' (10 lever, False gates)'),
  '281aa393': lambda L: U('blocker status: LPU lists "Additional control lever"; not established whether it gives no feedback (blocker)', L),
  '75fb1e5c': lambda L: S([(6,'pin',5),(4,'slider',6)],'6 pin barrel x 4 slider false gate','0 (none stated)','none',False, L+' (6 pin 4 slider, barrel drivers, serrated milling, false gates, active sidebar)'),
- '29ab2852': lambda L: S([(6,'pin',5)],'6 pin gin + countermilling','0 (none stated)','none',False, L+' (6 pin, gin spools, matched countermilling)'),
+ '29ab2852': lambda L: S([(6,'pin',5)],'6 pin gin + countermilling','0 (none stated)','none',False,
+     'https://www.youtube.com/watch?v=7z5tRQhs0Rw (gut: six chambers, gin-bottle drivers, matched countermilling, no sidebar); https://fairwaysupply.com/wp-content/uploads/2026/02/ASSA-Inc.-_2026.pdf (600 series: no sidebar or side pins)'),
  'ab1e901f': lambda L: U(f'shape not in rank table: sprung sliders (rule example). Note: the spec reference "BiLock 12 unmastered = 62" scores this exact lock; adopt it if the reference overrides the rule', L+'; '+REF),
 }
 OV['c800618f']=lambda L: S([(4,'pin',1)],'4 pin standard','0 (none stated)','none',False, L+'; n=4 and all-standard: '+REF)
@@ -233,7 +234,8 @@ _BOUND_N=re.compile(r'(\d+)\s*(?:-|–|to|or)\s*(\d+)\s*(pins?|pin stacks|stacks
 _BOUND_M=re.compile(r'(\d+)\s*(?:-|–|to)\s*(\d+)\s*mastered', re.I)
 NOT_LPU_ONLY={'c800618f','c7d2eca1','2ae1e0b8','8ad36e8a','fb5a9eb7','85d93eb1','ef4e0295','f7452b9f',
  '5a4310d5',  # 30C: n, false gate, and lever-freeze are all in the Blaze teardown
- 'a2bd7f1e','ccdbffbf'}  # MIWA LB and WR: count and false-gate groove are in the MIWA catalogues
+ 'a2bd7f1e','ccdbffbf',  # MIWA LB and WR: count and false-gate groove are in the MIWA catalogues
+ '29ab2852','814c5368'}  # ASSA 600 gut; MIWA LS7 catalogue
 PROVISIONAL_IDS={'533c7408','1e197456','ccdbffbf'}  # WR tumblers are sprung (catalogue: tumbler springs)
 def _sprung(x):
     t=(' '.join([x.get('version') or '']+list(x.get('features') or [])+[x.get('notes') or ''])).lower().replace('unsprung slider','')
@@ -349,10 +351,10 @@ DET='https://daniellucian.com/library/chubb-detector-lock/ (1847 "Definitive" De
 MIWA9='https://online.flipbuilder.com/bnqk/lhtg/files/basic-html/page69.html (MIWA catalogue: U9 rotary tumblers, 4 depth steps)'
 MIWAPR='https://online.flipbuilder.com/bnqk/lhtg/files/basic-html/page70.html (MIWA catalogue: PR 11 rotary tumblers, main 4-step, side 2-step, "anti-picking" tumblers)'
 V3 = {
- '55053299': lambda L: S([(6,'pin',5),(5,'slider',2)],'6 pin barrel x 5 slider serrated','0 (none stated)','none',False,
-     L+' (6 barrel drivers, serrated milling, 5 side pins, active sidebar); side pins serrated: '+TWIN6),
- '104776ef': lambda L: S([(6,'pin',5),(5,'slider',2)],'6 pin gin+undercut milling x 5 slider serrated','0 (none stated)','none',False,
-     L+' (gin drivers, undercut milling, 6 stacks, 5 side pins); side pins serrated: '+TWIN6),
+ '55053299': lambda L: U('shape of slider row not stated. Lockwiki ASSA Twin 6000: 5 side pins are serrated above and below the true gate. Serrations are not a slider rank (Connor, 2026-11-19). A false gate is not stated.',
+     TWIN6),
+ '104776ef': lambda L: U('shape of slider row not stated. Lockwiki ASSA Twin 6000: 5 side pins are serrated above and below the true gate. Serrations are not a slider rank (Connor, 2026-11-19). A false gate is not stated.',
+     TWIN6),
  'c8694f3a': lambda L: S([(6,'pin',5),(5,'slider',6)],'6 pin gin+undercut milling x 5 finger pin (slider) false gate','0 (none stated)','none',False,
      L+' (gin drivers, undercut milling, 6 stacks, 5 side pins); finger pins with false gates above and below true gate: '+LW2+'ASSA_Twin_V-10',
      'non-rotating finger pins treated as sliders. R27 (2026-11-19) uses the same treatment for rotating finger pins and marks those scores provisional. This row predates R27 and stays 55.'),
@@ -471,6 +473,62 @@ R27 = {
      L),
 }
 OV.update(R27)
+MIWA_LS7='https://online.flipbuilder.com/bnqk/lhtg/files/basic-html/page512.html'
+MIWA_EC='https://online.flipbuilder.com/bnqk/lhtg/files/basic-html/page955.html'
+BLAZE_BRAMAH='https://www.mattblaze.org/photos/misc/bramah/'
+SG4440_VIDEO='https://www.youtube.com/watch?v=hpRT83gquZg'
+VIGIE_DEALER='https://www.touteslesserrures.fr/produit/serrure-heracles-3-points-pericles-vigie/'
+# Red decisions (2026-11-19, Connor): text for the rows they touch.
+BRAMAH_MISSING=('shape of slider row not stated (recoded from pump to slider, decision 2026-11-19). Matt Blaze, "Bramah Locks" (2003): '
+    '"The current design uses seven sliders", n=7. Blaze says a shallow false notch is "usually also present". '
+    '"Usually" is not a stated shape for this row. LPU tags the row Pump/push.')
+SG_SERIES_MISSING=('n (part count not stated) for the 4440 series. The one teardown count (5 guard + 6 renter levers) is a single specimen. '
+    'It is its own row, 2ff8a738-specimen (decision 2026-11-19).')
+SG_SPECIMEN_MISSING=('shape of lever row not stated (no false gate stated for this specimen). Specimen in the picker\'s video description: "This model picked was an 11 Lever lock: 5 serrated levers w/ smooth bolt stump on guard side + 6 serrated levers w/ matching serrated bolt stump on renter side." '
+    'Serrated is not a lever rank in the scorer. The LPU false-gate tag is on the series row, not this specimen. Series is 2ff8a738.')
+RED = {
+ '814c5368': lambda L: S([(7,'slider',6)],'7 slider false gate','0 (none stated)','sprung slider ranked by gate shape (provisional)',False,
+     MIWA_LS7+' (MIWA catalogue: 7 columns of variable tumblers; grooved anti-pick tumblers, true notch hard to distinguish)',
+     'PROVISIONAL. LPU tags sprung sliders. Gate shape and n are the catalogue.'),
+ '9094ca58': lambda L: U('magnet tumbler count not stated. Catalogue: E6 key has 6 dimples; 83EC has 4. A locksmith reads the dimples as pin count. This row is E6. 83EC is 9094ca58-83ec.',
+     MIWA_EC),
+ '9c5f4539': lambda L: U('n: sources conflict (LPU version in data/lpu_snapshot.json: "7 pins, euro profile"; dealer: "Cylindre Héraclès à pompe 6 ailettes"). Both recorded (decision 2026-11-19). Shape of the pump row is not stated.',
+     L+'; '+VIGIE_DEALER),
+ '2ff8a738': lambda L: U(SG_SERIES_MISSING, L),
+ 'c640fe2c': lambda L: U(BRAMAH_MISSING, BLAZE_BRAMAH+' (Figures 1-2: seven sliders; Figures 11-12: true notch and false notch)'),
+ 'b8350901': lambda L: U('shape not in rank table: butterfly discs. A high-security catalogue says ABUS Plus locks typically have 10 discs. "Typically" is not an exact count.',
+     'https://dokumen.pub/download/catalogue-of-high-security-locks-v100-1nbsped.html'),
+ '169b80e3': lambda L: U('shape of lever row not stated (no false-gate source for the Praetor B). n also conflicts, both recorded (decision 2026-11-19): LPU version in data/lpu_snapshot.json (fetched 2026-11-10) is "10 levers"; the v2.3-era LPU extract archive/v2.3-research/lpu_index_926.json is "11 lever".',
+     L+'; archive/v2.3-research/lpu_index_926.json'),
+ '4223eb26': lambda L: U('n (open-ended: ALPHA, 12 to a maximum of 20 pins, 4 directions). Anti-picking pins stay unranked.',
+     'https://www.kk-alpha.com/lock/mechanical/fblock.html'),
+ '17d41d80': lambda L: U('n (open-ended: Vachette AXI\'TEC, up to 29 pins on 5 rows). Pin shape is not stated.',
+     'https://www.assaabloy.com/fr/fr/documents/export/produits-aux-standards-europeens/cylinders.pdf'),
+}
+OV.update(RED)
+
+def append_product_splits(rows):
+    """Disklock Novel, then MIWA 83EC, then the S&G 4440 specimen. Each suffix stays traceable to the LPU id."""
+    rows=append_disklock_novel(rows)
+    out=[]
+    for r in rows:
+        if r['lpu_id']=='2ff8a738':
+            out.append(r)
+            out.append(dict(lpu_id='2ff8a738-specimen', belt=r['belt'], lock='S&G 4440 (5 + 6 lever specimen)',
+                rows='', mastered='', adjustments='', blocker='n', bits='', LDS='', LDS_low='', LDS_high='',
+                status='UNSCORED', missing_input=SG_SPECIMEN_MISSING,
+                sources=SG4440_VIDEO, lpu_only='no', provisional='no'))
+            continue
+        if r['lpu_id']!='9094ca58':
+            out.append(r); continue
+        e6=dict(r); e6['lock']='MIWA E6'
+        out.append(e6)
+        out.append(dict(lpu_id='9094ca58-83ec', belt=r['belt'], lock='MIWA 83EC',
+            rows='', mastered='', adjustments='', blocker='n', bits='', LDS='', LDS_low='', LDS_high='',
+            status='UNSCORED',
+            missing_input='magnet tumbler count not stated. Catalogue: 83EC key has 4 dimples. A locksmith reads the dimples as pin count. E6 is 9094ca58.',
+            sources=MIWA_EC, lpu_only='no', provisional='no'))
+    return out
 
 def append_disklock_novel(rows):
     """Split LPU 1a7a23d4. Pro keeps the teardown score. Novel is its own row."""
@@ -637,7 +695,7 @@ def main():
     br=[x for x in d if x['belt'].startswith('Black') or x['belt']=='Red']
     ot=[x for x in d if x['belt'] in ORDER and x not in br]
     for E in (br,ot): E.sort(key=lambda x:(ORDER[x['belt']],name(x).lower()))
-    A=append_disklock_novel(build(br)); B=build(ot)
+    A=append_product_splits(build(br)); B=build(ot)
     os.makedirs(a.out,exist_ok=True)
     write(os.path.join(a.out,'olrs_scores.csv'),A); write(os.path.join(a.out,'olrs_scores_other_belts.csv'),B)
     lines,top=summary(A,B,br)

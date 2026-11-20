@@ -4,6 +4,41 @@ All score changes are listed as old → new. Summary lines use the same rules ea
 
 From 3.0.0 onward the version numbers are semantic versions. A rule change is a minor version. A data correction is a patch. The v1, v2, and v3 headings below are the pre-semver series.
 
+## 3.2.3: 2026-11-19, serrated side pins are not sliders
+
+Decisions by Connor. Data only, no rule change, so the patch version moves 3.2.2 → 3.2.3.
+
+- Bramah (`c640fe2c`) stays UNSCORED. The shallow notch is not a false gate.
+- S&G 4440 specimen (`2ff8a738-specimen`) stays UNSCORED. The series "False gates" tag is not applied to it.
+- Serrated side pins are not a slider rank. Every Twin 6000 row that scored them that way is UNSCORED. The missing input is the slider gate shape.
+
+| LPU id | Belt | Old | New |
+|---|---|---:|---|
+| 55053299 | Black 1 | 40 | UNSCORED |
+| 104776ef | Black 2 | 40 | UNSCORED |
+
+No other belt has a Twin 6000 row scored that way. Red `6033c67a` and Black `f777a3f2` were already UNSCORED (sidebar has no position count). Top 15 stays 903. Threshold 760 stays reached.
+
+## 3.2.2: 2026-11-19, Red-belt decisions
+
+Decisions by Connor. Data only, no rule change, so the patch version moves 3.2.1 → 3.2.2. No LDS moved. Top 15 stays 903.
+
+- Bramah (`c640fe2c`) recoded from pump to 7 sliders. Source: Matt Blaze, "Bramah Locks" (2003), https://www.mattblaze.org/photos/misc/bramah/ ("The current design uses seven sliders"). Still UNSCORED: Blaze says a false notch is "usually also present", and "usually" is not a stated shape.
+- S&G 4440 split. `2ff8a738` is the series, UNSCORED (no series count). `2ff8a738-specimen` is the one picked lock: 5 serrated guard levers + 6 serrated renter levers. UNSCORED: no false gate is stated for the specimen, and serrated is not a lever rank.
+- Mauer Praetor B (`169b80e3`): both counts recorded (snapshot "10 levers"; v2.3-era LPU extract "11 lever"). Still UNSCORED.
+- Picard Vigie / Héraclès Périclès (`9c5f4539`): both counts recorded (LPU "7 pins"; dealer "pompe 6 ailettes"). Still UNSCORED.
+- Recorded, no data change: Kromer Novum stays UNSCORED (control lever not an R17 blocker). Fichet 450 2–3 mastered stays levers. Hori Trident spool version stays UNSCORED.
+- Red is 76 rows: 8 SCORED, 1 SCORED_RANGE, 67 UNSCORED.
+
+## 3.2.1: 2026-11-19, Red-belt data
+
+No rule change.
+
+- MIWA LS7 (`814c5368`) UNSCORED → 28 provisional. Catalogue: 7 tumblers and a false-gate groove. `lpu_only` no.
+- ASSA 600 (`29ab2852`) stays 21. `lpu_only` yes → no. A gut states six chambers, gin drivers, and matched countermilling.
+- MIWA E6 / 83EC split. `9094ca58` is E6. `9094ca58-83ec` is 83EC. Both stay UNSCORED. The catalogue gives 6 and 4 key dimples. The magnet count is not stated.
+- Top 15 stays 903.
+
 ## 3.2.0: 2026-11-19, rotating finger pins
 
 Approved by Connor. A rule change, so the minor version moves 3.1.0 → 3.2.0.

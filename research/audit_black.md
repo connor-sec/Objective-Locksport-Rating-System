@@ -8,10 +8,10 @@ Reproduction: `python3 src/olrs.py --verify` checks every lock in the ledger, in
 
 | | Before this pass | After |
 |---|---:|---:|
-| SCORED | 17 | 19 |
+| SCORED | 17 | 17 |
 | SCORED_RANGE | 5 | 5 |
-| UNSCORED | 79 | 78 |
-| lpu_only on a scored or ranged row | 21 | 20 |
+| UNSCORED | 79 | 80 |
+| lpu_only on a scored or ranged row | 21 | 18 |
 | Newly scored in the first pass | — | 0 |
 | Score that moved in the first pass | — | none |
 | Top 15 / threshold 760, first pass | 862, reached | unchanged |
@@ -24,13 +24,13 @@ Second pass, same branch. Each of the 37 locks whose blocker was `n (part count 
 
 | | Before this search | After |
 |---|---:|---:|
-| SCORED (all Black) | 17 | 19 |
+| SCORED (all Black) | 17 | 17 |
 | SCORED_RANGE (all Black) | 5 | 5 |
-| UNSCORED (all Black) | 79 | 78 |
+| UNSCORED (all Black) | 79 | 80 |
 | of these 37, now SCORED | 0 | 2 |
 | of these 37, now SCORED_RANGE | 0 | 0 |
 | of these 37, still UNSCORED | 37 | 35 |
-| lpu_only on a scored or ranged Black row | 20 | 20 |
+| lpu_only on a scored or ranged Black row | 20 | 18 |
 | Top 15 / threshold 760 | 862, reached | 903, reached |
 
 Two scores are new. MIWA LB (`a2bd7f1e`) is 51. MIWA WR (`ccdbffbf`) is 78, provisional, because the catalogue says the tumblers are sprung. Both use the manufacturer count and a false-gate groove, so `lpu_only` is no. No earlier Black score moved. The top 15 goes from 862 to 903. WR (78) and LB (51) enter. Abloy Disklock (46) and DOM Diamant (42) leave the cut. Their scores did not change. The threshold of 760 was already reached.
@@ -84,7 +84,7 @@ Two scores are new. MIWA LB (`a2bd7f1e`) is 51. MIWA WR (`ccdbffbf`) is 78, prov
 | `c1026783` | Black 1 | ALPHA Frost | UNSCORED | no | No change. Missing: n (open-ended, and the bounds conflict: locksmith pages "up to 19 pins"; ALPHA page for the Forst cylinder "up to 22 pins"). Anti-picking pins are not a rank. |
 | `f133510b` | Black 1 | ASSA 700 | UNSCORED | no | No change. Missing: n (LPU gives a range: gin/tree pins and matching countermilling in ≥ 4 chambers, ≥ 2 tree pins) |
 | `f777a3f2` | Black 1 | ASSA Twin 6000 | UNSCORED | no | No change. Missing: mechanism has no position count in table: Sidebar |
-| `55053299` | Black 1 | ASSA Twin Exclusive / ASSA Twin 6000 | 40 | yes | No change. SCORED. Inputs already cited; no further non-LPU source cleared the flag. |
+| `55053299` | Black 1 | ASSA Twin Exclusive / ASSA Twin 6000 | UNSCORED | no | 40 -> UNSCORED (3.2.3). Lockwiki side pins are serrated. Serrations are not a slider rank. Missing: slider gate shape. |
 | `f7ad4c89` | Black 1 | ASSA Twin Exclusive 5700 (Baltic) | UNSCORED | no | No change. Missing: per-row part counts / row relationship for multi-mechanism lock (Pin-tumbler+Sidepins) |
 | `3f73d2ce` | Black 1 | ASSA Twin Maximum / ASSA Twin Pro / ASSA Twin v10 / ASSA Twin 2 / ASSA Twin Global | UNSCORED | no | No change. Missing: per-row part counts / row relationship for multi-mechanism lock (Pin-tumbler+Sidepins) |
 | `e3058619` | Black 1 | Australian Lock Co. BiLock | 54–58 | yes | No change. SCORED_RANGE provisional. Inputs already cited; no further non-LPU source cleared the flag. |
@@ -131,7 +131,7 @@ Two scores are new. MIWA LB (`a2bd7f1e`) is 51. MIWA WR (`ccdbffbf`) is 78, prov
 | `12ff8c25` | Black 2 | Abloy Easy | UNSCORED | no | No change. Missing: n: only code-disc count published (10); total incl. rear zero discs not stated |
 | `fc627b17` | Black 2 | Abloy Exec | 38–46 | yes | No change. SCORED_RANGE. Inputs already cited; no further non-LPU source cleared the flag. |
 | `cad3eff0` | Black 2 | Abloy Sento | UNSCORED | no | No change. Missing: n: only code-disc count published (9); total incl. rear zero discs (1 or 2) not stated |
-| `104776ef` | Black 2 | ASSA Twin 6000 | 40 | yes | No change. SCORED. Inputs already cited; no further non-LPU source cleared the flag. |
+| `104776ef` | Black 2 | ASSA Twin 6000 | UNSCORED | no | 40 -> UNSCORED (3.2.3). Same Lockwiki serrations as the barrel Twin 6000. Missing: slider gate shape. |
 | `7168d463` | Black 2 | ASSA Twin Combi / ASSA Triton / ASSA Neptun 4900 / TrioVing Twin Control | UNSCORED | no | No change. Missing: shape of slider row not stated (R27). Lockwiki: 6 pin-tumblers, spool drivers and counter-milling, and 5 rotating finger pins. The finger pins are serrated, not false-gated. Serrations are not a slider rank. |
 | `fb51b475` | Black 2 | ASSA Twin Combi / Ruko Garant | UNSCORED | no | No change. Missing: n (pin count and finger-pin count not stated). R27 would rank the rotating finger pins as sliders. The version only says gin drivers. The Twin Combi 6+5 figure is the spool Combi, not this gin row. |
 | `c8694f3a` | Black 2 | ASSA Twin v10 | 55 | yes | No change. SCORED. Inputs already cited; no further non-LPU source cleared the flag. |
@@ -184,7 +184,7 @@ Two scores are new. MIWA LB (`a2bd7f1e`) is 51. MIWA WR (`ccdbffbf`) is 78, prov
 
 ## Rule check on the scored Black rows
 
-Blocked rows (Mersey 10, Mersey 14, Protec, Protec2, Disklock Pro, Chubb Definitive, 30C) each cite a tag or a teardown for the ×4, not a brand inference. Multi-row scores (Twin 6000, Twin v10, Fichet, BiLock, 3KS, Dual, MIWA WR) are multiplied, which is what the scorer does. MIWA LB is one row of 13: the catalogue gives 13 tumblers and two locking bars, not two tumbler rows. Ranges (Protec, Exec, Sentry, BiLock mastered, Dual 1–4) use both stated ends and publish the lower LDS. Provisional is only on the sprung-slider rows, which now includes WR. No scored Black lock was merged as two rows.
+Blocked rows (Mersey 10, Mersey 14, Protec, Protec2, Disklock Pro, Chubb Definitive, 30C) each cite a tag or a teardown for the ×4, not a brand inference. Multi-row scores (Twin v10, Fichet, BiLock, 3KS, Dual, MIWA WR) are multiplied, which is what the scorer does. Twin 6000 is UNSCORED as of 3.2.3: serrated side pins are not a slider rank. MIWA LB is one row of 13: the catalogue gives 13 tumblers and two locking bars, not two tumbler rows. Ranges (Protec, Exec, Sentry, BiLock mastered, Dual 1–4) use both stated ends and publish the lower LDS. Provisional is only on the sprung-slider rows, which now includes WR. No scored Black lock was merged as two rows.
 
 ## Still UNSCORED, by the missing input
 
@@ -194,6 +194,7 @@ Blocked rows (Mersey 10, Mersey 14, Protec, Protec2, Disklock Pro, Chubb Definit
 | n (part count not stated) | 15 |
 | per-row counts or row relationship | 10 |
 | pin shape not stated | 7 |
+| shape of slider row not stated | 2 |
 | shape of pump row not stated (n=6 round tumblers; TOOOL F3D) | 2 |
 | shape of slider row not stated (R27) | 2 |
 | n (open-ended, and the bounds conflict: locksmith pages "up to 19 pins"; ALPHA p | 1 |
@@ -233,4 +234,5 @@ Applied. The Black unscored count above includes `1a7a23d4-novel`, which is not 
 8. **BiLock Exclusive. Kept UNSCORED.** Lockwiki says 12 sliders. The manufacturer adds a 14th and a 15th element and does not say they are sliders in the two rows.
 9. **WEST 941. Kept UNSCORED.** The product page says 32 pins. The news page says up to 32. Anti-picking pins are not a rank.
 10. **Opnus Memolis. Kept UNSCORED.** Lockwiki states 14 levers. The article text does not say false gates. A file name was not used as a rank.
+11. **ASSA Twin 6000 serrated side pins. 3.2.3.** Serrations are not a slider rank. `55053299` (Black 1) and `104776ef` (Black 2) go from 40 to UNSCORED. The missing input is the slider gate shape.
 

@@ -26,6 +26,8 @@ FOUND = {
     '7d5c53c4': 'dormakaba: up to 16 tumbler pairs, 3 rows. No driver shape. LPU "fully pinned" does not add a rank.',
     '00cf7717': 'Sargent Keso F1 catalogue: 12 pins, 3 rows, no splits. Pin shape is not stated.',
     '5a4310d5': 'Blaze teardown already states n=8, the false gate, and the lever-freeze. lpu_only cleared. Score stays 52.',
+    '55053299': '40 -> UNSCORED (3.2.3). Lockwiki side pins are serrated. Serrations are not a slider rank. Missing: slider gate shape.',
+    '104776ef': '40 -> UNSCORED (3.2.3). Same Lockwiki serrations as the barrel Twin 6000. Missing: slider gate shape.',
 }
 
 
@@ -148,6 +150,8 @@ def build_report():
         note = FOUND.get(e['id'])
         if e['id'] == '5a4310d5':
             change = 'lpu_only yes → no. ' + note
+        elif e['id'] in ('55053299', '104776ef'):
+            change = note
         elif note:
             change = 'Still ' + row['status'] + '. ' + note
         elif e['id'] == '1a7a23d4':
@@ -165,7 +169,7 @@ def build_report():
     a('')
     a('## Rule check on the scored Black rows')
     a('')
-    a('Blocked rows (Mersey 10, Mersey 14, Protec, Protec2, Disklock Pro, Chubb Definitive, 30C) each cite a tag or a teardown for the ×4, not a brand inference. Multi-row scores (Twin 6000, Twin v10, Fichet, BiLock, 3KS, Dual, MIWA WR) are multiplied, which is what the scorer does. MIWA LB is one row of 13: the catalogue gives 13 tumblers and two locking bars, not two tumbler rows. Ranges (Protec, Exec, Sentry, BiLock mastered, Dual 1–4) use both stated ends and publish the lower LDS. Provisional is only on the sprung-slider rows, which now includes WR. No scored Black lock was merged as two rows.')
+    a('Blocked rows (Mersey 10, Mersey 14, Protec, Protec2, Disklock Pro, Chubb Definitive, 30C) each cite a tag or a teardown for the ×4, not a brand inference. Multi-row scores (Twin v10, Fichet, BiLock, 3KS, Dual, MIWA WR) are multiplied, which is what the scorer does. Twin 6000 is UNSCORED as of 3.2.3: serrated side pins are not a slider rank. MIWA LB is one row of 13: the catalogue gives 13 tumblers and two locking bars, not two tumbler rows. Ranges (Protec, Exec, Sentry, BiLock mastered, Dual 1–4) use both stated ends and publish the lower LDS. Provisional is only on the sprung-slider rows, which now includes WR. No scored Black lock was merged as two rows.')
     a('')
     a('## Still UNSCORED, by the missing input')
     a('')
@@ -205,6 +209,7 @@ def build_report():
     a('8. **BiLock Exclusive. Kept UNSCORED.** Lockwiki says 12 sliders. The manufacturer adds a 14th and a 15th element and does not say they are sliders in the two rows.')
     a('9. **WEST 941. Kept UNSCORED.** The product page says 32 pins. The news page says up to 32. Anti-picking pins are not a rank.')
     a('10. **Opnus Memolis. Kept UNSCORED.** Lockwiki states 14 levers. The article text does not say false gates. A file name was not used as a rank.')
+    a('11. **ASSA Twin 6000 serrated side pins. 3.2.3.** Serrations are not a slider rank. `55053299` (Black 1) and `104776ef` (Black 2) go from 40 to UNSCORED. The missing input is the slider gate shape.')
     a('')
     return '\n'.join(lines) + '\n'
 

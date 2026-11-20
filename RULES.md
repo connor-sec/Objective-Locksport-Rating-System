@@ -69,7 +69,7 @@ Adjustments change the rank (or, for R18, the kind and s) before R8 runs. In `da
 
 **R15. Three or more dimple rows.** A dimple lock needs a stated row count. If that count is 3 or more, rank increases by 1 (the restricted-keyway adjustment), then capped at 7. The v2.3 broader keyway rule ("more than one wall", plus tool and exit-cut tests) was not adopted. See CHANGELOG v2.
 
-**R16. A sourced input replaces a check value.** The eight reference checks are formula tests. If a published source disagrees with a check example, the score uses the source and the check is re-based. Checks are not kept by fiat. The v3 re-bases are ASSA Twin 6000 (serrated side pins, check 55 → 40) and Fichet 450 (2 × 5 wafers, no fence blocker, check 52 → 57).
+**R16. A sourced input replaces a check value.** The eight reference checks are formula tests. If a published source disagrees with a check example, the score uses the source and the check is re-based. Checks are not kept by fiat. The v3 re-base of Fichet 450 (2 × 5 wafers, no fence blocker, check 52 → 57) still stands. The v3 re-base of ASSA Twin 6000 (serrated side pins scored as rank-2 sliders, check 55 → 40) was withdrawn in 3.2.3: serrations are not a slider rank, so those rows are UNSCORED. The arithmetic of 6 pin rank 5 × 5 slider rank 2 is still 40. It is a formula check only, not the lock's score.
 
 **R17. Detector or lever-freeze.** A documented detector or lever-freeze is an R10 blocker (×4), and only for the lock a patent or a teardown documents. It is never inferred from the brand. Applied in v3:
 
