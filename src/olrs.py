@@ -524,7 +524,7 @@ RED = {
      L),
 }
 OV.update(RED)
-# Blue audit (2026-11-20). Counts below are recorded. None of them is scored.
+# Blue audit (2026-11-19). Counts below are recorded. None of them is scored.
 BRAVUS='https://www.profilzylinder-shop.de/assets/downloads/abus-bravus.pdf'
 LOCKWOOD_334='https://www.lockwiki.com/index.php/Lockwood_334_series'
 BRAVUS_1000_MISSING=('shape not in rank table: trap element. ABUS catalogue, Bravus.1000: "6 spring-loaded locking elements." '

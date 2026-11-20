@@ -12,7 +12,7 @@ Decisions by Connor. No rule change. The patch version moves 3.2.6 → 3.2.7. To
 - Decisions 1–9 are accepted as recommended. No other score moved. The mixed-pin-row rule is deferred. Lockwood 334 stays UNSCORED.
 - Blue is 11 SCORED, 0 SCORED_RANGE, 133 UNSCORED.
 
-## 3.2.6: 2026-11-20, Blue-belt data
+## 3.2.6: 2026-11-19, Blue-belt data
 
 No rule change. No score moved. The patch version moves 3.2.5 → 3.2.6. Top 15 stays 903.
 
