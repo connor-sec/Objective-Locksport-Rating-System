@@ -4,6 +4,26 @@ All score changes are listed as old → new. Summary lines use the same rules ea
 
 From 3.0.0 onward the version numbers are semantic versions. A rule change is a minor version. A data correction is a patch. The v1, v2, and v3 headings below are the pre-semver series.
 
+## 3.3.6: 2026-11-19, White Master locks scored
+
+Decision by Connor. No rule change. The patch version moves 3.3.5 → 3.3.6. Top 15 stays 903. No earlier LDS moved.
+
+Connor: "Score all those master locks." The ruling is only these seven White rows. The LockEpedia sentence is not extended further.
+
+- Master Lock #1 (`5a91e6a5`), #2 (`38289b36`), #3 (`562e964e`), #4 (`dff62f52`), #6 (`f10deed6`), and #8 (`79adf554`) UNSCORED → 2. Each page: "Non-rekeyable, 4-pin W1 cylinder helps prevent picking." Shape: LockEpedia, "This lock uses the W1 cylinder, which contains 4 standard pins," applied by Connor. No mastered count, so n=4. `lpu_only` no.
+- Master Lock #7 (`4bbeeb48`) UNSCORED → 2. Its page: "Non-rekeyable, 4-pin W7 cylinder helps prevent picking." The #7 uses the W7, not the W1. Connor still applies the same standard-pin sentence, and only to this row. No mastered count. `lpu_only` no.
+- White is 8 SCORED, 0 SCORED_RANGE, 10 UNSCORED.
+
+## 3.3.5: 2026-11-19, White-belt data
+
+No rule change. No LDS moved. The patch version moves 3.3.4 → 3.3.5. Top 15 stays 903.
+
+- White stays 1 SCORED, 0 SCORED_RANGE, 17 UNSCORED. Master Lock #5 (`c800618f`) stays 2.
+- Master Lock #1, #2, #3, #4, #6, and #8 stay UNSCORED. Each product page says "Non-rekeyable, 4-pin W1 cylinder helps prevent picking." That is not a pin shape. LockEpedia's "4 standard pins" sentence stays on the No. 5 and is not copied.
+- Master Lock #3 (`562e964e`): Lockwiki archive `20241111173841` loads and says "# of Components 4." It does not say standard.
+- Master Lock #7 (`4bbeeb48`) stays UNSCORED. The page says "Non-rekeyable, 4-pin W7 cylinder helps prevent picking." The W7 is not the W1.
+- ALPHA 1000 10mm (`9423b4a4`) stays UNSCORED. The version says "10mm (2pins)." Standard is not stated. The 15–35mm row stays open because it says "up to."
+
 ## 3.3.4: 2026-11-19, Yellow decisions recorded
 
 Decisions by Connor. No rule change. No LDS moved. The patch version moves 3.3.3 → 3.3.4. Top 15 stays 903.
