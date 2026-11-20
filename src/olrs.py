@@ -235,7 +235,8 @@ _BOUND_M=re.compile(r'(\d+)\s*(?:-|–|to)\s*(\d+)\s*mastered', re.I)
 NOT_LPU_ONLY={'c800618f','c7d2eca1','2ae1e0b8','8ad36e8a','fb5a9eb7','85d93eb1','ef4e0295','f7452b9f',
  '5a4310d5',  # 30C: n, false gate, and lever-freeze are all in the Blaze teardown
  'a2bd7f1e','ccdbffbf',  # MIWA LB and WR: count and false-gate groove are in the MIWA catalogues
- '29ab2852','814c5368'}  # ASSA 600 gut; MIWA LS7 catalogue
+ '29ab2852','814c5368',  # ASSA 600 gut; MIWA LS7 catalogue
+ '1459e2c6','594b1a1c'}  # Desmo 8: Lockwiki; Gerda HSS: picker write-up
 PROVISIONAL_IDS={'533c7408','1e197456','ccdbffbf'}  # WR tumblers are sprung (catalogue: tumbler springs)
 def _sprung(x):
     t=(' '.join([x.get('version') or '']+list(x.get('features') or [])+[x.get('notes') or ''])).lower().replace('unsprung slider','')
@@ -504,6 +505,22 @@ RED = {
      'https://www.kk-alpha.com/lock/mechanical/fblock.html'),
  '17d41d80': lambda L: U('n (open-ended: Vachette AXI\'TEC, up to 29 pins on 5 rows). Pin shape is not stated.',
      'https://www.assaabloy.com/fr/fr/documents/export/produits-aux-standards-europeens/cylinders.pdf'),
+ '1459e2c6': lambda L: S([(4,'slider',6),(4,'slider',6)],'4 slider false gate x 4 slider false gate','0','none',False,
+     'https://www.lockwiki.com/index.php/ASSA_Desmo (8 free-floating sliders, two groups of 4, each group its own sidebar, true and false gates); https://assamow.com/desmow-rev-1.4.pdf'),
+ '594b1a1c': lambda L: S([(9,'disc',6)],'9 disc false gate','0 (none stated)','disc floor 6',False,
+     'https://www.reddit.com/r/lockpicking/comments/c4ikmo/gerda_hss_disc_detainer_lock_picked_with_the/ (picker: "9 discs with false gates")'),
+ '93c49314': lambda L: U('shape of slider row not stated. LPU version: 10 sliders, no mastered pins. The 8-slider Desmo false gates are not copied onto the RCX (decision 2026-11-19).',
+     L),
+ 'b8350900': lambda L: U('n (part count not stated). False gates are tagged. No source states an exact disc count for the non-butterfly Plus. "Typically 10" and "I believe eight" are not accepted (decision 2026-11-19).',
+     L),
+ 'c9d6d06d': lambda L: U('n (part count not stated). No source states an exact X-Plus disc count. "I believe it has eight discs" is not accepted (decision 2026-11-19).',
+     L),
+ '8625f848': lambda L: U('shape of lever row not stated. Counts conflict, both recorded, neither picked (decision 2026-11-19): data/lpu_snapshot.json version is "7 lever"; Safe Ventures lists a pick for the "3007 8 & 11 Lever". No false-gate source.',
+     L+'; https://public.safeventures.com/tools/125_lowe-&-fletcher-3007-8-&-11-lever-pin-&-pipe-pick/'),
+ 'b9b7ba7c': lambda L: U('shape of lever row not stated. n conflicts, both recorded (decision 2026-11-19): data/lpu_snapshot.json version is "7 lever"; Niche Locks lists the A71111 President as "8 Lever". No false-gate source. The additional control lever is not an R17 blocker.',
+     L+'; https://www.nichelocks.com/Security-Products/Locking-Product/Miscellaneous/Safe-Lock/Mauer-A71111-Mauer-President-Safe-Lock-ZP-8-Lever-120mm-Keys'),
+ '58cbc037': lambda L: U('mastered count is a range (with False gates, 4-6 mastered levers). Kept as levers (decision 2026-11-19). The wafer recode of the 0- and 1-mastered rows is not copied.',
+     L),
 }
 OV.update(RED)
 
