@@ -29,7 +29,7 @@ FOUND = {
     'a2a10bc7': 'UNSCORED. Dealers confirm 5 levers. No false-gate source. Invincible false notching is not copied.',
     'c8c0ee06': 'UNSCORED. A written description of a Kryptonite Evolution says five discs. That model is not this row.',
     '69d4ef86': 'UNSCORED. An M3 BiLevel cutaway says 6 pins, rotation, and a sidebar. Rotating pins are not a rank. Not copied here.',
-    '74c225d1': 'UNSCORED. The catalog\'s 7-pin "PRO" line is the PL410-PRO, grouped with the 90A-PRO. Not copied onto PL410.',
+    '74c225d1': 'UNSCORED -> 14. Connor (2026-11-19) identifies this row as the PL410-PRO. 7 spool pins, same source and rank as the 90A-PRO. Not provisional. lpu_only no.',
     'ab9df828': 'UNSCORED. A written description of a Magmaus SDL50 says 10 discs. Not copied onto Kawaha or this combined row.',
     '9d337b72': 'UNSCORED. Version is 6 lever. No false-gate source for the 2m22.',
     '85d93eb1': 'No change. 13, lpu_only no. 5 pin, worst stated driver is the T-pin.',
@@ -100,11 +100,11 @@ def build_report():
     a(f"| SCORED_RANGE | 0 | {counts['SCORED_RANGE']} |")
     a(f"| UNSCORED | 134 | {counts['UNSCORED']} |")
     a(f"| lpu_only on a scored or ranged row | 8 | {lpu_yes} |")
-    a('| Newly scored | — | none |')
+    a('| Newly scored | — | 1 |')
     a('| Score that moved | — | none |')
     a('| Top 15 / threshold 760 | 903, reached | unchanged |')
     a('')
-    a('The top 15 is the Black and Red exact scores only. No Blue score entered it, and no LDS on any belt moved. Three extra UNSCORED rows are not in the 144: `ea0efaca-2000` (Bravus.2000), `ea0efaca-3000` (Bravus.3000), and `331c9d36-334` (Lockwood 334 series).')
+    a('The top 15 is the Black and Red exact scores only. PACLOCK PL410 (`74c225d1`) goes UNSCORED → 14. No earlier LDS moved, and 14 does not enter the top 15. Three extra UNSCORED rows are not in the 144: `ea0efaca-2000` (Bravus.2000), `ea0efaca-3000` (Bravus.3000), and `331c9d36-334` (Lockwood 334 series).')
     a('')
     a('## Per lock')
     a('')
@@ -127,20 +127,28 @@ def build_report():
     a('')
     a('`331c9d36-334` records the Lockwood 334 series. Lockwiki says 5 pins, repinnable to 6, shallow spools except one standard pin. A picker write-up of one 334B45 says five spool drivers and no standard driver. Neither shape is picked. The other models on `331c9d36` do not get the 5.')
     a('')
+    a('## Decisions made (2026-11-19, Connor)')
+    a('')
+    a('Applied in 3.2.7. Items 1–9 accept the audit recommendations. Item 10 overrides the recommendation and scores the PL410.')
+    a('')
+    a('1. **Lockwood 334 stays UNSCORED.** `331c9d36-334` keeps both accounts: Lockwiki (shallow spools except one standard pin) and a picker write-up (five spool drivers). Neither is picked. The 5 is not copied onto `331c9d36`.')
+    a('2. **Yale 500\'s 5 is not copied onto Yale B.** `779e7dcb` stays UNSCORED. Anti-picking pins stay unranked.')
+    a('3. **EVVA EPS. No count picked.** 5 or 6, Lockwiki\'s six, and the EPS-5 page\'s 5 all stay on the row. `18f3c21f` stays UNSCORED.')
+    a('4. **Fontaine. Conflict recorded.** "5 ou 7 paillettes" and "7 barrettes" stay on `7786832f`. No count is picked. It stays UNSCORED.')
+    a('5. **No invented Sidebar s.** BKS Detect 3, Medeco Biaxial, Medeco Original Camlock, and Yale 2100 stay UNSCORED.')
+    a('6. **Overmilling is not a rank.** Gege pExtra (`aa7fc00e`) stays the 5-pin version and stays UNSCORED. The brochure\'s 6- and 7-pin cylinders are not this row.')
+    a('7. **Integrator cuts are not pin-in-pin.** `6e0bfdd2` stays UNSCORED. The shape is not ranked and the dimple row count is not stated.')
+    a('8. **Kryptonite and Magmaus counts are not copied.** The Evolution write-up (five discs) and the Magmaus SDL50 write-up (10 discs) are not applied to `c8c0ee06` or `ab9df828`.')
+    a('9. **"Solid" and "variable shape" are not ranks.** N-tra (`2c9d12fc`) and CISA C3000 (`f9aceec0`) stay UNSCORED. "Up to 8" stays open.')
+    a('10. **PACLOCK PL410 is the PL410-PRO.** `74c225d1` is scored as 7 spool pins, the same source and rank as the 90A-PRO (`fb5a9eb7`). LDS 14. Not provisional. `lpu_only` no. The PACLOCK catalog lists both as 7-pin "PRO" technology.')
+    a('')
+    a('## Deferred')
+    a('')
+    a('The mixed-pin-row rule is left for later. `331c9d36-334` stays UNSCORED until a rule says which rank a row uses when one source says spools except one standard pin and another says five spools.')
+    a('')
     a('## Decisions needed')
     a('')
-    a('Not applied. A recommendation follows each one.')
-    a('')
-    a('1. **Mixed pin ranks.** Lockwiki says the 334 series is shallow spools except one standard pin. A picker write-up says five spools and no standard driver. Recommendation: keep `331c9d36-334` UNSCORED until one account is adopted and a rule says which rank a mixed row uses.')
-    a('2. **Yale 500 and Yale B.** The 500 series states 5 pins and anti-pick. Anti-pick is already unranked. Yale B is not identified as that cylinder. Recommendation: do not copy the 5 onto `779e7dcb`.')
-    a('3. **EVVA EPS count.** A description says 5 or 6, Lockwiki says six, and an EPS-5 page says 5. Mushroom pins and the trap element are not a rank. Recommendation: do not pick a count.')
-    a('4. **Fontaine pump count.** One page says 5 or 7 paillettes and also 7 control bars. No false gate is stated. Recommendation: keep the conflict and do not score.')
-    a('5. **Sidebar has no position count.** BKS Detect 3, Medeco Biaxial, Medeco Original Camlock, and Yale 2100 are tagged Sidebar. Recommendation: do not invent an s for Sidebar.')
-    a('6. **Overmilling and "special tumbler pins."** Gege pExtra (`aa7fc00e`) is the 5-pin version. Overmilling is not countermilling in the rank table. Recommendation: do not add that rank, and do not score the brochure\'s 6- and 7-pin cylinders as this row.')
-    a('7. **Integrator cuts.** The manual says 7 chambers and a special plug pin, and the key has internal and external cuts. Recommendation: do not treat that as pin-in-pin, and do not score without a ranked shape and a dimple row count.')
-    a('8. **Kryptonite Disk Detainer and Magmaus / Kawaha.** A written description of an Evolution says five discs. A written description of a Magmaus SDL50 says 10 discs. Recommendation: do not copy either count onto the combined row.')
-    a('9. **"Solid" and "variable shape."** N-tra says solid pin tumblers. CISA C3000 says variable-shape drivers. Recommendation: neither phrase is a rank. N-tra\'s "up to 8" radial pins stay open.')
-    a('10. **PACLOCK PL410 and PL410-PRO.** The catalog\'s 7-pin line is the PL410-PRO, listed with the 90A-PRO. Recommendation: do not copy the 7, or the 90A spool rank, onto `74c225d1`.')
+    a('None.')
     a('')
     return '\n'.join(lines) + '\n'
 

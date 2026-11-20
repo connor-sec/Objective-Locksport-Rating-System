@@ -236,7 +236,8 @@ NOT_LPU_ONLY={'c800618f','c7d2eca1','2ae1e0b8','8ad36e8a','fb5a9eb7','85d93eb1',
  '5a4310d5',  # 30C: n, false gate, and lever-freeze are all in the Blaze teardown
  'a2bd7f1e','ccdbffbf',  # MIWA LB and WR: count and false-gate groove are in the MIWA catalogues
  '29ab2852','814c5368',  # ASSA 600 gut; MIWA LS7 catalogue
- '1459e2c6','594b1a1c'}  # Desmo 8: Lockwiki; Gerda HSS: picker write-up
+ '1459e2c6','594b1a1c',  # Desmo 8: Lockwiki; Gerda HSS: picker write-up
+ '74c225d1'}  # PL410 identified as PL410-PRO; same 7 spool source as 90A-PRO
 PROVISIONAL_IDS={'533c7408','1e197456','ccdbffbf'}  # WR tumblers are sprung (catalogue: tumbler springs)
 def _sprung(x):
     t=(' '.join([x.get('version') or '']+list(x.get('features') or [])+[x.get('notes') or ''])).lower().replace('unsprung slider','')
@@ -567,8 +568,9 @@ BLUE = {
      'https://www.reddit.com/r/lockpicking/comments/177hdvo/kryptonite_evolution_disc_detainer_picked/'),
  '69d4ef86': lambda L: U('n (part count not stated) for this row. A factory cutaway of the M3 BiLevel says both cylinders are 6 pin, with pin rotation and a sidebar, and the M3 adds a slider. Rotating pins are not a rank. That cutaway is not copied onto this row.',
      'http://mitchcapper.com/cutaways/factory/9-medeco-m3-and-m3-bilevel/'),
- '74c225d1': lambda L: U('n (part count not stated) for PACLOCK PL410. The PACLOCK catalog describes the PL410-PRO, with the 90A-PRO, as 7-pin "PRO" technology. This row is not named PL410-PRO, and the pin shape is not stated. The 90A Pro spool rank is not copied.',
-     'https://paclock.com/wp-content/uploads/PACLOCK-Catalog.pdf'),
+ '74c225d1': lambda L: S([(7,'pin',3)],'7 pin spool','0 (none stated)','none',False,
+     L+'; 7 pin spool: '+CAT+' ("PACLOCK 90A-PRO"); Connor 2026-11-19 identifies this PL410 row as the PL410-PRO. PACLOCK catalog: https://paclock.com/wp-content/uploads/PACLOCK-Catalog.pdf (PL410-PRO and 90A-PRO, 7-Pin "PRO" technology)',
+     'Connor 2026-11-19: the PL410 row is the PL410-PRO. Scored as 7 spool pins, same source and rank as 90A-PRO (fb5a9eb7).'),
  'ab9df828': lambda L: U('n (part count not stated) for this combined row. A written description of a Magmaus SDL50 says "10 discs." Kawaha is not given that count. The SDL50 count is not copied here.',
      'https://www.reddit.com/r/lockpicking/comments/1mq0j66/magmaus_sdl50_disc_detainer_picked/'),
 }
