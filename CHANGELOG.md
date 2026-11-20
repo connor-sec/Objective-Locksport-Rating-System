@@ -4,6 +4,17 @@ All score changes are listed as old → new. Summary lines use the same rules ea
 
 From 3.0.0 onward the version numbers are semantic versions. A rule change is a minor version. A data correction is a patch. The v1, v2, and v3 headings below are the pre-semver series.
 
+## 3.3.2: 2026-11-19, Green decisions recorded
+
+Decisions by Connor. No rule change. The patch version moves 3.3.1 → 3.3.2. Top 15 stays 903. No earlier LDS moved.
+
+- Master 6835 (`366d5f50`) UNSCORED → 10. Table: "W6000/5 pin." Overview: "Master Lock uses a 5 spool pin tumbler cylinder." Connor applies that spool sentence to this version. `lpu_only` no.
+- Master S6835 (`366d5f50-s6835`) is the new row. Table: "W401/6 pin." The same spool sentence is the shape, by the same decision. LDS 12. `lpu_only` no.
+- American 1100 (`2ae1e0b8`) stays 8. Lockwiki is recorded: "serrated keypins, as well as serrated and serrated-spool drivers." A1105 is 5 pins and A1165 is 6 pins. Those counts are not picked.
+- PACLOCK 90A (`8ad36e8a`) stays 12. ABUS 72/40 (`74a00ae3`) stays UNSCORED, and `74a00ae3-34cs` stays UNSCORED. Master Lock Pro Series (`2bf16de8`) stays UNSCORED.
+- The Lockwiki archive `20240818215906` for the Master 410 loads and contains "5 spools and 1 lightly serrated pin." The archive URL is unchanged.
+- Green is 7 SCORED, 1 SCORED_RANGE, 152 UNSCORED.
+
 ## 3.3.1: 2026-11-19, Green-belt data
 
 No rule change. The patch version moves 3.3.0 → 3.3.1. Top 15 stays 903. No earlier LDS moved.

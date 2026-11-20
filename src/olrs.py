@@ -269,7 +269,8 @@ NOT_LPU_ONLY={'c800618f','c7d2eca1','2ae1e0b8','8ad36e8a','fb5a9eb7','85d93eb1',
  '1459e2c6','594b1a1c',  # Desmo 8: Lockwiki; Gerda HSS: picker write-up
  '74c225d1',  # PL410 identified as PL410-PRO; same 7 spool source as 90A-PRO
  '039a239f',  # Desmo 6: overview PDF
- 'c942490e'}  # Master 410: Lockwiki body states 5 spools and 1 serrated pin
+ 'c942490e',  # Master 410: Lockwiki body states 5 spools and 1 serrated pin
+ '366d5f50'}  # Master 6835: manufacturer table and spool sentence
 PROVISIONAL_IDS={'533c7408','1e197456','ccdbffbf'}  # WR tumblers are sprung (catalogue: tumbler springs)
 def _sprung(x):
     t=(' '.join([x.get('version') or '']+list(x.get('features') or [])+[x.get('notes') or ''])).lower().replace('unsprung slider','')
@@ -363,7 +364,8 @@ V2 = {
 }
 V2_OTHER = {
  'c7d2eca1': lambda L: S([(4,'pin',1)],'4 pin standard','0 (none stated)','none',False, L+'; 4 pin standard: '+CAT),
- '2ae1e0b8': lambda L: S([(6,'pin',2)],'6 pin serrated','0 (none stated)','none',False, L+'; 6 pin serrated: '+CAT),
+ '2ae1e0b8': lambda L: S([(6,'pin',2)],'6 pin serrated','0 (none stated)','none',False,
+     L+'; 6 pin serrated: '+CAT+'. Decision 2026-11-19, Connor: keep this score. Lockwiki body: "serrated keypins, as well as serrated and serrated-spool drivers." The same page lists A1105 as 5 pins and A1165 as 6 pins. Those counts are recorded and not picked. https://www.lockwiki.com/index.php/American_Lock_1100_1200_1300'),
  '8ad36e8a': lambda L: S([(6,'pin',3)],'6 pin spool','0 (none stated)','none',False, L+'; 6 pin spool: '+CAT),
  'fb5a9eb7': lambda L: S([(7,'pin',3)],'7 pin spool','0 (none stated)','none',False, L+'; 7 pin spool: '+CAT+' ("PACLOCK 90A-PRO")'),
  '85d93eb1': lambda L: S([(5,'pin',4)],'5 pin T-pin','0 (none stated)','none',False, L+' (new pinning: serrated and spooled t-pins); 5 pin, worst = T-pin: '+CAT+' ("ABUS C83")',
@@ -691,11 +693,13 @@ BILL72='https://locklab.com/locks-to-learn-on/'
 UCS='https://paclock.com/wp-content/uploads/PACLOCK-Catalog.pdf'
 ABUS34_MISSING='n (part count not stated) for the 34CS55. The 72/40\'s 6 pins are not copied onto this product.'
 PROSER='https://cdn.masterlock.com/masterlock/resources/documents/pdf/7000-0031_Technical_Manual.pdf'
+M6835_SRC=(M6835+' (overview: "Master Lock uses a 5 spool pin tumbler cylinder." '
+    'Table: 6835 is "W6000/5 pin." S6835 is "W401/6 pin." '
+    'Decision 2026-11-19, Connor: the spool sentence is the shape for both versions.)')
 GREEN = {
  'c942490e': lambda L: SM([(5,'pin',3),(1,'pin',2)],'5 pin spool + 1 pin serrated','0 (none stated)','f_eff from R29',False,
      M410+' (body: "The 410 LOTO is a 6-pin core containing 5 spools and 1 lightly serrated pin, in random positions.")'),
- '366d5f50': lambda L: U('n not picked. The 6835 and S6835 page says "Master Lock uses a 5 spool pin tumbler cylinder." The same page lists 6835 as "W6000/5 pin" and S6835 as "W401/6 pin." The spool sentence covers both, so it is not used.',
-     M6835),
+ '366d5f50': lambda L: S([(5,'pin',3)],'5 pin spool','0 (none stated)','none',False, M6835_SRC),
  '74a00ae3': lambda L: U('pin shape not one count. Lockwiki body: "The 72/40 has 6 pins." The 72/30 "has 5 pins" and is not this row. BosnianBill: "usually has one standard and five spool pins" and "I have also encountered these with serrated pins." "Usually" is not a count.',
      ABUS72+'; '+BILL72),
  '81fbd528': lambda L: U('pin shape not stated. The A5200 table lists "APTC12/5 pin" and "W17/5 pin." The 5 is stated. No source on that page states the driver shape.',
@@ -761,6 +765,16 @@ def append_product_splits(rows):
             out.append(dict(lpu_id='ea0efaca-3000', belt=r['belt'], lock='ABUS Bravus 3000',
                 rows='', mastered='', adjustments='', blocker='n', bits='', LDS='', LDS_low='', LDS_high='',
                 status='UNSCORED', missing_input=BRAVUS_3000_MISSING, sources=BRAVUS, lpu_only='no', provisional='no'))
+            continue
+        if r['lpu_id']=='366d5f50':
+            m6835=dict(r); m6835['lock']='Master Lock 6835'
+            out.append(m6835)
+            s6=S([(6,'pin',3)],'6 pin spool','0 (none stated)','none',False, M6835_SRC)
+            out.append(dict(lpu_id='366d5f50-s6835', belt=r['belt'], lock='Master Lock S6835',
+                rows=s6['rows'], mastered=s6['mastered'], adjustments=s6['adjustments'], blocker=s6['blocker'],
+                bits=s6['bits'], LDS=s6['LDS'], LDS_low=s6['LDS'], LDS_high=s6['LDS'],
+                status='SCORED', missing_input='', sources=s6['src'], lpu_only='no', provisional='no',
+                _rows=s6['_rows'], _blk=s6['_blk']))
             continue
         if r['lpu_id']=='74a00ae3':
             a72=dict(r); a72['lock']='ABUS 72/40'

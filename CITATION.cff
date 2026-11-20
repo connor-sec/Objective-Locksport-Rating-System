@@ -5,10 +5,10 @@ type: dataset
 authors:
   - family-names: Haft
     given-names: Connor
-version: 3.3.1
+version: 3.3.2
 date-released: 2026-11-19
 repository-code: https://github.com/connor-sec/Objective-Locksport-Rating-System
 abstract: >-
   Lock Difficulty Score (LDS), a 0–100 score computed from a lock's published
-  construction. Version 3.3.1 is the Green-belt data patch. Master Lock 410
-  is LDS 11. No earlier score moved. The top 15 stays 903.
+  construction. Version 3.3.2 records the Green decisions. Master Lock 6835
+  is LDS 10 and S6835 is LDS 12. The top 15 stays 903.
