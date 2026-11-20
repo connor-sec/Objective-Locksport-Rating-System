@@ -270,7 +270,8 @@ NOT_LPU_ONLY={'c800618f','c7d2eca1','2ae1e0b8','8ad36e8a','fb5a9eb7','85d93eb1',
  '74c225d1',  # PL410 identified as PL410-PRO; same 7 spool source as 90A-PRO
  '039a239f',  # Desmo 6: overview PDF
  'c942490e',  # Master 410: Lockwiki body states 5 spools and 1 serrated pin
- '366d5f50'}  # Master 6835: manufacturer table and spool sentence
+ '366d5f50',  # Master 6835: manufacturer table and spool sentence
+ '5a91e6a5','38289b36','562e964e','dff62f52','f10deed6','79adf554','4bbeeb48'}  # White Masters: own page count, LockEpedia shape by Connor's decision
 PROVISIONAL_IDS={'533c7408','1e197456','ccdbffbf'}  # WR tumblers are sprung (catalogue: tumbler springs)
 def _sprung(x):
     t=(' '.join([x.get('version') or '']+list(x.get('features') or [])+[x.get('notes') or ''])).lower().replace('unsprung slider','')
@@ -732,19 +733,24 @@ YELLOW = {
      M930),
 }
 OV.update(YELLOW)
-# White audit (2026-11-19). No rule change.
-def _w1(L):
-    return U('pin shape not stated. The product page says "Non-rekeyable, 4-pin W1 cylinder helps prevent picking." "Helps prevent picking" is not a pin shape. LockEpedia\'s "4 standard pins" sentence is on the No. 5 page and is not copied.', L)
+# White audit (2026-11-19). No rule change. Connor scores seven Master rows.
+LE5='https://lockepedia.weebly.com/master-lock-no-5.html'
+LE5Q='This lock uses the W1 cylinder, which contains 4 standard pins.'
+def _master4(page, cyl):
+    """4 pin standard. Count is this model's page. Shape is the No. 5 sentence, by Connor's decision, and only for these seven rows."""
+    return S([(4,'pin',1)],'4 pin standard','0 (none stated)','none',False,
+        page+' (body: "Non-rekeyable, 4-pin '+cyl+' cylinder helps prevent picking."); '+
+        LE5+' ("'+LE5Q+'"). Decision 2026-11-19, Connor: that sentence is the shape for this row only. No mastered count is stated, so n=4.')
 WHITE = {
- '5a91e6a5': lambda L: _w1('https://www.masterlock.com/products/product/1'),
- '38289b36': lambda L: _w1('https://www.masterlock.com/products/product/2'),
- '562e964e': lambda L: U('pin shape not stated. The product page says "Non-rekeyable, 4-pin W1 cylinder helps prevent picking." Lockwiki lists "# of Components 4" and does not state a pin shape. "Key pins do not appear to be brass" is not a rank. LockEpedia\'s "4 standard pins" sentence is on the No. 5 page and is not copied.',
-     'https://www.masterlock.com/products/product/3; https://www.lockwiki.com/index.php/Master_Lock_No_3'),
- 'dff62f52': lambda L: _w1('https://www.masterlock.com/products/product/4'),
- 'f10deed6': lambda L: _w1('https://www.masterlock.com/products/product/6'),
- '4bbeeb48': lambda L: U('pin shape not stated. The product page says "Non-rekeyable, 4-pin W7 cylinder helps prevent picking." The W7 is not the W1. The No. 5 standard-pin sentence is not copied.',
-     'https://www.masterlock.com/products/product/7'),
- '79adf554': lambda L: _w1('https://www.masterlock.com/products/product/8'),
+ '5a91e6a5': lambda L: _master4('https://www.masterlock.com/products/product/1', 'W1'),
+ '38289b36': lambda L: _master4('https://www.masterlock.com/products/product/2', 'W1'),
+ '562e964e': lambda L: _master4('https://www.masterlock.com/products/product/3', 'W1'),
+ 'dff62f52': lambda L: _master4('https://www.masterlock.com/products/product/4', 'W1'),
+ 'f10deed6': lambda L: _master4('https://www.masterlock.com/products/product/6', 'W1'),
+ '79adf554': lambda L: _master4('https://www.masterlock.com/products/product/8', 'W1'),
+ '4bbeeb48': lambda L: S([(4,'pin',1)],'4 pin standard','0 (none stated)','none',False,
+     'https://www.masterlock.com/products/product/7 (body: "Non-rekeyable, 4-pin W7 cylinder helps prevent picking."); '+
+     LE5+' ("'+LE5Q+'"). Decision 2026-11-19, Connor: the #7 uses the W7 cylinder, not the W1, and the same standard-pin sentence is still the shape. This ruling is only this row. No mastered count is stated, so n=4.'),
  '9423b4a4': lambda L: U('pin shape not stated. LPU version: "10mm (2pins)." The 2 is stated. Standard is not stated.', L),
 }
 OV.update(WHITE)
