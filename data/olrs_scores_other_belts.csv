@@ -361,7 +361,8 @@ fe088de0,Blue,Winkhaus Titan,,,,n,,,,,UNSCORED,per-row part counts / row relatio
 c1e91978,Blue,Yale KM 1 star Superior,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/c1e91978.html,no,no
 30a4fef5,Blue,Yale Superior / Yale Platinum / Millenco Magnum (<7 pins),,,,n,,,,,UNSCORED,per-row part counts / row relationship for multi-mechanism lock (Dimple+Slider),https://lpubelts.com/locks/30a4fef5.html,no,no
 5e3397a9,Blue,"Zeta Padlock (Models: ZR45, ZR55, ZU55)",,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/5e3397a9.html,no,no
-74a00ae3,Green,ABUS 72/40 / ABUS 34CS55 Platinum (Guttable version),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/74a00ae3.html,no,no
+74a00ae3,Green,ABUS 72/40,,,,n,,,,,UNSCORED,"pin shape not one count. Lockwiki body: ""The 72/40 has 6 pins."" The 72/30 ""has 5 pins"" and is not this row. BosnianBill: ""usually has one standard and five spool pins"" and ""I have also encountered these with serrated pins."" ""Usually"" is not a count.",https://www.lockwiki.com/index.php/ABUS_72; https://locklab.com/locks-to-learn-on/,no,no
+74a00ae3-34cs,Green,ABUS 34CS55 Platinum,,,,n,,,,,UNSCORED,n (part count not stated) for the 34CS55. The 72/40's 6 pins are not copied onto this product.,https://www.lockwiki.com/index.php/ABUS_72,no,no
 e42853c7,Green,ABUS 74/40 LOTO,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/e42853c7.html,no,no
 47e7cf73,Green,ABUS 76/40,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/47e7cf73.html,no,no
 e1625c4d,Green,ABUS 80TI Titalium,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/e1625c4d.html,no,no
@@ -378,17 +379,17 @@ f8acc274,Green,ABUS Integral / ABUS Pfaffenhain Integral,,,,n,,,,,UNSCORED,n (pa
 5c5a2309,Green,ABUS Magtec 1500,,,,n,,,,,UNSCORED,per-row part counts / row relationship for multi-mechanism lock (Pin-tumbler+Magnet),https://lpubelts.com/locks/5c5a2309.html,no,no
 f488f48e,Green,ABUS Pfaffenhain 310 / ABUS S5+ (5 pins),,,,n,,,,,UNSCORED,shape not in rank table: pfaffenhain,https://lpubelts.com/locks/f488f48e.html,no,no
 bc6837f8,Green,ABUS V14 / ABUS XV14 / ABUS Y14 / ABUS Vitess 1000 / ABUS Vitess 2000 / ABUS Vitess 4000 (5-pin version),,,,n,,,,,UNSCORED,pin/dimple shape not stated (LPU does not tag standard pins),https://lpubelts.com/locks/bc6837f8.html,no,no
-304df868,Green,ABUS W14,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/304df868.html,no,no
+304df868,Green,ABUS W14,,,,n,,,,,UNSCORED,"shape not in rank table: pfaffenhain. Notes: ""5-pin version requires Pfaffenhain barrel pin, otherwise orange.""",https://lpubelts.com/locks/304df868.html,no,no
 b0076ed7,Green,ABUS WavyLine / ABUS Pfaffenhain WavyLine,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/b0076ed7.html,no,no
 1b10225b,Green,ABUS XD25,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/1b10225b.html,no,no
 9adbc90f,Green,ABUS Xp10,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/9adbc90f.html,no,no
 3af47daf,Green,ACE A527,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/3af47daf.html,no,no
 1dafd552,Green,ACE Brass Padlock (38mm or larger),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/1dafd552.html,no,no
 200605b9,Green,"ACE Laminated padlock (44mm or larger, 5 pins)",,,,n,,,,,UNSCORED,pin/dimple shape not stated (LPU does not tag standard pins),https://lpubelts.com/locks/200605b9.html,no,no
-2ae1e0b8,Green,American Lock 1100 / A1100,6 pin serrated,0 (none stated),none,n,4.61,8,8,8,SCORED,,https://lpubelts.com/locks/2ae1e0b8.html; 6 pin serrated: user file lds_v22.py (LDS v2.2 reference CATALOGUE),no,no
+2ae1e0b8,Green,American Lock 1100 / A1100,6 pin serrated,0 (none stated),none,n,4.61,8,8,8,SCORED,,"https://lpubelts.com/locks/2ae1e0b8.html; 6 pin serrated: user file lds_v22.py (LDS v2.2 reference CATALOGUE). Decision 2026-11-19, Connor: keep this score. Lockwiki body: ""serrated keypins, as well as serrated and serrated-spool drivers."" The same page lists A1105 as 5 pins and A1165 as 6 pins. Those counts are recorded and not picked. https://www.lockwiki.com/index.php/American_Lock_1100_1200_1300",no,no
 1ae40987,Green,American Lock 1160 (1100 but with 6 pin stacks),,,,n,,,,,UNSCORED,pin/dimple shape not stated (LPU does not tag standard pins),https://lpubelts.com/locks/1ae40987.html,no,no
 b16ffe3f,Green,American Lock 2000 puck lock,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/b16ffe3f.html,no,no
-81fbd528,Green,American Lock 5200,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/81fbd528.html,no,no
+81fbd528,Green,American Lock 5200,,,,n,,,,,UNSCORED,"pin shape not stated. The A5200 table lists ""APTC12/5 pin"" and ""W17/5 pin."" The 5 is stated. No source on that page states the driver shape.",https://solutions.masterlock.com/Technical_Literature/American_Lock/Padlocks/Padlocks%3A_Steel/A5200_Series,no,no
 6f954c60,Green,American Lock 700 / A700,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/6f954c60.html,no,no
 b3af5e62,Green,American Lock Clone,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/b3af5e62.html,no,no
 5a6170fb,Green,American Lock S1100,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/5a6170fb.html,no,no
@@ -450,7 +451,7 @@ e98b5ae7,Green,Federal Lock 6Y3110,,,,n,,,,,UNSCORED,n (part count not stated),h
 639c4f0b,Green,FJM Padlock,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/639c4f0b.html,no,no
 0e97c099,Green,Generic/Unknown 4 Lever Curtained lock,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/0e97c099.html,no,no
 d46ac711,Green,Generic/Unknown 4 Lever Uncurtained lock,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/d46ac711.html,no,no
-ed71438c,Green,GOAL P (Old pinning),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/ed71438c.html,no,no
+ed71438c,Green,GOAL P (Old pinning),,,,n,,,,,UNSCORED,"shape not in rank table: overmilling. LPU notes: ""6 pins with spool drivers and overmilling."" Overmilling stays unranked, so the spools are not scored.",https://lpubelts.com/locks/ed71438c.html,no,no
 c2125761,Green,greenteQ Standard (6-pin),,,,n,,,,,UNSCORED,pin/dimple shape not stated (LPU does not tag standard pins),https://lpubelts.com/locks/c2125761.html,no,no
 04bd0770,Green,GTV 5 Pin / EMR 5 Pin,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/04bd0770.html,no,no
 07151e91,Green,GTV APS,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/07151e91.html,no,no
@@ -474,11 +475,12 @@ d04696c1,Green,"Kenaurd Dimple Lock (4 pin, with serrated drivers)",,,,n,,,,,UNS
 ae023398,Green,Lockwood 334B45 (tapered/beveled drivers),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/ae023398.html,no,no
 af98761d,Green,MAKO 425,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/af98761d.html,no,no
 cba41cb7,Green,MAKO 427,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/cba41cb7.html,no,no
-c942490e,Green,Master Lock 410 LOTO (Lockout Tagout),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/c942490e.html,no,no
-366d5f50,Green,Master Lock 6835,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/366d5f50.html,no,no
+c942490e,Green,Master Lock 410 LOTO (Lockout Tagout),"5 pin spool + 1 pin serrated, f_eff=0.6947",0 (none stated),f_eff from R29,n,5.22,11,11,11,SCORED,,"https://www.lockwiki.com/index.php/Master_Lock_No_410 (body: ""The 410 LOTO is a 6-pin core containing 5 spools and 1 lightly serrated pin, in random positions."")",no,no
+366d5f50,Green,Master Lock 6835,5 pin spool,0 (none stated),none,n,4.93,10,10,10,SCORED,,"https://solutions.masterlock.com/Technical_Literature/Master_Lock/Locks%3A_Padlocks-Keyed_and_Combination/Locks%3A_Combination_and_Keyed/Keyed%3A_Solid_Body/6835_and_S6835_Series (overview: ""Master Lock uses a 5 spool pin tumbler cylinder."" Table: 6835 is ""W6000/5 pin."" S6835 is ""W401/6 pin."" Decision 2026-11-19, Connor: the spool sentence is the shape for both versions.)",no,no
+366d5f50-s6835,Green,Master Lock S6835,6 pin spool,0 (none stated),none,n,5.35,12,12,12,SCORED,,"https://solutions.masterlock.com/Technical_Literature/Master_Lock/Locks%3A_Padlocks-Keyed_and_Combination/Locks%3A_Combination_and_Keyed/Keyed%3A_Solid_Body/6835_and_S6835_Series (overview: ""Master Lock uses a 5 spool pin tumbler cylinder."" Table: 6835 is ""W6000/5 pin."" S6835 is ""W401/6 pin."" Decision 2026-11-19, Connor: the spool sentence is the shape for both versions.)",no,no
 b1915ecd,Green,Master Lock 911,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/b1915ecd.html,no,no
 cb471080,Green,Master Lock 931,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/cb471080.html,no,no
-2bf16de8,Green,Master Lock Pro Series,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/2bf16de8.html,no,no
+2bf16de8,Green,Master Lock Pro Series,,,,n,,,,,UNSCORED,"n not one count. The ProSeries manual says the cylinder ""may be combinated with 4, 5, or 6 pins."" That is a service option, not a factory count, and no pin shape is stated.",https://cdn.masterlock.com/masterlock/resources/documents/pdf/7000-0031_Technical_Manual.pdf,no,no
 efbc853f,Green,Master Lock S32 LOTO (Lockout Tagout) / Master Lock LOTO 406,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/efbc853f.html,no,no
 b8f4f5f5,Green,Mauer Elite 1 / Mauer Elite 2,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/b8f4f5f5.html,no,no
 e5a61936,Green,Mauer MLS Redline,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/e5a61936.html,no,no
@@ -493,7 +495,7 @@ c7f1add4,Green,PACLOCK 100A,,,,n,,,,,UNSCORED,n (part count not stated),https://
 0fb9a3c8,Green,PACLOCK 100G,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/0fb9a3c8.html,no,no
 8ad36e8a,Green,PACLOCK 90A,6 pin spool,0 (none stated),none,n,5.35,12,12,12,SCORED,,https://lpubelts.com/locks/8ad36e8a.html; 6 pin spool: user file lds_v22.py (LDS v2.2 reference CATALOGUE),no,no
 31d68cd1,Green,PACLOCK 95G,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/31d68cd1.html,no,no
-f54c8493,Green,PACLOCK UCS,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/f54c8493.html,no,no
+f54c8493,Green,PACLOCK UCS,,,,n,,,,,UNSCORED,"pin shape not in the rank table. The PACLOCK catalog: the UCS cylinder is a ""6-pin cylinder"" with ""stainless steel security pins"" that create ""false sets."" A false set is not a false gate. The 90A spool score is not copied.",https://paclock.com/wp-content/uploads/PACLOCK-Catalog.pdf,no,no
 787e3de9,Green,Phillips HD-730,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/787e3de9.html,no,no
 3351ec75,Green,Reliabilt DD Padlock,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/3351ec75.html,no,no
 4071176d,Green,Sargent Mortise (standard pins),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/4071176d.html,no,no
