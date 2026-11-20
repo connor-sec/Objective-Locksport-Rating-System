@@ -4,6 +4,17 @@ All score changes are listed as old → new. Summary lines use the same rules ea
 
 From 3.0.0 onward the version numbers are semantic versions. A rule change is a minor version. A data correction is a patch. The v1, v2, and v3 headings below are the pre-semver series.
 
+## 3.2.5: 2026-11-19, Brown decisions recorded
+
+Decisions by Connor. No rule change. No score moved. The patch version moves 3.2.4 → 3.2.5. Top 15 stays 903.
+
+- Gerda HSS (`594b1a1c`) stays 38. The picker write-up is accepted.
+- Mauer President 71111 (`b9b7ba7c`) stays UNSCORED. Both counts are recorded: snapshot "7 lever", Niche Locks "8 Lever".
+- Lowe and Fletcher 3007 (`8625f848`) stays UNSCORED. Both counts are recorded and neither is picked: snapshot "7 lever", a listing that covers an 8-lever and an 11-lever 3007.
+- ABUS Plus, no butterfly (`b8350900`) and ABUS X-Plus (`c9d6d06d`) stay UNSCORED. "Typically" and "I believe" are not accepted.
+- ASSA Desmo RCX (`93c49314`) stays UNSCORED. The 8-slider Desmo false gates are not copied onto it.
+- Fichet 450 / 484, 4–6 mastered (`58cbc037`) stays levers and stays UNSCORED.
+
 ## 3.2.4: 2026-11-19, Brown-belt data
 
 No rule change. The patch version moves 3.2.3 → 3.2.4. No earlier LDS moved. Top 15 stays 903. Brown scores are not in the top 15.

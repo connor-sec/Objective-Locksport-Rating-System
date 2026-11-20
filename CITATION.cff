@@ -5,10 +5,10 @@ type: dataset
 authors:
   - family-names: Haft
     given-names: Connor
-version: 3.2.4
+version: 3.2.5
 date-released: 2026-11-19
 repository-code: https://github.com/connor-sec/Objective-Locksport-Rating-System
 abstract: >-
   Lock Difficulty Score (LDS), a 0–100 score computed from a lock's published
-  construction. Version 3.2.4 scores the 8-slider ASSA Desmo at 45
-  and the Gerda HSS at 38. No earlier score moved.
+  construction. Version 3.2.5 records Connor's Brown decisions.
+  No score moved. Gerda HSS stays 38 and the 8-slider ASSA Desmo stays 45.

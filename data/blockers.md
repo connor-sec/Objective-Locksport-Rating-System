@@ -34,9 +34,9 @@ UNSCORED locks: **798**. SCORED locks are not counted here.
 | 24 | magnet tumbler count not stated. Catalogue: E6 key has 6 dimples; 83EC has 4. A locksmith reads the dimples as | 1 |
 | 25 | magnet tumbler count not stated. Catalogue: 83EC key has 4 dimples. A locksmith reads the dimples as pin count | 1 |
 | 26 | n (open-ended: Vachette AXI'TEC, up to 29 pins on 5 rows). Pin shape is not stated. | 1 |
-| 27 | shape of slider row not stated. LPU version: 10 sliders, no mastered pins. False gates are published for the 8-slider Desmo, not for the RCX. | 1 |
-| 28 | shape of lever row not stated. Snapshot version is 7 levers. A pick listing covers an 8-lever and an 11-lever 3007. No false-gate source for this lock. Counts conflict. | 1 |
-| 29 | shape of lever row not stated. Snapshot version is 7 levers. A dealer lists the 71111 President as 8 levers. No false-gate source. The additional control lever is not an R17 blocker. | 1 |
+| 27 | shape of slider row not stated. LPU version: 10 sliders, no mastered pins. The 8-slider Desmo false gates are not copied onto the RCX | 1 |
+| 28 | shape of lever row not stated. Counts conflict, both recorded, neither picked | 1 |
+| 29 | shape of lever row not stated. n conflicts, both recorded | 1 |
 | 30 | barrel/gin without countermilling | 1 |
 
 ## By input type

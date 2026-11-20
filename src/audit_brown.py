@@ -14,12 +14,13 @@ REPORT = os.path.join(ROOT, 'research', 'audit_brown.md')
 
 FOUND = {
     '1459e2c6': 'UNSCORED -> 45. Lockwiki and the Desmo overview: 8 unsprung sliders, two groups of 4, true and false gates. Not provisional.',
-    '594b1a1c': 'UNSCORED -> 38. Picker write-up: "9 discs with false gates." Disc floor rank 6.',
-    '93c49314': 'Still UNSCORED. LPU version: 10 sliders. False gates are published for the 8-slider Desmo, not for the RCX.',
-    'b8350900': 'Still UNSCORED. No exact disc count. "Typically 10" and "I believe eight" are not counts. False gates are tagged.',
-    'c9d6d06d': 'Still UNSCORED. No exact X-Plus disc count. A picker says "I believe it has eight discs."',
-    '8625f848': 'Still UNSCORED. Snapshot says 7 levers. A pick listing covers an 8-lever and an 11-lever 3007. No false-gate source.',
-    'b9b7ba7c': 'Still UNSCORED. Snapshot says 7 levers. A dealer lists the 71111 as 8 levers. No false-gate source. The control lever is not an R17 blocker.',
+    '594b1a1c': 'UNSCORED -> 38. Picker write-up accepted (decision 2026-11-19): "9 discs with false gates." Disc floor rank 6.',
+    '93c49314': 'UNSCORED (decision 2026-11-19). LPU version: 10 sliders. The 8-slider Desmo false gates are not copied onto the RCX.',
+    'b8350900': 'UNSCORED (decision 2026-11-19). No exact disc count. "Typically 10" and "I believe eight" are not accepted.',
+    'c9d6d06d': 'UNSCORED (decision 2026-11-19). No exact X-Plus disc count. "I believe it has eight discs" is not accepted.',
+    '8625f848': 'UNSCORED (decision 2026-11-19). Both counts recorded, neither picked: snapshot "7 lever"; Safe Ventures lists a pick for the "3007 8 & 11 Lever". No false-gate source.',
+    'b9b7ba7c': 'UNSCORED (decision 2026-11-19). Both counts recorded: snapshot "7 lever"; Niche Locks lists the A71111 as "8 Lever". No false-gate source. The control lever is not an R17 blocker.',
+    '58cbc037': 'UNSCORED (decision 2026-11-19). Kept as levers. The wafer recode of the 0- and 1-mastered rows is not copied. Mastered count is still a range.',
     '0b1a28ce': 'No change. 24-31 provisional, lpu_only yes. 8 sliders are one row. Mastered 0-2 is the LPU version.',
     '9ed006d4': 'No change. 32-37 provisional, lpu_only yes. 2 x 6 is Lockwiki. Mastered 5-6 is the LPU version.',
     '19fce24d': 'No change. 41, lpu_only yes. 18 dimple spools are the LPU version. No independent source found.',
@@ -105,15 +106,19 @@ def build_report():
             change = f"No change. {row['status']}{flag}."
         a(f"| `{lid}` | {name} | {show(row)} | {row.get('lpu_only') or ''} | {change.replace('|', '/')} |")
     a('')
+    a('## Decisions made (2026-11-19, Connor)')
+    a('')
+    a('Applied in 3.2.5. No score moved. Gerda HSS stays 38.')
+    a('')
+    a('1. **Mauer President 71111 (`b9b7ba7c`). Both counts recorded, kept UNSCORED.** `data/lpu_snapshot.json` version is "7 lever". Niche Locks lists the A71111 President as "8 Lever" (https://www.nichelocks.com/Security-Products/Locking-Product/Miscellaneous/Safe-Lock/Mauer-A71111-Mauer-President-Safe-Lock-ZP-8-Lever-120mm-Keys). No false-gate source. The additional control lever is not an R17 blocker.')
+    a('2. **Lowe and Fletcher 3007 (`8625f848`). Conflict recorded, no count picked, kept UNSCORED.** `data/lpu_snapshot.json` version is "7 lever". Safe Ventures lists a pick for the "3007 8 & 11 Lever" (https://public.safeventures.com/tools/125_lowe-&-fletcher-3007-8-&-11-lever-pin-&-pipe-pick/). No false-gate source.')
+    a('3. **ABUS Plus, no butterfly (`b8350900`) and ABUS X-Plus (`c9d6d06d`). Kept UNSCORED.** No exact disc count. "Typically" and "I believe" are not accepted.')
+    a('4. **ASSA Desmo RCX (`93c49314`). Kept UNSCORED.** The 8-slider Desmo false gates are not copied onto the RCX. The LPU version says 10 sliders.')
+    a('5. **Fichet 450 / 484, 4–6 mastered (`58cbc037`). Kept as levers.** The wafer recode of the 0- and 1-mastered rows is not copied. Still UNSCORED: the mastered count is a range.')
+    a('')
     a('## Decisions needed')
     a('')
-    a('Not applied. A recommendation follows each one.')
-    a('')
-    a('1. **Mauer President count.** The snapshot says 7 levers. A dealer lists the 71111 as 8 levers. No false-gate source. Recommendation: keep UNSCORED until one source states both the count and the gate shape.')
-    a('2. **Lowe and Fletcher 3007 count.** The snapshot says 7 levers. A pick listing covers an 8-lever and an 11-lever 3007. Recommendation: record the conflict and do not pick a count.')
-    a('3. **ABUS Plus and X-Plus disc counts.** No source states an exact number. Recommendation: leave both UNSCORED. Do not use "typically" or "I believe."')
-    a('4. **ASSA Desmo RCX.** The 8-slider Desmo has published false gates. The RCX version says 10 sliders and does not say it shares those gates. Recommendation: do not copy the 8-slider shape onto the RCX.')
-    a('5. **Fichet 450, 4–6 mastered.** This Brown row is still tagged levers, like the Red 2–3 mastered row. The 0- and 1-mastered rows were recoded as wafers. Recommendation: do not copy that recode until a source says this variant is the wafer pack.')
+    a('None.')
     a('')
     return '\n'.join(lines) + '\n'
 

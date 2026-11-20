@@ -25,4 +25,12 @@ def test_brown_scores():
     assert gerda['lpu_only'] == 'no'
     text = (ROOT / 'research' / 'audit_brown.md').read_text(encoding='utf-8')
     assert '903, reached' in text
+    assert '## Decisions made (2026-11-19, Connor)' in text
     assert '## Decisions needed' in text
+    assert scores['b9b7ba7c']['status'] == 'UNSCORED'
+    assert scores['8625f848']['status'] == 'UNSCORED'
+    assert scores['b8350900']['status'] == 'UNSCORED'
+    assert scores['c9d6d06d']['status'] == 'UNSCORED'
+    assert scores['93c49314']['status'] == 'UNSCORED'
+    assert 'Kept as levers' in scores['58cbc037']['missing_input']
+    assert 'None.' in text.split('## Decisions needed', 1)[1]

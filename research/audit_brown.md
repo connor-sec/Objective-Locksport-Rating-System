@@ -23,8 +23,8 @@ The top 15 is the Black and Red exact scores only. These Brown scores do not ent
 | id | Name | Score | lpu_only | What this pass did |
 |---|---|---|---|---|
 | `da09d849` | Abloy Classic | 22–46 | yes | No change. 22-46, lpu_only yes. The 5-to-11 disc count is the manufacturer. False gates are the LPU feature. |
-| `b8350900` | ABUS Plus | UNSCORED | no | Still UNSCORED. No exact disc count. "Typically 10" and "I believe eight" are not counts. False gates are tagged. |
-| `c9d6d06d` | ABUS X-Plus | UNSCORED | no | Still UNSCORED. No exact X-Plus disc count. A picker says "I believe it has eight discs." |
+| `b8350900` | ABUS Plus | UNSCORED | no | UNSCORED (decision 2026-11-19). No exact disc count. "Typically 10" and "I believe eight" are not accepted. |
+| `c9d6d06d` | ABUS X-Plus | UNSCORED | no | UNSCORED (decision 2026-11-19). No exact X-Plus disc count. "I believe it has eight discs" is not accepted. |
 | `da8331ef` | ABUS XP20s / ABUS XP2s / ABUS XP2 / CISA AP3 / CISA AP4S / Bricard XP S2 / Bricard Mistral S | UNSCORED | no | No new published count that the rules can score. Missing: n (part count not stated) |
 | `19fce24d` | Aegis HPC lock / Kodai G15 | 41 | yes | No change. 41, lpu_only yes. 18 dimple spools are the LPU version. No independent source found. |
 | `db380ba0` | Agent GMD-500 | UNSCORED | no | No new published count that the rules can score. Missing: n (part count not stated) |
@@ -37,7 +37,7 @@ The top 15 is the Black and Red exact scores only. These Brown scores do not ent
 | `b13f4b57` | Any SFIC with security pins | UNSCORED | no | No new published count that the rules can score. Missing: n (part count not stated) |
 | `d3ad5a73` | ASSA d12 / ASSA P600 / ASSA Neptun 1900 / Ruko Merkur / TrioVing d12 level 1 / Ruko 1200 | UNSCORED | no | No new published count that the rules can score. Missing: n (part count not stated) |
 | `1459e2c6` | ASSA Desmo | 45 | no | UNSCORED -> 45. Lockwiki and the Desmo overview: 8 unsprung sliders, two groups of 4, true and false gates. Not provisional. |
-| `93c49314` | ASSA Desmo RCX | UNSCORED | no | Still UNSCORED. LPU version: 10 sliders. False gates are published for the 8-slider Desmo, not for the RCX. |
+| `93c49314` | ASSA Desmo RCX | UNSCORED | no | UNSCORED (decision 2026-11-19). LPU version: 10 sliders. The 8-slider Desmo false gates are not copied onto the RCX. |
 | `fd7b514a` | ASSA Twin Combi / ASSA 1800 / ASSA 4800 | UNSCORED | no | No new published count that the rules can score. Missing: mechanism has no position count in table: Sidebar |
 | `9ed006d4` | Australian Lock Co. BiLock | 32–37 | yes | No change. 32-37 provisional, lpu_only yes. 2 x 6 is Lockwiki. Mastered 5-6 is the LPU version. |
 | `0b1a28ce` | Australian Lock Co. BiLock | 24–31 | yes | No change. 24-31 provisional, lpu_only yes. 8 sliders are one row. Mastered 0-2 is the LPU version. |
@@ -56,14 +56,14 @@ The top 15 is the Black and Red exact scores only. These Brown scores do not ent
 | `33588917` | Eagle "Supr-Security" (with shutter) | UNSCORED | no | No new published count that the rules can score. Missing: n (part count not stated) |
 | `e0255299` | FAB Dynamic | UNSCORED | no | No new published count that the rules can score. Missing: per-row part counts / row relationship for multi-mechanism lock (Pin-tumbler+Wafer) |
 | `e8150a27` | Federal Lock 11KDCF3110 | UNSCORED | no | No new published count that the rules can score. Missing: n (part count not stated) |
-| `58cbc037` | Fichet 450 / Fichet 484 | UNSCORED | no | No new published count that the rules can score. Missing: mastered count is a range (with False gates, 4-6 mastered levers) |
+| `58cbc037` | Fichet 450 / Fichet 484 | UNSCORED | no | UNSCORED (decision 2026-11-19). Kept as levers. The wafer recode of the 0- and 1-mastered rows is not copied. Mastered count is still a range. |
 | `9c627ebd` | Fichet 666 | UNSCORED | no | No new published count that the rules can score. Missing: n (part count not stated) |
 | `3bd433d7` | Fichet-Bauche Monopole | UNSCORED | no | No new published count that the rules can score. Missing: n (part count not stated) |
 | `86e86a1d` | FTH Thirard Cobra | UNSCORED | no | No new published count that the rules can score. Missing: n (part count not stated) |
 | `1f6cb393` | FTH Thirard Surveyor / Profalux pump lock | UNSCORED | no | No new published count that the rules can score. Missing: n (part count not stated) |
 | `7298a640` | Fuki Tierkey | UNSCORED | no | No new published count that the rules can score. Missing: n (part count not stated) |
 | `b379e483` | Gege MRT | UNSCORED | no | No new published count that the rules can score. Missing: n (part count not stated) |
-| `594b1a1c` | Gerda HSS | 38 | no | UNSCORED -> 38. Picker write-up: "9 discs with false gates." Disc floor rank 6. |
+| `594b1a1c` | Gerda HSS | 38 | no | UNSCORED -> 38. Picker write-up accepted (decision 2026-11-19): "9 discs with false gates." Disc floor rank 6. |
 | `2929f922` | Gerda Tytan ZX / Gerda Rim 6000 | UNSCORED | no | No new published count that the rules can score. Missing: n (part count not stated) |
 | `7194cc26` | GOAL D9 | UNSCORED | no | No new published count that the rules can score. Missing: shape not in rank table: torpedo |
 | `a1233156` | GOAL P | 21 | yes | No change. 21, lpu_only yes. 6 pin barrel/gin and countermilling are LPU. No independent source found. |
@@ -82,9 +82,9 @@ The top 15 is the Black and Red exact scores only. These Brown scores do not ent
 | `fe9889e2` | Keso 8000Ω² / Keso 6000 FP2 | UNSCORED | no | No new published count that the rules can score. Missing: n (LPU gives a range: < 13 pins) |
 | `f5cc6ace` | Laperche Rols | UNSCORED | no | No new published count that the rules can score. Missing: n (part count not stated) |
 | `514c7ec4` | LIPS Keso (door cylinder) / LIPS Octro | UNSCORED | no | No new published count that the rules can score. Missing: n (LPU gives a range: ≥13 pins) |
-| `8625f848` | Lowe and Fletcher 3007 Safe lock | UNSCORED | no | Still UNSCORED. Snapshot says 7 levers. A pick listing covers an 8-lever and an 11-lever 3007. No false-gate source. |
+| `8625f848` | Lowe and Fletcher 3007 Safe lock | UNSCORED | no | UNSCORED (decision 2026-11-19). Both counts recorded, neither picked: snapshot "7 lever"; Safe Ventures lists a pick for the "3007 8 & 11 Lever". No false-gate source. |
 | `b8783269` | Mauer NW4 / Mauer NW5 / Mauer NW6 | UNSCORED | no | No new published count that the rules can score. Missing: per-row part counts / row relationship for multi-mechanism lock (Dimple+Wafer) |
-| `b9b7ba7c` | Mauer President (71111) | UNSCORED | no | Still UNSCORED. Snapshot says 7 levers. A dealer lists the 71111 as 8 levers. No false-gate source. The control lever is not an R17 blocker. |
+| `b9b7ba7c` | Mauer President (71111) | UNSCORED | no | UNSCORED (decision 2026-11-19). Both counts recorded: snapshot "7 lever"; Niche Locks lists the A71111 as "8 Lever". No false-gate source. The control lever is not an R17 blocker. |
 | `620b6e5a` | Mauer Variator A (70091) | UNSCORED | no | No new published count that the rules can score. Missing: shape of lever row not stated |
 | `305473cf` | Medeco Biaxial Camlock / Medeco M3 Camlock | UNSCORED | no | No new published count that the rules can score. Missing: mechanism has no position count in table: Sidebar |
 | `848940e5` | Medeco Duracam | UNSCORED | no | No new published count that the rules can score. Missing: mechanism has no position count in table: Sidebar |
@@ -108,13 +108,17 @@ The top 15 is the Black and Red exact scores only. These Brown scores do not ent
 | `18e1f45b` | WEST 916 / WEST 955 | UNSCORED | no | No new published count that the rules can score. Missing: n (part count not stated) |
 | `9d865bcd` | Winkhaus X-Tra | UNSCORED | no | No new published count that the rules can score. Missing: n (LPU gives a range: <9 pins) |
 
+## Decisions made (2026-11-19, Connor)
+
+Applied in 3.2.5. No score moved. Gerda HSS stays 38.
+
+1. **Mauer President 71111 (`b9b7ba7c`). Both counts recorded, kept UNSCORED.** `data/lpu_snapshot.json` version is "7 lever". Niche Locks lists the A71111 President as "8 Lever" (https://www.nichelocks.com/Security-Products/Locking-Product/Miscellaneous/Safe-Lock/Mauer-A71111-Mauer-President-Safe-Lock-ZP-8-Lever-120mm-Keys). No false-gate source. The additional control lever is not an R17 blocker.
+2. **Lowe and Fletcher 3007 (`8625f848`). Conflict recorded, no count picked, kept UNSCORED.** `data/lpu_snapshot.json` version is "7 lever". Safe Ventures lists a pick for the "3007 8 & 11 Lever" (https://public.safeventures.com/tools/125_lowe-&-fletcher-3007-8-&-11-lever-pin-&-pipe-pick/). No false-gate source.
+3. **ABUS Plus, no butterfly (`b8350900`) and ABUS X-Plus (`c9d6d06d`). Kept UNSCORED.** No exact disc count. "Typically" and "I believe" are not accepted.
+4. **ASSA Desmo RCX (`93c49314`). Kept UNSCORED.** The 8-slider Desmo false gates are not copied onto the RCX. The LPU version says 10 sliders.
+5. **Fichet 450 / 484, 4–6 mastered (`58cbc037`). Kept as levers.** The wafer recode of the 0- and 1-mastered rows is not copied. Still UNSCORED: the mastered count is a range.
+
 ## Decisions needed
 
-Not applied. A recommendation follows each one.
-
-1. **Mauer President count.** The snapshot says 7 levers. A dealer lists the 71111 as 8 levers. No false-gate source. Recommendation: keep UNSCORED until one source states both the count and the gate shape.
-2. **Lowe and Fletcher 3007 count.** The snapshot says 7 levers. A pick listing covers an 8-lever and an 11-lever 3007. Recommendation: record the conflict and do not pick a count.
-3. **ABUS Plus and X-Plus disc counts.** No source states an exact number. Recommendation: leave both UNSCORED. Do not use "typically" or "I believe."
-4. **ASSA Desmo RCX.** The 8-slider Desmo has published false gates. The RCX version says 10 sliders and does not say it shares those gates. Recommendation: do not copy the 8-slider shape onto the RCX.
-5. **Fichet 450, 4–6 mastered.** This Brown row is still tagged levers, like the Red 2–3 mastered row. The 0- and 1-mastered rows were recoded as wafers. Recommendation: do not copy that recode until a source says this variant is the wafer pack.
+None.
 
