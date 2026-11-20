@@ -113,7 +113,7 @@ def worksheet_sheets():
              why='Same inputs the v2 worksheet supplied, and v3.1 still scores them: 7 pin, gin, matched countermilling, rank 5.',
              pred=lambda e: 'ASSA 700' in lock_name(e) and 'gin drivers' in version(e).lower() and 'matched sleeve' in version(e).lower()),
         dict(title='ASSA Twin 6000', v23=55,
-             why='The sheet uses false-gated side pins (rank 6). Lockwiki says the side pins are serrated (rank 2). Sourced inputs replace the check (R16). The gin-driver sibling is a different LPU row and is also 40.',
+             why='The sheet uses false-gated side pins (rank 6). Lockwiki says the side pins are serrated. 3.2.3 does not treat serrations as a slider rank, so the barrel row and the gin-driver sibling are both UNSCORED. The missing input is the slider gate shape.',
              pred=lambda e: 'Twin 6000' in lock_name(e) and 'barrel' in version(e).lower()),
         dict(title='Abloy Classic', v23=38,
              why='The sheet uses n=9, which is the formula check. Abloy publishes 5 to 11 discs. v3.1 scores that bounded range (R16, R26). 38 is the check, not the lock score. It sits inside 22–46.',
@@ -425,7 +425,7 @@ def build_report():
     a('')
     a('**Holds.** Protec2 is still 68. EVVA 3KS is still 62. Chubb 110 is still 26. ASSA 700 Red is still 24 and the Blue spool variant is still 14. BiLock 12 unmastered is still 62, now provisional. Black 4–5 still has no Active sidebar (0 of 13). Disc blocker system and Disc controller are still 3 each. Curtain is still 31 tags, Under Review is still 64, and the exact "Sprung sliders" tag is still 23. The curtain rule is still not in the formula. Fichet 787 still has no invented blocker. Yuema 750, Kaba Micro, and the Kaba range picks are still unscored.')
     a('')
-    a('**Changed.** Mersey 14 is 82, not 72. Fichet 450 with 0 mastered is 57 on two wafer rows, not 52 on 8 levers plus a fence. Twin 6000 (barrel) is 40 on serrated side pins, not 55 on false-gated side pins. Abloy Classic is the range 22–46, not the check value 38. The best-15 point total is %d, which clears the fixed threshold 760, so Grandmaster is no longer out of reach on points. Black gating on this snapshot is 28/101, not 50%% and not exactly 27%%. Pump/push is %d locks, not 6. Trap is unranked, not rank 6. Yellow/Orange/Green curtains are %d, not 12.' % (total, pump_n, yog))
+    a('**Changed.** Mersey 14 is 82, not 72. Fichet 450 with 0 mastered is 57 on two wafer rows, not 52 on 8 levers plus a fence. Twin 6000 (barrel) is UNSCORED: serrated side pins are not a slider rank (3.2.3), not 55 on false-gated side pins. Abloy Classic is the range 22–46, not the check value 38. The best-15 point total is %d, which clears the fixed threshold 760, so Grandmaster is no longer out of reach on points. Black gating on this snapshot is 28/101, not 50%% and not exactly 27%%. Pump/push is %d locks, not 6. Trap is unranked, not rank 6. Yellow/Orange/Green curtains are %d, not 12.' % (total, pump_n, yog))
     a('')
     a('**Can\'t be tested.** The Kwikset/Schlage 5-pin sheet names a class, not a lock. Appendix D\'s 24% shape-term rate has no published tag list. The live-site total of 964 cannot be checked against this snapshot. Whether a person has earned a title cannot be checked: there is no picker log. The interactive-element bench test (28 versus 19) has no outcome in the repo.')
     a('')

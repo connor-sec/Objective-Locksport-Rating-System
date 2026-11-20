@@ -17,7 +17,7 @@ The v2.3 score is the number printed in `OLRS_worksheet_pack.md`. The v3.1 score
 | Kaba Micro (`c81ca385`) | 11 | UNSCORED — n (part count not stated) | changed | The sheet itself says the page gives no pin or row count and still uses n=6. v3.1 leaves it UNSCORED (R1). |
 | Mul-T-Lock Jr / Classic / Interactive (5 stacks) (`3335df97`) | 28 | UNSCORED — pin-in-pin inner/outer counts | changed | The sheet merges inner and outer pins to n=10 and adds a blocker. v3.1 will not score pin-in-pin until both counts are sourced (R20). |
 | ASSA 700 (barrel + countermilled) (`ef4e0295`) | 24 | 24 | holds | Same inputs the v2 worksheet supplied, and v3.1 still scores them: 7 pin, gin, matched countermilling, rank 5. |
-| ASSA Twin 6000 (`55053299`) | 55 | 40 | changed | The sheet uses false-gated side pins (rank 6). Lockwiki says the side pins are serrated (rank 2). Sourced inputs replace the check (R16). The gin-driver sibling is a different LPU row and is also 40. |
+| ASSA Twin 6000 (`55053299`) | 55 | UNSCORED — shape of slider row not stated. Lockwiki ASSA Twin 6000: 5 side pins are serrated above and below the true gate. Serrations are not a slider rank (Connor, 2026-11-19). A false gate is not stated. | changed | The sheet uses false-gated side pins (rank 6). Lockwiki says the side pins are serrated. 3.2.3 does not treat serrations as a slider rank, so the barrel row and the gin-driver sibling are both UNSCORED. The missing input is the slider gate shape. |
 | Abloy Classic (`da09d849`) | 38 | 22–46 (SCORED_RANGE, LDS = 22) | changed | The sheet uses n=9, which is the formula check. Abloy publishes 5 to 11 discs. v3.1 scores that bounded range (R16, R26). 38 is the check, not the lock score. It sits inside 22–46. The old point 38 lies inside the range but is not the published score. |
 | Abloy Protec2 (`e87f0ca2`) | 68 | 68 | holds | Same construction: 11 discs, disc-blocking +1, disc-controller blocker. |
 | EVVA 3KS (`f7452b9f`) | 62 | 62 | holds | Same construction: two banks of 6 false-gated sliders. The LPU belt is now Black 1, not Purple. The number did not move. |
@@ -118,7 +118,7 @@ In the snapshot as Unranked, and not in the score files: `c1c7e9d2` (Unranked, c
 
 Section 4 says the 16 scored locks total 622 across a best 15, and that International Master (720) and Grandmaster (920) cannot be earned yet. The best 15 of those worksheet scores is **622**, which matches 622. 622 is below 920, so that claim was true of the worksheet set under the old threshold.
 
-v3.1 uses a fixed Grandmaster threshold of **760**, not 920. Exact SCORED locks now: **55**. Sum of every exact LDS: **1901**. Top 15 exact scores, max 2 per product line: **903**. Locks at 55+: **10**. Locks at 68+: **3**.
+v3.1 uses a fixed Grandmaster threshold of **760**, not 920. Exact SCORED locks now: **53**. Sum of every exact LDS: **1821**. Top 15 exact scores, max 2 per product line: **903**. Locks at 55+: **10**. Locks at 68+: **3**.
 
 The published top 15 is 903, which is above 760 and above 720. The point gates in the old title table that can be checked from scores — 3 locks at 55+, 1 lock at 68+, and a best-15 total — are met by the corpus. The claim that Grandmaster is unreachable on points does **not** hold under v3.1. Whether any one picker has the opens is not in this repo, so the "cannot be earned yet" sentence about people can't be tested.
 
@@ -155,7 +155,7 @@ Section 4's catalogue sizes (pin 438, dimple 251, lever 109, slider 74, disc 37,
 | Wafer | 28 |
 | Pump/push | 43 |
 
-Wafer and disc are still the thin classes. The specific catalogue numbers do not hold. "Scoreable from published detail" was their browser census, not a list we can rerun. Current exact scores plus ranges are 67 locks, not their pin-80 / dimple-63 / lever-46 figures.
+Wafer and disc are still the thin classes. The specific catalogue numbers do not hold. "Scoreable from published detail" was their browser census, not a list we can rerun. Current exact scores plus ranges are 65 locks, not their pin-80 / dimple-63 / lever-46 figures.
 
 ## e. Addendum A-1 corrections
 
@@ -181,7 +181,7 @@ Wafer and disc are still the thin classes. The specific catalogue numbers do not
 
 **Holds.** Protec2 is still 68. EVVA 3KS is still 62. Chubb 110 is still 26. ASSA 700 Red is still 24 and the Blue spool variant is still 14. BiLock 12 unmastered is still 62, now provisional. Black 4–5 still has no Active sidebar (0 of 13). Disc blocker system and Disc controller are still 3 each. Curtain is still 31 tags, Under Review is still 64, and the exact "Sprung sliders" tag is still 23. The curtain rule is still not in the formula. Fichet 787 still has no invented blocker. Yuema 750, Kaba Micro, and the Kaba range picks are still unscored.
 
-**Changed.** Mersey 14 is 82, not 72. Fichet 450 with 0 mastered is 57 on two wafer rows, not 52 on 8 levers plus a fence. Twin 6000 (barrel) is 40 on serrated side pins, not 55 on false-gated side pins. Abloy Classic is the range 22–46, not the check value 38. The best-15 point total is 903, which clears the fixed threshold 760, so Grandmaster is no longer out of reach on points. Black gating on this snapshot is 28/101, not 50% and not exactly 27%. Pump/push is 43 locks, not 6. Trap is unranked, not rank 6. Yellow/Orange/Green curtains are 11, not 12.
+**Changed.** Mersey 14 is 82, not 72. Fichet 450 with 0 mastered is 57 on two wafer rows, not 52 on 8 levers plus a fence. Twin 6000 (barrel) is UNSCORED: serrated side pins are not a slider rank (3.2.3), not 55 on false-gated side pins. Abloy Classic is the range 22–46, not the check value 38. The best-15 point total is 903, which clears the fixed threshold 760, so Grandmaster is no longer out of reach on points. Black gating on this snapshot is 28/101, not 50% and not exactly 27%. Pump/push is 43 locks, not 6. Trap is unranked, not rank 6. Yellow/Orange/Green curtains are 11, not 12.
 
 **Can't be tested.** The Kwikset/Schlage 5-pin sheet names a class, not a lock. Appendix D's 24% shape-term rate has no published tag list. The live-site total of 964 cannot be checked against this snapshot. Whether a person has earned a title cannot be checked: there is no picker log. The interactive-element bench test (28 versus 19) has no outcome in the repo.
 

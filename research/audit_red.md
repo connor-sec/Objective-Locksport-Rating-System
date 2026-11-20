@@ -19,7 +19,7 @@ Reproduction: `python3 src/olrs.py --verify` checks the ledger, including these 
 
 The new score is MIWA LS7 (`814c5368`), LDS 28, provisional. The catalogue states 7 tumblers and a grooved anti-pick tumbler against the true notch. ASSA 600 (`29ab2852`) stays 21 and drops `lpu_only`. MIWA E6 and 83EC are split because the catalogue gives them different key-dimple counts. Both stay UNSCORED.
 
-Version 3.2.2 applies the Red decisions below. No score moved. The S&G 4440 specimen is a new UNSCORED row, so UNSCORED goes up by one.
+Version 3.2.3 records the final Red calls. No Red LDS moved. Two Black Twin 6000 rows go from 40 to UNSCORED. Top 15 stays 903, and 760 is still reached.
 
 ## Per lock
 
@@ -34,11 +34,11 @@ Version 3.2.2 applies the Red decisions below. No score moved. The S&G 4440 spec
 | `e3bd3faf` | ASSA 700 | UNSCORED | no | No new published count. Missing: n (LPU gives a range: 7 pin, with gin/tree pins and matching countermilling in ≥ 4 chambers, < 2 tree pins) |
 | `ef4e0295` | ASSA 700 / Ruko 700 | 24 | no | No change. 24, lpu_only already no. n=7 is the author worksheet. |
 | `75fb1e5c` | ASSA dp2400 / ASSA dp10 / TrioVing System 10 / Ruko DP2 | 51 | yes | No change. 51, lpu_only yes. 6 pins and 4 sliders are the LPU version. No independent source found. |
-| `6033c67a` | ASSA Twin 6000 | UNSCORED | no | No new published count. Missing: mechanism has no position count in table: Sidebar |
+| `6033c67a` | ASSA Twin 6000 | UNSCORED | no | Already UNSCORED. Sidebar has no position count. This row does not score serrated side pins. |
 | `5b60be8a` | Australian Lock Co. BiLock | 44–49 | yes | No change. 44-49 provisional, lpu_only yes. 12 sliders are Lockwiki. Mastered 3-4 is the LPU version. |
 | `9eb3e9c4` | Banham m2002 | UNSCORED | no | No new published count. Missing: n (part count not stated) |
 | `3af2407a` | BKS Janus | UNSCORED | no | No new published count. Missing: n (LPU gives a range: < 13 pins) |
-| `c640fe2c` | Bramah Modern 7 Wafer | UNSCORED | no | Still UNSCORED. Recoded pump -> 7 sliders (decision 1, Matt Blaze "Bramah Locks"). Blaze says a false notch is "usually" present. "Usually" is not a stated shape. |
+| `c640fe2c` | Bramah Modern 7 Wafer | UNSCORED | no | Decided. Stays UNSCORED. Recoded pump -> 7 sliders. The shallow notch is not a false gate. |
 | `ab1cdc56` | Chubb 110 (3g110) / Union 110 (3g110) | 26 | yes | No change. 26, lpu_only yes. 5 levers and false gates are LPU. The curtain is not an input (R25). |
 | `9bb97454` | CISM Atlas | UNSCORED | no | No new published count. Missing: per-row part counts / row relationship for multi-mechanism lock (Magnet+Pump/push) |
 | `add0b067` | Clavis T-20 | UNSCORED | no | No new published count. Missing: n (LPU gives a range: 15-19 pins) |
@@ -106,18 +106,16 @@ Version 3.2.2 applies the Red decisions below. No score moved. The S&G 4440 spec
 
 Applied in 3.2.2. No score moved.
 
-1. **Bramah. Recoded to sliders.** `c640fe2c` is 7 sliders, from Matt Blaze, "Bramah Locks" (21 April 2003, revised 1 May 2003), https://www.mattblaze.org/photos/misc/bramah/ : "The current design uses seven sliders." The same page says "a shallow notch is usually also present to frustrate picking" (a false notch). "Usually" is not a stated shape for every lock, the same as "typically" for ABUS Plus, so the row stays UNSCORED. See decisions needed, item 1.
+1. **Bramah. Recoded to sliders, and the shallow notch is not a false gate.** `c640fe2c` is 7 sliders, from Matt Blaze, "Bramah Locks" (21 April 2003, revised 1 May 2003), https://www.mattblaze.org/photos/misc/bramah/ : "The current design uses seven sliders." The shallow notch is not a false gate. The row stays UNSCORED.
 2. **Kromer Novum. Kept UNSCORED.** The control lever is not counted as an R17 blocker. No source says it is the Novum's lever or that it gives no feedback.
-3. **S&G 4440. Split.** `2ff8a738` is the series and stays UNSCORED: no series count. `2ff8a738-specimen` is the one picked lock: 5 serrated guard levers plus 6 serrated renter levers, from the picker's video description. It is UNSCORED: serrated is not a lever rank, and no source states a false gate for the specimen. See `data/README.md` and decisions needed, item 2.
+3. **S&G 4440. Split, and the series false-gate tag is not applied to the specimen.** `2ff8a738` is the series and stays UNSCORED: no series count. `2ff8a738-specimen` is the one picked lock: 5 serrated guard levers plus 6 serrated renter levers. It stays UNSCORED. Serrated is not a lever rank, and the LPU "False gates" tag on the series is not copied onto the specimen.
 4. **Fichet 450 / 484, 2–3 mastered. Kept as levers.** The version says mastered levers. The wafer recode of the 0- and 1-mastered rows is not copied. Still UNSCORED: the mastered count is a range.
 5. **Hori Trident, spool drivers. Kept UNSCORED.** The 15-pin, 3-direction case is not tied to this version. Same as the Black T-spool row.
 6. **Mauer Praetor B. Both counts recorded, kept UNSCORED.** `data/lpu_snapshot.json` says "10 levers". The v2.3-era LPU extract `archive/v2.3-research/lpu_index_926.json` says "11 lever". No false-gate source.
 7. **Picard Vigie / Héraclès Périclès. Both counts recorded, kept UNSCORED.** LPU says "7 pins, euro profile". The dealer says "Cylindre Héraclès à pompe 6 ailettes". Pump shape is still missing.
+8. **ASSA Twin 6000 serrated side pins are not a slider rank.** Same ruling as the Black serrations. `55053299` (Black 1) and `104776ef` (Black 2) go from 40 to UNSCORED. The missing input is the slider gate shape. Red `6033c67a` and Black `f777a3f2` were already UNSCORED. No other belt has a Twin 6000 row scored that way. Top 15 stays 903. Threshold 760 stays reached.
 
 ## Decisions needed
 
-Found while applying the decisions above. Not applied.
-
-1. **Bramah false notch.** Blaze says a false notch is "usually also present". If that counts as a stated false gate, `c640fe2c` is 7 sliders at rank 6 and scores 28. It would be provisional if the one shared spring counts as sprung sliders. The scorer already treats "usually" as not exact (`RANGE` in `src/olrs.py`), so it is not applied.
-2. **S&G 4440 specimen false gates.** The LPU series row is tagged "False gates". If that tag is carried to the specimen (`lpu_only` yes), the specimen is two lever rows at rank 7 and scores 73 with the rows multiplied, or 57 if the guard and renter stacks were merged into one 11-lever row (the README merge rule, which the scorer does not use). Either would enter the top 15. Not applied: the specimen source names serrated levers only.
+None.
 

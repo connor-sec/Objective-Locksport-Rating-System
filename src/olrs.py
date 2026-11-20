@@ -36,7 +36,7 @@ def lds(rows,blocker=False):
 # (name, rows, blocker, expected).  v3 values; v1 values in REFS_V1 for the record.
 REFS=[('Master Lock #5',[(4,'pin',1)],0,2),('Abloy Classic',[(9,'disc',6)],0,38),
  ('Kaba Penta',[(17,'dimple',4)],0,39),('Fichet 450',[(5,'wafer',6),(5,'wafer',6)],0,57),
- ('ASSA Twin 6000',[(6,'pin',5),(5,'slider',2)],0,40),('BiLock 12 unmastered',[(6,'slider',6),(6,'slider',6)],0,62),
+ ('6 pin r5 x 5 slider r2',[(6,'pin',5),(5,'slider',2)],0,40),('BiLock 12 unmastered',[(6,'slider',6),(6,'slider',6)],0,62),
  ('Abloy Protec2',[(11,'disc',7)],1,68),('NATO Mersey 14',[(14,'lever',7)],1,82)]
 REFS_V1=[('Fichet 450',[(8,'lever',7)],1,52),('ASSA Twin 6000',[(6,'pin',5),(5,'slider',6)],0,55)]
 def check_refs(verbose=True):
@@ -351,10 +351,10 @@ DET='https://daniellucian.com/library/chubb-detector-lock/ (1847 "Definitive" De
 MIWA9='https://online.flipbuilder.com/bnqk/lhtg/files/basic-html/page69.html (MIWA catalogue: U9 rotary tumblers, 4 depth steps)'
 MIWAPR='https://online.flipbuilder.com/bnqk/lhtg/files/basic-html/page70.html (MIWA catalogue: PR 11 rotary tumblers, main 4-step, side 2-step, "anti-picking" tumblers)'
 V3 = {
- '55053299': lambda L: S([(6,'pin',5),(5,'slider',2)],'6 pin barrel x 5 slider serrated','0 (none stated)','none',False,
-     L+' (6 barrel drivers, serrated milling, 5 side pins, active sidebar); side pins serrated: '+TWIN6),
- '104776ef': lambda L: S([(6,'pin',5),(5,'slider',2)],'6 pin gin+undercut milling x 5 slider serrated','0 (none stated)','none',False,
-     L+' (gin drivers, undercut milling, 6 stacks, 5 side pins); side pins serrated: '+TWIN6),
+ '55053299': lambda L: U('shape of slider row not stated. Lockwiki ASSA Twin 6000: 5 side pins are serrated above and below the true gate. Serrations are not a slider rank (Connor, 2026-11-19). A false gate is not stated.',
+     TWIN6),
+ '104776ef': lambda L: U('shape of slider row not stated. Lockwiki ASSA Twin 6000: 5 side pins are serrated above and below the true gate. Serrations are not a slider rank (Connor, 2026-11-19). A false gate is not stated.',
+     TWIN6),
  'c8694f3a': lambda L: S([(6,'pin',5),(5,'slider',6)],'6 pin gin+undercut milling x 5 finger pin (slider) false gate','0 (none stated)','none',False,
      L+' (gin drivers, undercut milling, 6 stacks, 5 side pins); finger pins with false gates above and below true gate: '+LW2+'ASSA_Twin_V-10',
      'non-rotating finger pins treated as sliders. R27 (2026-11-19) uses the same treatment for rotating finger pins and marks those scores provisional. This row predates R27 and stays 55.'),

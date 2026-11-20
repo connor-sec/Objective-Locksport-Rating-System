@@ -6,13 +6,13 @@ OLRS gives a lock a **Lock Difficulty Score (LDS, 0–100)**. The score is compu
 > On the public LPU evidence that exists, the correlation between the fitted difficulty and the LDS is **0.12**, and the 95% interval **−0.08 to 0.34** crosses zero (`research/empirical/results.md`). That check does not support the score.
 > The bench study in `research/empirical/data_collection_design.md` is the main step from here to a credible number. Treat every score as a draft and challenge it.
 
-Current version: **3.2.2** (data). 3.2.0 ranked rotating finger pins as sliders. History is in `CHANGELOG.md`. Open decisions that remain are in `OPEN_QUESTIONS.md`. The rules are in `RULES.md`.
+Current version: **3.2.3** (data). 3.2.0 ranked rotating finger pins as sliders. History is in `CHANGELOG.md`. Open decisions that remain are in `OPEN_QUESTIONS.md`. The rules are in `RULES.md`.
 
 ## Current numbers (v3)
 
 | | |
 |---|---|
-| Black + Red belt locks (175 LPU entries, 177 score rows after the Disklock and E6 splits) | **27 SCORED / 6 SCORED_RANGE / 144 UNSCORED** |
+| Black + Red belt locks (175 LPU entries, 178 score rows after the Disklock, E6, and S&G splits) | **25 SCORED / 6 SCORED_RANGE / 147 UNSCORED** |
 | SCORED at LDS 55+ / 68+ | **10 / 3** (exact scores only; a range is not in this count) |
 | Sum of top 15 SCORED (max 2 per product line) | **903** |
 | Grandmaster threshold | **760** (fixed, revisable). Reached. |
@@ -62,13 +62,13 @@ The formula reproduces all of these exactly (`python3 src/olrs.py --check`).
 | Abloy Classic | 9 disc, false gate. **Formula check only.** Abloy and Lockwiki say 5 to 11 discs, not 9. | 38 | **38** |
 | Kaba Penta | 17 dimple, rank 4. **Formula check only.** No scored row uses 17. | 39 | **39** |
 | Fichet 450 | v1: 8 lever r7 + blocker → v3: **2 × 5 wafers, false gate, released together, no blocker** | 52 | **57** |
-| ASSA Twin 6000 | v1: 6 pin r5 × 5 slider false gate → v3: **6 pin r5 × 5 serrated side pins** | 55 | **40** |
+| 6 pin r5 × 5 slider r2 | Arithmetic only. **Not the Twin 6000 score.** 3.2.3 leaves those rows UNSCORED: serrations are not a slider rank. | 55 | **40** |
 | BiLock 12 unmastered | 2 × 6 slider false gate. Lockwiki and *Beating the BiLock* state this geometry. The lock is scored **62**, `provisional=yes`. | 62 | **62** |
 | Abloy Protec2 | 11 disc r7 + blocker | 68 | **68** |
 | NATO Mersey 14 | 14 lever r7 + bolt-lock blocker. **3.1.0 changed the expected value from 72 to 82.** | 72 | **82** |
 
 Why the two changed:
-- **Twin 6000:** Lockwiki (citing US 4,393,673) says the side pins are serrated above and below the true gate, not false-gated.
+- **Twin 6000:** Lockwiki says the side pins are serrated above and below the true gate. 3.2.3 does not rank serrations as sliders, so the lock is UNSCORED. The 40 is only the arithmetic of a rank-2 slider row.
 - **Fichet 450:** Lockwiki *Fichet 480* and protectvol.online.fr say 10 wafers, 5 per side, each side with its own sidebar. Neither describes a fence blocker.
 
 ## Sprung sliders (provisional, applied in 3.1.0)

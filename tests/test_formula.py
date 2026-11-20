@@ -57,7 +57,7 @@ def test_eight_reference_checks():
         'Abloy Classic': 38,
         'Kaba Penta': 39,
         'Fichet 450': 57,
-        'ASSA Twin 6000': 40,
+        '6 pin r5 x 5 slider r2': 40,
         'BiLock 12 unmastered': 62,
         'Abloy Protec2': 68,
         'NATO Mersey 14': 82,

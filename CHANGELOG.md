@@ -4,6 +4,21 @@ All score changes are listed as old → new. Summary lines use the same rules ea
 
 From 3.0.0 onward the version numbers are semantic versions. A rule change is a minor version. A data correction is a patch. The v1, v2, and v3 headings below are the pre-semver series.
 
+## 3.2.3: 2026-11-19, serrated side pins are not sliders
+
+Decisions by Connor. Data only, no rule change, so the patch version moves 3.2.2 → 3.2.3.
+
+- Bramah (`c640fe2c`) stays UNSCORED. The shallow notch is not a false gate.
+- S&G 4440 specimen (`2ff8a738-specimen`) stays UNSCORED. The series "False gates" tag is not applied to it.
+- Serrated side pins are not a slider rank. Every Twin 6000 row that scored them that way is UNSCORED. The missing input is the slider gate shape.
+
+| LPU id | Belt | Old | New |
+|---|---|---:|---|
+| 55053299 | Black 1 | 40 | UNSCORED |
+| 104776ef | Black 2 | 40 | UNSCORED |
+
+No other belt has a Twin 6000 row scored that way. Red `6033c67a` and Black `f777a3f2` were already UNSCORED (sidebar has no position count). Top 15 stays 903. Threshold 760 stays reached.
+
 ## 3.2.2: 2026-11-19, Red-belt decisions
 
 Decisions by Connor. Data only, no rule change, so the patch version moves 3.2.1 → 3.2.2. No LDS moved. Top 15 stays 903.
