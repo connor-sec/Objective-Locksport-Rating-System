@@ -522,7 +522,7 @@ efca4bf9,Green,Yale 1000 / Yale 1500,,,,n,,,,,UNSCORED,n (part count not stated)
 34532c45,Green,Yardeni 6,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/34532c45.html,no,no
 4f6bcdb7,Green,Zarker J45/J45S,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/4f6bcdb7.html,no,no
 80667814,Orange,"ABUS 24/70 Diskus (normal pin-tumbler, not dimple)",,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/80667814.html,no,no
-18ecc45b,Orange,ABUS 41 (40mm or larger (5 pins)),,,,n,,,,,UNSCORED,pin/dimple shape not stated (LPU does not tag standard pins),https://lpubelts.com/locks/18ecc45b.html,no,no
+18ecc45b,Orange,ABUS 41 (40mm or larger (5 pins)),,,,n,,,,,UNSCORED,"n conflicts, neither picked. An ABUS 41 group sheet says ""High precision 5-pin cylinder."" An older book says the laminated 41 series ""uses four mushroom pins."" Mushroom is not a rank. The current sheet does not state a pin shape.",https://mrlock.com/content/41group.pdf,no,no
 67b285d9,Orange,"ABUS 45/40 (brass body, 40mm or larger)",,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/67b285d9.html,no,no
 0feafca7,Orange,ABUS 5/45 Silver Rock,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/0feafca7.html,no,no
 16e9d2ab,Orange,ABUS 54TI/50 Titalium,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/16e9d2ab.html,no,no
@@ -537,7 +537,7 @@ afd3e51d,Orange,ABUS C51,,,,n,,,,,UNSCORED,n (part count not stated),https://lpu
 1050a58c,Orange,ABUS E100 / ABUS Ti12 Titalium / ABUS Ti14 Titalium,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/1050a58c.html,no,no
 1dc9f802,Orange,ABUS E50 / Citadel N,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/1dc9f802.html,no,no
 204d85a7,Orange,ABUS Monobloc,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/204d85a7.html,no,no
-096ded99,Orange,ABUS Pfaffenhain 310 (5 pins),,,,n,,,,,UNSCORED,barrel/gin without countermilling (not in rank table),https://lpubelts.com/locks/096ded99.html,no,no
+096ded99,Orange,ABUS Pfaffenhain 310 (5 pins),,,,n,,,,,UNSCORED,barrel/gin without countermilling (not in rank table). LPU version: 5 pins.,https://lpubelts.com/locks/096ded99.html,no,no
 bf8970de,Orange,ACE Tubular,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/bf8970de.html,no,no
 bac43ba7,Orange,ALPHA 1000 (50mm 60mm (5pins / spools)),5 pin spool,0 (none stated),none,n,4.93,10,10,10,SCORED,,https://lpubelts.com/locks/bac43ba7.html,yes,no
 e10b4a20,Orange,ASSA H5 / ASSA H7 (camlock),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/e10b4a20.html,no,no
@@ -554,10 +554,10 @@ b7b0fdbd,Orange,CISA 220/50,,,,n,,,,,UNSCORED,n (part count not stated),https://
 3b3e78b0,Orange,Cocraft 6-Pin Padlock (non-guttable version),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/3b3e78b0.html,no,no
 606275d8,Orange,Commando Peacemaker,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/606275d8.html,no,no
 99057c44,Orange,Corbin Arco Cromato,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/99057c44.html,no,no
-59dab099,Orange,"Defiant 5-pin Deadbolt (exterior pinning, 3 spools, 2 regular pins)",,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/59dab099.html,no,no
+59dab099,Orange,"Defiant 5-pin Deadbolt (exterior pinning, 3 spools, 2 regular pins)",,,,n,,,,,UNSCORED,"mixed pin row, rank not chosen (deferred). Version: ""3 spools, 2 regular pins."" Spool is rank 3 and regular is rank 1. No rule says which rank the row uses.",https://lpubelts.com/locks/59dab099.html,no,no
 2b948dc5,Orange,DOM RN (standard cylinder),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/2b948dc5.html,no,no
-677afce6,Orange,"Eclipse (any model) (British Standard - 5 lever, 2007+)",,,,n,,,,,UNSCORED,"n (LPU gives a range: British Standard - 5 lever, 2007+)",https://lpubelts.com/locks/677afce6.html,no,no
-26315d0f,Orange,"Eurospec (E*S) Easi-T (British Standard - 5 lever, Brass key, 2004+)",,,,n,,,,,UNSCORED,"n (LPU gives a range: British Standard - 5 lever, Brass key, 2004+)",https://lpubelts.com/locks/26315d0f.html,no,no
+677afce6,Orange,"Eclipse (any model) (British Standard - 5 lever, 2007+)",,,,n,,,,,UNSCORED,"n not applied to ""Eclipse (any model)."" The version says ""British Standard - 5 lever, 2007+."" The ""+"" is the year, not a part count. ERA false notching is a different product and is not copied. False gates on this row are the LPU tag for a class, not one model.",https://lpubelts.com/locks/677afce6.html,no,no
+26315d0f,Orange,"Eurospec (E*S) Easi-T (British Standard - 5 lever, Brass key, 2004+)",5 lever false gate,0 (none stated),lever +1 -> 7,n,8.28,26,26,26,SCORED,,"https://lpubelts.com/locks/26315d0f.html (False gates); https://brass-works.co.uk/eurospec-ldb5530pvd-easi-t-5-lever-deadlock-bs-76mm-stainless-brass.html (product details: ""5 lever BS3621 mortice deadlock""; specification table: ""Lock type | 5 lever mortice deadlock"")",yes,no
 140d2878,Orange,FAB 100,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/140d2878.html,no,no
 b5e210ec,Orange,FAB Control,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/b5e210ec.html,no,no
 5802cfb9,Orange,Fanal 5-pin padlock,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/5802cfb9.html,no,no
@@ -569,7 +569,7 @@ d7c8eec1,Orange,FUG,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts
 ed0e0d36,Orange,GTV Padlock,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/ed0e0d36.html,no,no
 3e5236c7,Orange,Heracles 5G,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/3e5236c7.html,no,no
 2bdcb8c7,Orange,IKON DS,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/2bdcb8c7.html,no,no
-d261a3ba,Orange,ISEO F5 / Gera 5600 (4 or 5 pin),,,,n,,,,,UNSCORED,pin/dimple shape not stated (LPU does not tag standard pins),https://lpubelts.com/locks/d261a3ba.html,no,no
+d261a3ba,Orange,ISEO F5 / Gera 5600 (4 or 5 pin),,,,n,,,,,UNSCORED,"n conflicts, neither picked. LPU version: ""4 or 5 pin."" Pin shape is not stated. ISEO F5 and Gera 5600 are not given separate counts.",https://lpubelts.com/locks/d261a3ba.html,no,no
 9bc8809e,Orange,Kasp 160 series Diskus,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/9bc8809e.html,no,no
 4f0e4a4b,Orange,LOB Standard,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/4f0e4a4b.html,no,no
 a5a164ad,Orange,Lockwood 110/40,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/a5a164ad.html,no,no
@@ -581,10 +581,10 @@ efc01233,Orange,Master Lock 150 / Master Lock 160 / Master Lock 9150 EURD,,,,n,,
 e2e15f47,Orange,Master Lock 532,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/e2e15f47.html,no,no
 9ca2c109,Orange,Master Lock 570 / Master Lock 575 / Master Lock 576,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/9ca2c109.html,no,no
 9441e2cc,Orange,Master Lock V-line 4150,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/9441e2cc.html,no,no
-01c9e8d1,Orange,Medeco KeyMark,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/01c9e8d1.html,no,no
+01c9e8d1,Orange,Medeco KeyMark,,,,n,,,,,UNSCORED,"n conflicts, neither picked. Lockwiki: the KeyMark ""uses six pin stacks"" and ""No security pins are used."" A core listing offers KeyMark in 5 or 6 pins. X4 spool pins are a different product and are not copied.",https://www.lockwiki.com/index.php/Medeco_KeyMark,no,no
 03296063,Orange,Phillips 113 Padlock,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/03296063.html,no,no
 96fe36b5,Orange,Reliabilt LOTO,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/96fe36b5.html,no,no
-ea1d1d8c,Orange,Schlage Everest,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/ea1d1d8c.html,no,no
+ea1d1d8c,Orange,Schlage Everest,,,,n,,,,,UNSCORED,n (part count not stated) for Schlage Everest. A Primus Everest listing says two sets of 6 pins and a 6 finger-pin sidebar. That is a different product and is not copied.,https://www.fergusonhome.com/schlage-20-740e/s1224807,no,no
 50fdf847,Orange,Schlage Original F-series KiK with collapsible bible,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/50fdf847.html,no,no
 74f65a9c,Orange,SIB,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/74f65a9c.html,no,no
 029fef1f,Orange,SMB,,,,n,,,,,UNSCORED,locking mechanism not listed,https://lpubelts.com/locks/029fef1f.html,no,no
@@ -597,7 +597,7 @@ ecd83598,Orange,Trimas,,,,n,,,,,UNSCORED,n (part count not stated),https://lpube
 0b603755,Orange,Wilka 1400 / Wilka STR (5-pin short version),,,,n,,,,,UNSCORED,pin/dimple shape not stated (LPU does not tag standard pins),https://lpubelts.com/locks/0b603755.html,no,no
 07d4fec6,Orange,Wilka standard profile (5 pin),,,,n,,,,,UNSCORED,pin/dimple shape not stated (LPU does not tag standard pins),https://lpubelts.com/locks/07d4fec6.html,no,no
 8c0171f9,Orange,Winkhaus AZ,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/8c0171f9.html,no,no
-ab17daa6,Orange,Winkhaus VS 5 (5 pin),,,,n,,,,,UNSCORED,shape not in rank table: trap element,https://lpubelts.com/locks/ab17daa6.html,no,no
+ab17daa6,Orange,Winkhaus VS 5 (5 pin),,,,n,,,,,UNSCORED,shape not in rank table: trap element. LPU version: 5 pin. Trap element stays unranked.,https://lpubelts.com/locks/ab17daa6.html,no,no
 222bd1fa,Orange,Yale 112,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/222bd1fa.html,no,no
 fb246ac0,Orange,Yale 122/50,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/fb246ac0.html,no,no
 0f0dcd42,Orange,Yale 125/40,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/0f0dcd42.html,no,no

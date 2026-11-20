@@ -4,6 +4,14 @@ All score changes are listed as old → new. Summary lines use the same rules ea
 
 From 3.0.0 onward the version numbers are semantic versions. A rule change is a minor version. A data correction is a patch. The v1, v2, and v3 headings below are the pre-semver series.
 
+## 3.2.10: 2026-11-19, Orange-belt data
+
+No rule change. The patch version moves 3.2.9 → 3.2.10. Top 15 stays 903. No earlier LDS moved.
+
+- Eurospec Easi-T (`26315d0f`) UNSCORED → 26. A dealer page body says "5 lever BS3621 mortice deadlock." False gates are the LPU feature, so `lpu_only` yes. Not provisional.
+- Defiant (`59dab099`) stays UNSCORED. The version is 3 spools and 2 regular pins. The mixed-pin rule is still deferred.
+- Orange is 3 SCORED, 0 SCORED_RANGE, 81 UNSCORED.
+
 ## 3.2.9: 2026-11-19, Purple decisions recorded
 
 Decisions by Connor. No rule change. The patch version moves 3.2.8 → 3.2.9. Top 15 stays 903.

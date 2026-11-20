@@ -613,6 +613,29 @@ PURPLE = {
  'dd1bf2af': lambda L: U(SK_SC1, SMART_GENS),
 }
 OV.update(PURPLE)
+# Orange audit (2026-11-19).
+EASI='https://brass-works.co.uk/eurospec-ldb5530pvd-easi-t-5-lever-deadlock-bs-76mm-stainless-brass.html'
+ORANGE = {
+ '26315d0f': lambda L: S([(5,'lever',7)],'5 lever false gate','0 (none stated)','lever +1 -> 7',False,
+     L+' (False gates); '+EASI+' (product details: "5 lever BS3621 mortice deadlock"; specification table: "Lock type | 5 lever mortice deadlock")'),
+ '59dab099': lambda L: U('mixed pin row, rank not chosen (deferred). Version: "3 spools, 2 regular pins." Spool is rank 3 and regular is rank 1. No rule says which rank the row uses.',
+     L),
+ '18ecc45b': lambda L: U('n conflicts, neither picked. An ABUS 41 group sheet says "High precision 5-pin cylinder." An older book says the laminated 41 series "uses four mushroom pins." Mushroom is not a rank. The current sheet does not state a pin shape.',
+     'https://mrlock.com/content/41group.pdf'),
+ '01c9e8d1': lambda L: U('n conflicts, neither picked. Lockwiki: the KeyMark "uses six pin stacks" and "No security pins are used." A core listing offers KeyMark in 5 or 6 pins. X4 spool pins are a different product and are not copied.',
+     'https://www.lockwiki.com/index.php/Medeco_KeyMark'),
+ 'd261a3ba': lambda L: U('n conflicts, neither picked. LPU version: "4 or 5 pin." Pin shape is not stated. ISEO F5 and Gera 5600 are not given separate counts.',
+     L),
+ '677afce6': lambda L: U('n not applied to "Eclipse (any model)." The version says "British Standard - 5 lever, 2007+." The "+" is the year, not a part count. ERA false notching is a different product and is not copied. False gates on this row are the LPU tag for a class, not one model.',
+     L),
+ 'ea1d1d8c': lambda L: U('n (part count not stated) for Schlage Everest. A Primus Everest listing says two sets of 6 pins and a 6 finger-pin sidebar. That is a different product and is not copied.',
+     'https://www.fergusonhome.com/schlage-20-740e/s1224807'),
+ '096ded99': lambda L: U('barrel/gin without countermilling (not in rank table). LPU version: 5 pins.',
+     L),
+ 'ab17daa6': lambda L: U('shape not in rank table: trap element. LPU version: 5 pin. Trap element stays unranked.',
+     L),
+}
+OV.update(ORANGE)
 
 def append_product_splits(rows):
     """Disklock Novel, then MIWA 83EC, then the S&G 4440 specimen. Each suffix stays traceable to the LPU id."""

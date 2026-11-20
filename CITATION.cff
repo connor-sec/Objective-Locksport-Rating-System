@@ -5,11 +5,10 @@ type: dataset
 authors:
   - family-names: Haft
     given-names: Connor
-version: 3.2.9
+version: 3.2.10
 date-released: 2026-11-19
 repository-code: https://github.com/connor-sec/Objective-Locksport-Rating-System
 abstract: >-
   Lock Difficulty Score (LDS), a 0–100 score computed from a lock's published
-  construction. Version 3.2.9 returns the ASSA 600 oval to UNSCORED
-  and records five unscored SmartKey generations. The Desmo 6 stays 36
-  and the Western Electric 29B stays 26. The top 15 stays 903.
+  construction. Version 3.2.10 scores the Eurospec Easi-T at 26.
+  No earlier score moved. The top 15 stays 903.
