@@ -8,16 +8,16 @@ Reproduction: `python3 src/olrs.py --verify` checks the ledger. Rules used are v
 
 | | Before this pass | After |
 |---|---:|---:|
-| SCORED | 2 | 3 |
+| SCORED | 2 | 4 |
 | SCORED_RANGE | 0 | 0 |
-| UNSCORED | 82 | 81 |
-| lpu_only on a scored or ranged row | 2 | 3 |
-| Newly scored | — | 1 |
+| UNSCORED | 82 | 80 |
+| lpu_only on a scored or ranged row | 2 | 4 |
+| Newly scored | — | 2 |
 | Score that moved | — | none |
 | Mixed-pin rows | — | 1 |
 | Top 15 / threshold 760 | 903, reached | unchanged |
 
-The top 15 is the Black and Red exact scores only. Eurospec Easi-T (`26315d0f`) is 26 and does not enter it. No earlier LDS moved.
+The top 15 is the Black and Red exact scores only. Eurospec Easi-T (`26315d0f`) is 26. Defiant exterior (`59dab099`) is 7. Neither enters the top 15. No earlier LDS moved. Defiant interior (`5f600c8e`, Yellow) is 5, from "1 spool, 4 regular pins," f_eff=0.9334, `lpu_only` yes.
 
 ## Quote check
 
@@ -60,7 +60,7 @@ The top 15 is the Black and Red exact scores only. Eurospec Easi-T (`26315d0f`) 
 | `3b3e78b0` | Cocraft 6-Pin Padlock | UNSCORED | no | No published count or shape that the rules can score. Missing: n (part count not stated) |
 | `606275d8` | Commando Peacemaker | UNSCORED | no | No published count or shape that the rules can score. Missing: n (part count not stated) |
 | `99057c44` | Corbin Arco Cromato | UNSCORED | no | No published count or shape that the rules can score. Missing: n (part count not stated) |
-| `59dab099` | Defiant 5-pin Deadbolt | UNSCORED | no | UNSCORED. Mixed pin row, deferred. Version: "3 spools, 2 regular pins." No rank was chosen. |
+| `59dab099` | Defiant 5-pin Deadbolt | 7 | yes | UNSCORED -> 7. Version body: "3 spools, 2 regular pins." f_eff=0.8002. lpu_only yes. Not a title. |
 | `2b948dc5` | DOM RN | UNSCORED | no | No published count or shape that the rules can score. Missing: n (part count not stated) |
 | `677afce6` | Eclipse (any model) | UNSCORED | no | UNSCORED. The row is "Eclipse (any model)." The version's 2007+ is a year. ERA false notching is not copied. |
 | `26315d0f` | Eurospec (E*S) Easi-T | 26 | yes | UNSCORED -> 26. Body, not the page title: "5 lever BS3621 mortice deadlock" and the specification line "Lock type / 5 lever mortice deadlock." False gates are the LPU feature, so lpu_only yes. Not provisional. Curtain is not an input. |
@@ -114,7 +114,7 @@ The top 15 is the Black and Red exact scores only. Eurospec Easi-T (`26315d0f`) 
 
 ## Mixed pin
 
-One row. `59dab099` Defiant, version "3 spools, 2 regular pins." Spool is rank 3 and regular is rank 1. The deferred rule says not to choose. It stays UNSCORED.
+R29 scores a row only when every pin type has a stated count. `59dab099` is "3 spools, 2 regular pins," so it scores. `5f600c8e` is "1 spool, 4 regular pins," so it scores. `05298f91` states 14 pins but not how many are standard and how many are mushroom. `331c9d36-334` conflicts (spools except one standard pin, versus five spools, versus repinnable to 6). `72675596` states 3 spools and 3 T-pins and does not state a dimple row count. `95a9d73c` says "mostly standard." `efca4bf9` is tapered. Those stay UNSCORED.
 
 ## Mushroom pins (R28, 3.3.0)
 
@@ -136,7 +136,7 @@ Applied in 3.3.0. R28 is the rule change. The five Orange items are data decisio
 2. **ABUS 41 stays UNSCORED.** Both counts stay recorded. R28 does not pick between 5 pins and 4 mushroom pins.
 3. **Medeco KeyMark stays UNSCORED.** Lockwiki's six and the listing's 5 or 6 stay recorded. X4 spools are not copied.
 4. **ISEO F5 / Gera 5600 stays UNSCORED.** "4 or 5 pin" is not picked. The names are not split.
-5. **Defiant stays UNSCORED.** "3 spools, 2 regular pins" is still a deferred mixed-pin row. It is not a mushroom row.
+5. **Defiant is scored under R29.** "3 spools, 2 regular pins" states both counts. It is not a mushroom row. LDS 7. `lpu_only` yes.
 
 ## Decisions needed
 

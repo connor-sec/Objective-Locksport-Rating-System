@@ -6,7 +6,7 @@ OLRS gives a lock a **Lock Difficulty Score (LDS, 0–100)**. The score is compu
 > On the public LPU evidence that exists, the correlation between the fitted difficulty and the LDS is **0.12**, and the 95% interval **−0.08 to 0.34** crosses zero (`research/empirical/results.md`). That check does not support the score.
 > The bench study in `research/empirical/data_collection_design.md` is the main step from here to a credible number. Treat every score as a draft and challenge it.
 
-Current version: **3.3.0** (rule). 3.3.0 ranks a mushroom pin with a spool, at rank 3. 3.2.0 ranked rotating finger pins as sliders. History is in `CHANGELOG.md`. Open decisions that remain are in `OPEN_QUESTIONS.md`. The rules are in `RULES.md`.
+Current version: **3.3.0** (rule). 3.3.0 ranks a mushroom pin with a spool, at rank 3. When a source states how many pins of each rank are in one row, R29 uses one s and f_eff = sum(n_i × f_i) / A, then the usual row formula with n = A − mastered. A one-type row is unchanged. History is in `CHANGELOG.md`. Open decisions that remain are in `OPEN_QUESTIONS.md`. The rules are in `RULES.md`.
 
 ## Current numbers (v3)
 
@@ -16,7 +16,7 @@ Current version: **3.3.0** (rule). 3.3.0 ranks a mushroom pin with a spool, at r
 | SCORED at LDS 55+ / 68+ | **10 / 3** (exact scores only; a range is not in this count) |
 | Sum of top 15 SCORED (max 2 per product line) | **903** |
 | Grandmaster threshold | **760** (fixed, revisable). Reached. |
-| Other belts (696 entries) | **34 SCORED / 6 SCORED_RANGE / 656 UNSCORED** |
+| Other belts (696 entries) | **36 SCORED / 6 SCORED_RANGE / 654 UNSCORED** |
 
 The top 15 exact scores are NATO Mersey 14 (82), MIWA WR (78), Abloy Protec2 (68), NATO Mersey 10 (62), BiLock 12 unmastered (62), EVVA Dual 0-mastered (62), EVVA 3KS (62), Fichet 450 0-mastered (57), Abloy Disklock Pro (56), ASSA Twin v10 (55), Fichet 450 1-mastered (53), Western Electric 30C (52), Tann 10-lever (52), MIWA LB (51), ASSA dp2400 (51).
 

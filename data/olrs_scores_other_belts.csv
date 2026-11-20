@@ -6,7 +6,7 @@ da8331ef,Brown,ABUS XP20s / ABUS XP2s / ABUS XP2 / CISA AP3 / CISA AP4S / Bricar
 19fce24d,Brown,"Aegis HPC lock / Kodai G15 (18 pin, 3 rows all spools)",18 dimple spool,0 (none stated),"restricted keyway, >=3 rows +1",n,11.23,41,41,41,SCORED,,https://lpubelts.com/locks/19fce24d.html,yes,no
 db380ba0,Brown,Agent GMD-500,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/db380ba0.html,no,no
 d8abe040,Brown,Alke,,,,n,,,,,UNSCORED,locking mechanism not listed,https://lpubelts.com/locks/d8abe040.html,no,no
-05298f91,Brown,ALPHA ED (cam lock),,,,n,,,,,UNSCORED,"mixed pin row, rank not chosen (deferred). LPU notes: ""14 pins in 4 directions, standard and mushroom drivers."" Standard is rank 1 and mushroom is rank 3 (R28). No rule says which rank the row uses.",https://lpubelts.com/locks/05298f91.html,no,no
+05298f91,Brown,ALPHA ED (cam lock),,,,n,,,,,UNSCORED,"per-type counts are not stated (R29). LPU notes: ""14 pins in 4 directions, standard and mushroom drivers."" The 14 is the total. How many are standard and how many are mushroom is not stated.",https://lpubelts.com/locks/05298f91.html,no,no
 054731a5,Brown,ALPHA FB (<12 pins),,,,n,,,,,UNSCORED,n (LPU gives a range: <12 pins),https://lpubelts.com/locks/054731a5.html,no,no
 2c58f220,Brown,ALPHA YKK AP,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/2c58f220.html,no,no
 f85f4ac0,Brown,Anbo X18u / Lex X18 / GLK X18 / Apec XS (Clavis Q18 clones),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/f85f4ac0.html,no,no
@@ -316,7 +316,7 @@ f6b001ed,Blue,Lockwood V7,,,,n,,,,,UNSCORED,n (part count not stated),https://lp
 bc6f6e7c,Blue,M&C Matrix (no sidebar),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/bc6f6e7c.html,no,no
 236027a0,Blue,Magnum Mont Blanc,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/236027a0.html,no,no
 2a02810c,Blue,Mauer Red Line G / Dekaba Guard,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/2a02810c.html,no,no
-72675596,Blue,MCM AS6,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/72675596.html,no,no
+72675596,Blue,MCM AS6,,,,n,,,,,UNSCORED,"dimple row count not stated (R29). Notes: ""6 pin dimple, 3 spools and 3 T pins."" The 3 and 3 are stated. A dimple lock still needs a stated row count.",https://lpubelts.com/locks/72675596.html,no,no
 23c7988c,Blue,Medeco Biaxial (4 pins),,,,n,,,,,UNSCORED,mechanism has no position count in table: Sidebar,https://lpubelts.com/locks/23c7988c.html,no,no
 69d4ef86,Blue,Medeco BiLevel,,,,n,,,,,UNSCORED,"n (part count not stated) for this row. A factory cutaway of the M3 BiLevel says both cylinders are 6 pin, with pin rotation and a sidebar, and the M3 adds a slider. Rotating pins are not a rank. That cutaway is not copied onto this row.",http://mitchcapper.com/cutaways/factory/9-medeco-m3-and-m3-bilevel/,no,no
 a9e47067,Blue,Medeco Original Camlock (<5 pins),,,,n,,,,,UNSCORED,mechanism has no position count in table: Sidebar,https://lpubelts.com/locks/a9e47067.html,no,no
@@ -368,7 +368,7 @@ e1625c4d,Green,ABUS 80TI Titalium,,,,n,,,,,UNSCORED,n (part count not stated),ht
 3653f376,Green,ABUS 83/45,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/3653f376.html,no,no
 e8bc5023,Green,"ABUS A90 / ABUS C95 (new pinning like C83, but 1-2 standard anti-drill stacks)",,,,n,,,,,UNSCORED,"n (LPU gives a range: new pinning like C83, but 1-2 standard anti-drill stacks)",https://lpubelts.com/locks/e8bc5023.html,no,no
 9da8ebe0,Green,ABUS Brady 71/40 LOTO (Lock Out Tag Out),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/9da8ebe0.html,no,no
-95a9d73c,Green,"ABUS C73 / ABUS C83 / ABUS C90 (old pinning: mostly standard keypins, 4 spools, 1 serrated pin)",,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/95a9d73c.html,no,no
+95a9d73c,Green,"ABUS C73 / ABUS C83 / ABUS C90 (old pinning: mostly standard keypins, 4 spools, 1 serrated pin)",,,,n,,,,,UNSCORED,"per-type counts are not stated (R29). Version: ""mostly standard keypins, 4 spools, 1 serrated pin."" ""Mostly"" is not a count of the standard keypins.",https://lpubelts.com/locks/95a9d73c.html,no,no
 f97700ff,Green,ABUS D6,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/f97700ff.html,no,no
 2484ce70,Green,ABUS EC 75/30 / ABUS 75IB/30 / ABUS 34/55 Strada,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/2484ce70.html,no,no
 cf5bd73b,Green,"ABUS EC750 / ABUS EC850 (spool pin version, not 700/800)",,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/cf5bd73b.html,no,no
@@ -431,7 +431,7 @@ f7f31800,Green,Commando Marine,,,,n,,,,,UNSCORED,n (part count not stated),https
 6b472dc2,Green,Corona M,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/6b472dc2.html,no,no
 19573781,Green,Digby Lock and Tool Bravo,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/19573781.html,no,no
 04970fee,Green,DOM ix 5 N,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/04970fee.html,no,no
-eaba4dd9,Green,DOM RN / DOM R (standard cylinder),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/eaba4dd9.html,no,no
+eaba4dd9,Green,DOM RN / DOM R (standard cylinder),,,,n,,,,,UNSCORED,"n conflicts, neither picked (R29). Version: ""with either 3 spools or dom pin and torpedo."" ""Either"" is not one count, and torpedo is not a rank.",https://lpubelts.com/locks/eaba4dd9.html,no,no
 5241369e,Green,DOM RS 5,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/5241369e.html,no,no
 204066fa,Green,Dény 3 lever with trapdoor,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/204066fa.html,no,no
 8e18bd5f,Green,Elca,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/8e18bd5f.html,no,no
@@ -516,7 +516,7 @@ de53cff7,Green,Winkhaus VS (6-pin),,,,n,,,,,UNSCORED,pin/dimple shape not stated
 0e1cabed,Green,Winkhaus XR,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/0e1cabed.html,no,no
 a609fdb1,Green,Winkhaus ZRV,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/a609fdb1.html,no,no
 bd9e85b5,Green,Winkhaus ZRV6,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/bd9e85b5.html,no,no
-efca4bf9,Green,Yale 1000 / Yale 1500,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/efca4bf9.html,no,no
+efca4bf9,Green,Yale 1000 / Yale 1500,,,,n,,,,,UNSCORED,"shape not in rank table: tapered. Notes: ""1 tapered spool and 5 tapered drivers, keypins tapered as well."" Tapered stays unranked, so R29 does not score the row.",https://lpubelts.com/locks/efca4bf9.html,no,no
 1105b55d,Green,Yale 210C/51,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/1105b55d.html,no,no
 37951bc4,Green,Yale 500+ (without overmilling),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/37951bc4.html,no,no
 34532c45,Green,Yardeni 6,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/34532c45.html,no,no
@@ -554,7 +554,7 @@ b7b0fdbd,Orange,CISA 220/50,,,,n,,,,,UNSCORED,n (part count not stated),https://
 3b3e78b0,Orange,Cocraft 6-Pin Padlock (non-guttable version),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/3b3e78b0.html,no,no
 606275d8,Orange,Commando Peacemaker,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/606275d8.html,no,no
 99057c44,Orange,Corbin Arco Cromato,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/99057c44.html,no,no
-59dab099,Orange,"Defiant 5-pin Deadbolt (exterior pinning, 3 spools, 2 regular pins)",,,,n,,,,,UNSCORED,"mixed pin row, rank not chosen (deferred). Version: ""3 spools, 2 regular pins."" Spool is rank 3 and regular is rank 1. No rule says which rank the row uses.",https://lpubelts.com/locks/59dab099.html,no,no
+59dab099,Orange,"Defiant 5-pin Deadbolt (exterior pinning, 3 spools, 2 regular pins)","3 pin spool + 2 pin regular, f_eff=0.8002",0 (none stated),f_eff from R29,n,4.41,7,7,7,SCORED,,"https://lpubelts.com/locks/59dab099.html (version: ""3 spools, 2 regular pins"")",yes,no
 2b948dc5,Orange,DOM RN (standard cylinder),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/2b948dc5.html,no,no
 677afce6,Orange,"Eclipse (any model) (British Standard - 5 lever, 2007+)",,,,n,,,,,UNSCORED,"n not applied to ""Eclipse (any model)."" The version says ""British Standard - 5 lever, 2007+."" The ""+"" is the year, not a part count. ERA false notching is a different product and is not copied. False gates on this row are the LPU tag for a class, not one model.",https://lpubelts.com/locks/677afce6.html,no,no
 26315d0f,Orange,"Eurospec (E*S) Easi-T (British Standard - 5 lever, Brass key, 2004+)",5 lever false gate,0 (none stated),lever +1 -> 7,n,8.28,26,26,26,SCORED,,"https://lpubelts.com/locks/26315d0f.html (False gates); https://brass-works.co.uk/eurospec-ldb5530pvd-easi-t-5-lever-deadlock-bs-76mm-stainless-brass.html (product details: ""5 lever BS3621 mortice deadlock""; specification table: ""Lock type | 5 lever mortice deadlock"")",yes,no
@@ -637,7 +637,7 @@ b517a7ef,Yellow,"Burg Wächter ""SecuLock"" 405 40",,,,n,,,,,UNSCORED,n (part co
 90267144,Yellow,Börkey,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/90267144.html,no,no
 4938772f,Yellow,Citadel (padlock),,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/4938772f.html,no,no
 9f67db53,Yellow,Classic Standard,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/9f67db53.html,no,no
-5f600c8e,Yellow,"Defiant 5-pin Deadbolt (interior pinning, 1 spool, 4 regular pins)",,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/5f600c8e.html,no,no
+5f600c8e,Yellow,"Defiant 5-pin Deadbolt (interior pinning, 1 spool, 4 regular pins)","1 pin spool + 4 pin regular, f_eff=0.9334",0 (none stated),f_eff from R29,n,3.92,5,5,5,SCORED,,"https://lpubelts.com/locks/5f600c8e.html (version: ""1 spool, 4 regular pins"")",yes,no
 a8d996c0,Yellow,Dulimex DX,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/a8d996c0.html,no,no
 2f634d15,Yellow,Eagle 37110,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/2f634d15.html,no,no
 75d883a0,Yellow,Egret 5-pin Padlock,,,,n,,,,,UNSCORED,n (part count not stated),https://lpubelts.com/locks/75d883a0.html,no,no

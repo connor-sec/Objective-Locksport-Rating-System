@@ -14,7 +14,7 @@ REPORT = os.path.join(ROOT, 'research', 'audit_orange.md')
 
 FOUND = {
     '26315d0f': 'UNSCORED -> 26. Body, not the page title: "5 lever BS3621 mortice deadlock" and the specification line "Lock type | 5 lever mortice deadlock." False gates are the LPU feature, so lpu_only yes. Not provisional. Curtain is not an input.',
-    '59dab099': 'UNSCORED. Mixed pin row, deferred. Version: "3 spools, 2 regular pins." No rank was chosen.',
+    '59dab099': 'UNSCORED -> 7. Version body: "3 spools, 2 regular pins." f_eff=0.8002. lpu_only yes. Not a title.',
     '18ecc45b': 'UNSCORED (decision 2026-11-19). Group sheet: "High precision 5-pin cylinder." Older book: the laminated 41 series "uses four mushroom pins." Counts conflict, so R28 does not score it.',
     '01c9e8d1': 'UNSCORED. Lockwiki body: KeyMark "uses six pin stacks" and "No security pins are used." A listing offers 5 or 6 pins. X4 spools are a different product and are not copied.',
     'd261a3ba': 'UNSCORED. Version says "4 or 5 pin." Neither count is picked. ISEO F5 and Gera 5600 are not separated.',
@@ -82,12 +82,12 @@ def build_report():
     a(f"| SCORED_RANGE | 0 | {counts['SCORED_RANGE']} |")
     a(f"| UNSCORED | 82 | {counts['UNSCORED']} |")
     a(f"| lpu_only on a scored or ranged row | 2 | {lpu_yes} |")
-    a('| Newly scored | — | 1 |')
+    a('| Newly scored | — | 2 |')
     a('| Score that moved | — | none |')
     a('| Mixed-pin rows | — | 1 |')
     a('| Top 15 / threshold 760 | 903, reached | unchanged |')
     a('')
-    a('The top 15 is the Black and Red exact scores only. Eurospec Easi-T (`26315d0f`) is 26 and does not enter it. No earlier LDS moved.')
+    a('The top 15 is the Black and Red exact scores only. Eurospec Easi-T (`26315d0f`) is 26. Defiant exterior (`59dab099`) is 7. Neither enters the top 15. No earlier LDS moved. Defiant interior (`5f600c8e`, Yellow) is 5, from "1 spool, 4 regular pins," f_eff=0.9334, `lpu_only` yes.')
     a('')
     a('## Quote check')
     a('')
@@ -110,7 +110,7 @@ def build_report():
     a('')
     a('## Mixed pin')
     a('')
-    a('One row. `59dab099` Defiant, version "3 spools, 2 regular pins." Spool is rank 3 and regular is rank 1. The deferred rule says not to choose. It stays UNSCORED.')
+    a('R29 scores a row only when every pin type has a stated count. `59dab099` is "3 spools, 2 regular pins," so it scores. `5f600c8e` is "1 spool, 4 regular pins," so it scores. `05298f91` states 14 pins but not how many are standard and how many are mushroom. `331c9d36-334` conflicts (spools except one standard pin, versus five spools, versus repinnable to 6). `72675596` states 3 spools and 3 T-pins and does not state a dimple row count. `95a9d73c` says "mostly standard." `efca4bf9` is tapered. Those stay UNSCORED.')
     a('')
     a('## Mushroom pins (R28, 3.3.0)')
     a('')
@@ -132,7 +132,7 @@ def build_report():
     a('2. **ABUS 41 stays UNSCORED.** Both counts stay recorded. R28 does not pick between 5 pins and 4 mushroom pins.')
     a('3. **Medeco KeyMark stays UNSCORED.** Lockwiki\'s six and the listing\'s 5 or 6 stay recorded. X4 spools are not copied.')
     a('4. **ISEO F5 / Gera 5600 stays UNSCORED.** "4 or 5 pin" is not picked. The names are not split.')
-    a('5. **Defiant stays UNSCORED.** "3 spools, 2 regular pins" is still a deferred mixed-pin row. It is not a mushroom row.')
+    a('5. **Defiant is scored under R29.** "3 spools, 2 regular pins" states both counts. It is not a mushroom row. LDS 7. `lpu_only` yes.')
     a('')
     a('## Decisions needed')
     a('')

@@ -121,7 +121,7 @@ The top 15 is the Black and Red exact scores only. PACLOCK PL410 (`74c225d1`) go
 | `bc6f6e7c` | M&C Matrix | UNSCORED | no | No published count or shape that the rules can score. Missing: n (part count not stated) |
 | `236027a0` | Magnum Mont Blanc | UNSCORED | no | No published count or shape that the rules can score. Missing: n (part count not stated) |
 | `2a02810c` | Mauer Red Line G / Dekaba Guard | UNSCORED | no | No published count or shape that the rules can score. Missing: n (part count not stated) |
-| `72675596` | MCM AS6 | UNSCORED | no | No published count or shape that the rules can score. Missing: n (part count not stated) |
+| `72675596` | MCM AS6 | UNSCORED | no | No published count or shape that the rules can score. Missing: dimple row count not stated (R29). Notes: "6 pin dimple, 3 spools and 3 T pins." The 3 and 3 are stated. A dimple lock still needs a stated row count. |
 | `23c7988c` | Medeco Biaxial | UNSCORED | no | No published count or shape that the rules can score. Missing: mechanism has no position count in table: Sidebar |
 | `69d4ef86` | Medeco BiLevel | UNSCORED | no | UNSCORED. An M3 BiLevel cutaway says 6 pins, rotation, and a sidebar. Rotating pins are not a rank. Not copied here. |
 | `a9e47067` | Medeco Original Camlock | UNSCORED | no | No published count or shape that the rules can score. Missing: mechanism has no position count in table: Sidebar |
