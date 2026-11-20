@@ -237,7 +237,8 @@ NOT_LPU_ONLY={'c800618f','c7d2eca1','2ae1e0b8','8ad36e8a','fb5a9eb7','85d93eb1',
  'a2bd7f1e','ccdbffbf',  # MIWA LB and WR: count and false-gate groove are in the MIWA catalogues
  '29ab2852','814c5368',  # ASSA 600 gut; MIWA LS7 catalogue
  '1459e2c6','594b1a1c',  # Desmo 8: Lockwiki; Gerda HSS: picker write-up
- '74c225d1'}  # PL410 identified as PL410-PRO; same 7 spool source as 90A-PRO
+ '74c225d1',  # PL410 identified as PL410-PRO; same 7 spool source as 90A-PRO
+ '039a239f','45e3cde7'}  # Desmo 6: overview PDF; ASSA 600 barrel: picker write-up
 PROVISIONAL_IDS={'533c7408','1e197456','ccdbffbf'}  # WR tumblers are sprung (catalogue: tumbler springs)
 def _sprung(x):
     t=(' '.join([x.get('version') or '']+list(x.get('features') or [])+[x.get('notes') or ''])).lower().replace('unsprung slider','')
@@ -575,12 +576,53 @@ BLUE = {
      'https://www.reddit.com/r/lockpicking/comments/1mq0j66/magmaus_sdl50_disc_detainer_picked/'),
 }
 OV.update(BLUE)
+# Purple audit (2026-11-19).
+DESMO_PDF='https://assamow.com/desmow-rev-1.4.pdf'
+BLAZE_WE='https://www.mattblaze.org/photos/misc/wecolock/'
+ASSA600_POST='https://www.reddit.com/r/lockpicking/comments/1w8ora7/assa_600_oval_with_barrel_spools_purple/'
+WE29A_MISSING=('n (part count not stated) for the 29A. A post title says "Five-lever" and is not a source. Blaze gives five levers for the 29B, which is 5958a65b. That count is not copied here.')
+ASSA600_OTHER_MISSING=('n (part count not stated) for ASSA Max+ Restricted and Ruko 600. A picker write-up of one ASSA 600 barrel oval says 6 pins and counter milling. That count is not copied here. The oval is 45e3cde7.')
+PURPLE = {
+ '039a239f': lambda L: S([(3,'slider',6),(3,'slider',6)],'3 slider false gate x 3 slider false gate','0','none',False,
+     DESMO_PDF+' (6-slider variant, 3 sliders on each side, springless, each slider has two false gates)'),
+ '45e3cde7': lambda L: S([(6,'pin',5)],'6 pin barrel/gin + countermilling','0 (none stated)','none',False,
+     ASSA600_POST+' (picker: "This lock has 6 pins and counter milling in the core." Title identifies an ASSA 600 oval with barrel spools.)'),
+ '5958a65b': lambda L: S([(5,'lever',7)],'5 lever false gate','0 (none stated)','lever +1 -> 7',False,
+     L+' (False gates); '+BLAZE_WE+' (29B: "five levers"). Blaze\'s "false gate below the true gate" figure is cited for the 30C and is not copied.'),
+ 'e2742f70': lambda L: U('shape of slider row not stated for the mastered variant. The Desmo overview says master keying places multiple true gates and that the author has not seen how that changes the false gates. The unmastered 8-slider gates are not copied. Mastered count is 1-3.',
+     DESMO_PDF),
+ 'bbce33e0': lambda L: U('n conflicts, neither picked. The 2025 Anchor catalogue gives 6, 8, or 9 discs by model. A picker write-up says "11 discs with false gates" for one Anchor lock. A comment says an 820 has 12 discs; the catalogue lists the 820-2 as 9 discs.',
+     'https://anchorlas.se/app/uploads/2025/10/Product-Catalogue-2025-ANCHOR-LAS.pdf'),
+ 'a062f1ee': lambda L: U('shape not in rank table: trap element. ABUS catalogue, Bravus.4000: "15 spring-loaded locking elements on three locking rows." Trap element is not a rank.',
+     'https://www.profilzylinder-shop.de/assets/downloads/abus-bravus.pdf'),
+ '06ddb074': lambda L: U('shape of slider row not stated. Lockwiki describes the SmartKey system as five sliders and calls the sidebar edges serrations. A locksmith article calls them false notches. Serrations are not a slider rank. The two descriptions are not picked. Generations are not given separate counts.',
+     'https://www.lockwiki.com/index.php/Kwikset_Smart_Key'),
+ '41f9efa2': lambda L: U('shape of slider row not stated. Lockwiki describes the SmartKey system as five sliders and calls the sidebar edges serrations. A locksmith article calls them false notches. Serrations are not a slider rank. The two descriptions are not picked. Generations are not given separate counts.',
+     'https://www.lockwiki.com/index.php/Kwikset_Smart_Key'),
+ 'dd1bf2af': lambda L: U('shape of slider row not stated. Lockwiki describes the SmartKey system as five sliders and calls the sidebar edges serrations. A locksmith article calls them false notches. Serrations are not a slider rank. The two descriptions are not picked. Generations are not given separate counts.',
+     'https://www.lockwiki.com/index.php/Kwikset_Smart_Key'),
+}
+OV.update(PURPLE)
 
 def append_product_splits(rows):
     """Disklock Novel, then MIWA 83EC, then the S&G 4440 specimen. Each suffix stays traceable to the LPU id."""
     rows=append_disklock_novel(rows)
     out=[]
     for r in rows:
+        if r['lpu_id']=='5958a65b':
+            b29=dict(r); b29['lock']='Western Electric 29B'
+            out.append(b29)
+            out.append(dict(lpu_id='5958a65b-29a', belt=r['belt'], lock='Western Electric 29A',
+                rows='', mastered='', adjustments='', blocker='n', bits='', LDS='', LDS_low='', LDS_high='',
+                status='UNSCORED', missing_input=WE29A_MISSING, sources=BLAZE_WE, lpu_only='no', provisional='no'))
+            continue
+        if r['lpu_id']=='45e3cde7':
+            a600=dict(r); a600['lock']='ASSA 600 (barrel spools)'
+            out.append(a600)
+            out.append(dict(lpu_id='45e3cde7-other', belt=r['belt'], lock='ASSA Max+ Restricted / Ruko 600',
+                rows='', mastered='', adjustments='', blocker='n', bits='', LDS='', LDS_low='', LDS_high='',
+                status='UNSCORED', missing_input=ASSA600_OTHER_MISSING, sources=ASSA600_POST, lpu_only='no', provisional='no'))
+            continue
         if r['lpu_id']=='ea0efaca':
             b1000=dict(r); b1000['lock']='ABUS Bravus 1000'
             out.append(b1000)

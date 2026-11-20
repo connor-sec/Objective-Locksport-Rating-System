@@ -4,6 +4,15 @@ All score changes are listed as old → new. Summary lines use the same rules ea
 
 From 3.0.0 onward the version numbers are semantic versions. A rule change is a minor version. A data correction is a patch. The v1, v2, and v3 headings below are the pre-semver series.
 
+## 3.2.8: 2026-11-19, Purple-belt data
+
+No rule change. The patch version moves 3.2.7 → 3.2.8. Top 15 stays 903. No earlier LDS moved.
+
+- ASSA Desmo 6 (`039a239f`) UNSCORED → 36. Overview: 3 springless sliders per side, each with two false gates. Not provisional. `lpu_only` no.
+- Western Electric 29B (`5958a65b`) UNSCORED → 26. Blaze: five levers. False gates are the LPU feature, so `lpu_only` yes. The 29A is `5958a65b-29a` and stays UNSCORED.
+- ASSA 600 barrel (`45e3cde7`) UNSCORED → 21. A picker write-up: 6 pins and counter milling. Max+ and Ruko 600 are `45e3cde7-other` and stay UNSCORED.
+- Purple is 8 SCORED, 2 SCORED_RANGE, 114 UNSCORED. No mixed-pin row was found.
+
 ## 3.2.7: 2026-11-19, Blue decisions recorded
 
 Decisions by Connor. No rule change. The patch version moves 3.2.6 → 3.2.7. Top 15 stays 903.
