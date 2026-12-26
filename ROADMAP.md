@@ -4,7 +4,7 @@ OLRS is in development and not sponsored. This is the plan, not a promise, and i
 
 ## Now: a web page to look up locks and find your level
 
-**Status:** built, in `index.html`. Turning on GitHub Pages will put it online.
+**Status:** built, in `index.html`. Where it will be hosted is not decided yet. Until then, you can run it on your own computer.
 
 Two views in one page:
 
@@ -13,9 +13,21 @@ Two views in one page:
 
 The level is an estimate. It goes by what people enter, and nobody has checked the opens.
 
+### Run it locally
+
+You need Git and Python 3. Nothing else to install.
+
+```
+git clone https://github.com/connor-sec/Objective-Locksport-Rating-System
+cd Objective-Locksport-Rating-System
+python3 -m http.server
+```
+
+Then open <http://localhost:8000>. On Windows, use `python` if `python3` is not found. Opening `index.html` by double-clicking does not work, because the browser blocks the page from reading the score files.
+
 ### Why a web page and not a Google Sheet
 
-| | Web page (free on GitHub Pages) | Google Sheet |
+| | Web page | Google Sheet |
 |---|---|---|
 | Staying current | Reads the score files directly | Has to import them |
 | Trying your own locks | Open the link and type | Everyone needs their own copy, or they overwrite each other |

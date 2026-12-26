@@ -36,7 +36,7 @@ The top 15 exact scores are NATO Mersey 14 (82), MIWA WR (78), Abloy Protec2 (68
 | `data/lpu_snapshot.json` | Trimmed LPU belt-explorer data the scorer reads (see `data/README.md`). |
 | `research/` | Lever research, sprung-slider sources, source index, empirical study (pre-registration, results, design). |
 | `user-files/` | The author's original OLRS framework documents and scripts. |
-| `index.html` | Web page: "What's my level?" and "Look up a lock". It reads the files in `data/` directly. Run `python3 -m http.server` in the repo root to open it locally. |
+| `index.html` | Web page: "What's my level?" and "Look up a lock". It reads the files in `data/` directly. See "Run the web page locally". |
 | `ROADMAP.md` | What is being built, what is next, and what is waiting on testing. |
 | `VERSION`, `CITATION.cff` | 3.3.7. Author connor-sec. |
 | `LICENSE`, `LICENSE-DATA` | MIT for `src/` and `tests/`. CC BY 4.0 for data and docs. |
@@ -48,6 +48,18 @@ python3 src/olrs.py --check    # reference checks only
 python3 src/olrs.py --verify   # rebuild scores from data/inputs.csv and diff
 python3 src/olrs.py            # rescore and rewrite data/olrs_scores*.csv
 ```
+
+## Run the web page locally
+
+The page estimates your level from the locks you have picked and looks up any lock. It is not hosted anywhere yet.
+
+```
+git clone https://github.com/connor-sec/Objective-Locksport-Rating-System
+cd Objective-Locksport-Rating-System
+python3 -m http.server
+```
+
+Then open <http://localhost:8000>. On Windows, use `python` if `python3` is not found. Opening `index.html` by double-clicking does not work, because the browser blocks the page from reading the score files.
 
 ## How a score is calculated
 
