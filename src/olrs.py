@@ -72,9 +72,36 @@ def name(x): return ' / '.join((m.get('make','')+' '+m.get('model','')).strip() 
 def line(x):
     m = x['makeModels'][0]; return (m.get('make','')+' '+m.get('model','')).strip()
 
+# One pin shape, with an optional noun: "spools", "gin spool drivers", "all standard pins".
+_SHAPE = (r"(?:all\s+standard|standard|regular|serrated|spool(?:ed|s)?|mushrooms?|t[- ](?:pins?|spools?)|gins?|barrels?|false\s+gates?)\b"
+          r"(?:[- ]spools?\b)?(?:\s+(?:key\s?pins?|driver\s?pins?|pins?|drivers?)\b)?")
+# "no spools", "does not have false gates", "no spools, mushrooms or serrated pins". A comma alone ends the negation.
+_NEGATED = re.compile(r"\b(?:no|not|without|(?:does\s+not|doesn't|do\s+not|don't)\s+have)\s+(?:any\s+|a\s+)?"
+                      + _SHAPE + r"(?:(?:\s*,\s*" + _SHAPE + r")*\s*,?\s+n?or\s+" + _SHAPE + r")?")
+_GIN = r'\b(?:gins?|barrels?)\b'
+# "standard" counts as a pin shape only next to a pin noun, or in a list with another shape. Not "standard profile".
+_STD_END = r'(?=\s*(?:$|[,;.)&+/]|and\b|or\b))'
+_SEP = r'\s*(?:,|&|\+|/|\band\b|\bor\b)\s*(?:\d+\s+)?'
+_STD = re.compile(r'\ball\s+standard\b|\b(?:standard|regular)\s+(?:key\s?pins?|driver\s?pins?|pins?|drivers?)\b'
+                  r'|\b\d+\s+(?:standard|regular)\b' + _STD_END
+                  + r'|\b(?:standard|regular)' + _SEP + r'(?:serrated|spool|mushroom|t[- ](?:pin|spool)|gin\b|barrel)'
+                  + r'|\b(?:spool(?:ed|s)?|mushrooms?|serrated|gins?|barrels?|pins?|drivers?)' + _SEP + r'(?:standard|regular)\b' + _STD_END)
+# A compound such as "gin spool" or "serrated spool" is one shape. Each match is removed before the next pattern is tried.
+_PIN_RANKS = ((5, _GIN + r'(?:[- ](?:bottles?|spools?)\b)*'), (4, r'\b(?:spooled\s+)?t[- ](?:pins?|spools?)\b'),
+              (3, r'(?:\bserrated[- ])?spool|mushroom'), (2, r'\bserrated\b(?!/threaded\s+milling)'))
+def pin_ranks(t):
+    """Every rank-table pin rank stated in lowercase text t. More than one is a mixed row (R29)."""
+    ranks = {1} if _STD.search(t) else set()
+    for rank, pat in _PIN_RANKS:
+        t, k = re.subn(pat, ' ', t)
+        if k: ranks.add(rank)
+    return ranks
+
 def shape_rank(kind, text, feats):
-    t = text.lower()
-    hits = [u for u in UNRANKED if u in t and not re.search(r'(no|without|not)\s+'+re.escape(u), t)]
+    t = _NEGATED.sub(' ', text.lower().replace('’', "'"))
+    plain = t.replace('-', ' ')  # "shark-fin" and "shark fin" are the same shape
+    hits = [u for u in UNRANKED if re.search(r'\b'+re.escape(u.replace('-', ' ')), plain)  # \b: not "interactive element"
+            and not re.search(r'(no|without|not)\s+'+re.escape(u.replace('-', ' ')), plain)]
     if 'sprung sliders' in t and kind=='slider' and 'unsprung sliders' in t and t.count('sprung sliders')==t.count('unsprung sliders'):
         hits=[h for h in hits if h!='sprung slider']
     if hits: return None, 'shape not in rank table: '+', '.join(sorted(set(hits)))
@@ -86,22 +113,24 @@ def shape_rank(kind, text, feats):
         return None,'shape of '+kind+' row not stated'
     r=None; why=[]
     milled = re.search(r'countermill|undercut milling|serrated/threaded milling|matched sleeve|matching sleeve|matched milling|matching countermilling', t)
-    mushroom = 'mushroom' in t and not re.search(r'(no|without|not)\s+mushroom', t)
+    mushroom = 'mushroom' in t
     stated_std = re.search(r'all standard|standard pins|\d+ standard pins|standard drivers|regular pins', t)
     serr = re.search(r'serrated(?!/threaded milling)', t.replace('serrated/threaded milling',''))
     # R28: mushroom is rank 3, the same rank as spool. Mushroom with a different rank stays mixed.
-    other_rank = stated_std or serr or re.search(r't-pin|t-spool|barrel|\bgin\b|\bstandard\b|\bregular\b', t)
-    if mushroom and other_rank:
+    mixed = len(pin_ranks(t)) > 1
+    if mushroom and mixed:
         return None, 'mixed pin row (R29). Mushroom pins are stated with another pin rank, and the count of each type is not stated.'
-    if re.search(r'barrel|gin', t):
+    if re.search(_GIN, t):
         if milled and not re.search(r'no countermilling|no milling', t): r=5; why.append('barrel/gin + countermilling')
         else: return None,'barrel/gin without countermilling (not in rank table)'
-    elif re.search(r't-pin|t-spool', t): r=4; why.append('T-pin/T-spool')
+    elif re.search(r'\bt[- ](?:pin|spool)', t): r=4; why.append('T-pin/T-spool')
     elif 'spool' in t and mushroom: r=3; why.append('spool/mushroom')
     elif 'spool' in t: r=3; why.append('spool')
     elif mushroom: r=3; why.append('mushroom')
     elif serr: r=2; why.append('serrated')
     elif stated_std: r=1; why.append('all standard (stated)')
+    if mixed:
+        return None, 'mixed pin row (R29). Pins of more than one rank are stated. A sourced count for each type is needed.'
     if r is None: return None,'pin/dimple shape not stated (LPU does not tag standard pins)'
     return r, '+'.join(why)
 
@@ -282,7 +311,7 @@ def try_range(x):
     if not v: return None
     nm=_BOUND_N.search(v); mm=_BOUND_M.search(v)
     if not nm and not mm: return None
-    if _OPEN_COUNT.search(v) and not nm: return None
+    if _OPEN_COUNT.search(v): return None  # R20: open-ended, even when a bounded range is also in the text
     feats=[f for f in (x.get('features') or []) if f not in ('Flickr Update','Latest Changelog','Under Review ⚑')]
     mech=x.get('lockingMechanisms') or []
     kinds=[KIND.get(m) for m in mech]

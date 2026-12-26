@@ -4,6 +4,16 @@ All score changes are listed as old → new. Summary lines use the same rules ea
 
 From 3.0.0 onward the version numbers are semantic versions. A rule change is a minor version. A data correction is a patch. The v1, v2, and v3 headings below are the pre-semver series.
 
+## Unreleased
+
+No rule change. No score moved. Both score files are unchanged.
+
+- The LPU reader no longer reads a negated shape as that shape: "no spools" and "no serrated pins" are not shapes, and "does not have false gates" is not a false gate.
+- `gin`, `barrel`, and the unranked shapes match from the start of a word. "Original" is not a gin driver, and "interactive element" is not an active element. `shark-fin` matches `shark fin`.
+- R29 is enforced for every pin rank, not only mushroom. A row that states more than one rank is UNSCORED unless a sourced override gives the count of each type.
+- R20 is enforced when an open-ended count also contains a range. "Up to 6-7 pins" is UNSCORED.
+- The checks also run on every push to `main`.
+
 ## 3.3.6: 2026-11-19, White Master locks scored
 
 Decision by Connor. No rule change. The patch version moves 3.3.5 → 3.3.6. Top 15 stays 903. No earlier LDS moved.
