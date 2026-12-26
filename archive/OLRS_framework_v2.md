@@ -3,7 +3,7 @@
 **Framework v2.0** — rebuilt around LDS v2.3. Supersedes the v1.0 framework
 entirely.
 
-*Proposed for TOOOL stewardship. Prepared by Connor Haft
+*Proposed for TOOOL stewardship. Prepared by connor-sec
 ([redacted]).*
 
 > **Status: draft for Board review. Not yet a standard.**

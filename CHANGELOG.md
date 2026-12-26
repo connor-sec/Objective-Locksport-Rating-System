@@ -247,7 +247,7 @@ No score changes. No rule changes. The v3 rules and both score files are the one
 - `data/inputs.csv` is the input ledger: one row per input per scored lock, and one row naming the missing input for each UNSCORED lock. `archive_url` is an archive.org snapshot when one was available, otherwise `none`.
 - `python3 src/olrs.py --verify` rebuilds LDS, bits, status, and blocker from the ledger and diffs them against the score files.
 - `.github/workflows/olrs.yml` runs pytest, `--check`, `--verify`, and `src/blockers.py` on pull requests, and fails if regenerating the score CSVs changes them. Python is pinned at 3.12.3.
-- `AUDIT.md` is the auditor's procedure. `VERSION` is 3.0.0. `CITATION.cff` names Connor Haft.
+- `AUDIT.md` is the auditor's procedure. `VERSION` is 3.0.0. `CITATION.cff` names connor-sec.
 - The score-correction issue template now asks for `lpu_id`, the input, `rule_id`, the proposed value, and the source.
 - A personal email address in `archive/OLRS_framework_v2.md` was replaced with `[redacted]`. Framework v2 and `lds_v22.py` moved to `archive/`.
 - Code (`src/`, `tests/`) is MIT. Data and docs are CC BY 4.0. See `LICENSE` and `LICENSE-DATA`. The author should confirm that split.

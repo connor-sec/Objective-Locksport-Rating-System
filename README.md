@@ -35,7 +35,7 @@ The top 15 exact scores are NATO Mersey 14 (82), MIWA WR (78), Abloy Protec2 (68
 | `research/` | Lever research, sprung-slider sources, source index, empirical study (pre-registration, results, design). |
 | `user-files/` | The author's original OLRS framework documents and scripts. |
 | `docs/index.html` | Static searchable score table. Not published with GitHub Pages. |
-| `VERSION`, `CITATION.cff` | 3.1.0. Author Connor Haft. |
+| `VERSION`, `CITATION.cff` | 3.1.0. Author connor-sec. |
 | `LICENSE`, `LICENSE-DATA` | MIT for `src/` and `tests/`. CC BY 4.0 for data and docs. |
 
 Run it:

@@ -1,5 +1,5 @@
 Creative Commons Attribution 4.0 International (CC BY 4.0)
-Copyright (c) 2026 Connor Haft
+Copyright (c) 2026 connor-sec
 
 This license covers the data and the documentation in this repository.
 It does not cover the code under `src/` and `tests/`, which is MIT (see `LICENSE`).
@@ -22,6 +22,6 @@ Under the following terms:
 
 The full legal text is at https://creativecommons.org/licenses/by/4.0/legalcode
 
-Suggested credit: Connor Haft, Objective Locksport Rating System.
+Suggested credit: connor-sec, Objective Locksport Rating System.
 
 The author should confirm this choice.

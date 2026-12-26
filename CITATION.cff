@@ -3,8 +3,7 @@ title: Objective Locksport Rating System
 message: If you use this scoring system or these scores, please cite them as below.
 type: dataset
 authors:
-  - family-names: Haft
-    given-names: Connor
+  - name: connor-sec
 version: 3.3.6
 date-released: 2026-11-19
 repository-code: https://github.com/connor-sec/Objective-Locksport-Rating-System
