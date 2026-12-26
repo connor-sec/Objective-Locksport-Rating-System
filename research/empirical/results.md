@@ -1,4 +1,31 @@
 # Results (pre-registered tests H1-H4; see preregistration.md)
+
+## Correction, 2026-12-26
+
+The verdicts do not change. H1 and H2 are still not supported, and H3 still has insufficient data.
+
+| Test | Main | Bulk-days dropped | Verdict |
+|---|---|---|---|
+| H1 Spearman(d, LDS), 36 LDS-scored locks | 0.16 (95% CI -0.03 to 0.37) | 0.09 (-0.05 to 0.31) | Not supported |
+| H2 Spearman(d, LPU belt), 393 locks | 0.03 (-0.03 to 0.14) | 0.02 (-0.07 to 0.12) | Not supported |
+| H4 all held-out pairs: BT / LDS / LPU belt / BT+LDS prior | 0.64 / 0.50 / 0.53 / 0.64 | 0.65 / 0.50 / 0.54 / 0.66 | Unchanged |
+| H4 on pairs where all predictors defined (282 / 144) | 0.67 / 0.54 / 0.61 / 0.67 | 0.73 / 0.56 / 0.59 / 0.73 | - |
+
+Two things changed. The pick data, the model, the inclusion rules, and the seeds did not.
+
+1. **Ties.** `spearman()` gave tied values different ranks, in an arbitrary order. Tied values now share their average rank (`ranks.py`). On the original scores this alone moves H1 from 0.12 to 0.15 (-0.07 to 0.34).
+2. **Scores.** The first run used the first published v3 scores. This run uses the 3.3.6 scores, so 36 locks qualify instead of 32. This moves H1 from 0.15 to 0.16.
+
+This correction was made after the first result was known, so it is not a new pre-registered test. The JSON and CSV files in this folder hold the corrected run. The files from the first run are in commit 443af9d.
+
+Exploratory: LDS against LPU belt on the 36 locks is 0.84. It was 0.79 on 32 locks in the first run. It was not a pre-registered test, and LPU belts are partly opinion, so it does not validate the LDS.
+
+E1-E3 below were not re-run. Their scripts are not in the repo, so whether they had the same tie problem is not known.
+
+## First run, 2026-11-11
+
+This section is kept as published. The correction above replaces its H1, H2, and H4 figures.
+
 Data: allUnclaimedEvidence.json, 81 pickers, 400 lock entries, 132,111 within-picker ordered pairs. Model: Bradley-Terry on entry order,
 ridge prior N(0,10), picker bootstrap (200). Files: empirical_difficulty_main.csv, results_main.json; sensitivity (bulk days dropped): *_dropbulk.
 

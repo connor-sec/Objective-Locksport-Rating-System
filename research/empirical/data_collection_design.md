@@ -46,4 +46,4 @@ TOOOL is the natural host for the log and the bench, and nothing here has been s
 - A meetup is enough for the pilot: one bench set, a visible timer, and the attempt row in section 1 filled before the lock is handed on. Failures are the point of the sheet.
 - Picker ids stay pseudonymous. Do not collect legal names, email addresses, or Discord handles in the log.
 - The anchor locks (Yale 5-lever, a BS 3621 5-lever, Chubb Definitive if one can be borrowed, plus one Yellow, Blue, Brown, and Black 1) are what put different pickers on one scale. Without those anchors the LDS correlation cannot be re-estimated.
-- Publish the rows. The credibility gap is the missing failures, not another fit to the public success list (Spearman 0.12, interval crossing zero).
+- Publish the rows. The credibility gap is the missing failures, not another fit to the public success list (Spearman 0.16, interval crossing zero).

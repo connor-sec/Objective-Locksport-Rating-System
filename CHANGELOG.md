@@ -14,6 +14,7 @@ No rule change. No score moved. Both score files are unchanged.
 - R20 is enforced when an open-ended count also contains a range. "Up to 6-7 pins" is UNSCORED.
 - The checks also run on every push to `main`.
 - Docs: the README shows the formula, the f table, and a worked example. `RULES.md` no longer says the current README has a merge rule or a list of unranked shapes. Both were in the first README only. Whether rows held independently should be merged is still undecided.
+- Empirical study corrected. `spearman()` did not average tied ranks, and the run used the first v3 scores. The correlation of fitted difficulty with the LDS is 0.12 → 0.16 (36 locks, 95% interval −0.03 to 0.37). It still crosses zero, so it still does not support the score. The first run is kept in `research/empirical/results.md`.
 
 ## 3.3.6: 2026-11-19, White Master locks scored
 

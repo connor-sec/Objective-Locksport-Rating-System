@@ -5,7 +5,7 @@ OLRS gives a lock a **Lock Difficulty Score (LDS, 0–100)**. The score is compu
 > **In development. Not sponsored.** OLRS is a work in progress, and no company or organization sponsors it.
 >
 > **Status: provisional.** The LDS is a hypothesis to be tested, not a standard.
-> On the public LPU evidence that exists, the correlation between the fitted difficulty and the LDS is **0.12**, and the 95% interval **−0.08 to 0.34** crosses zero (`research/empirical/results.md`). That check does not support the score.
+> On the public LPU evidence that exists, the correlation between the fitted difficulty and the LDS is **0.16** over 36 locks, and the 95% interval **−0.03 to 0.37** crosses zero (`research/empirical/results.md`). That check does not support the score.
 > The bench study in `research/empirical/data_collection_design.md` is the main step from here to a credible number. Treat every score as a draft and challenge it.
 
 Current version: **3.3.6** (data). 3.3.0 ranks a mushroom pin with a spool, at rank 3. When a source states how many pins of each rank are in one row, R29 uses one s and f_eff = sum(n_i × f_i) / A, then the usual row formula with n = A − mastered. A one-type row is unchanged. 3.3.6 scores seven White Master locks at LDS 2. History is in `CHANGELOG.md`. Open decisions that remain are in `OPEN_QUESTIONS.md`. The rules are in `RULES.md`.

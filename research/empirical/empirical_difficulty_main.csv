@@ -127,7 +127,7 @@ f1e92541,ASSA 700 (7 pin with tapered drivers),Blue,,662,7,0.526,-0.218,1.651
 3ca098da,GOAL Grand V,Black 3,,1273,10,0.505,0.128,1.475
 68b5a797,Kaba Penta / Kaba Penta Cross (15-20 pins),Black 1,,1208,10,0.501,0.205,1.014
 bbce33e0,Anchor Las Disc Detainer,Purple,,548,9,0.478,-1.167,1.599
-5958a65b,Western Electric 29A / Western Electric 29B,Purple,,775,10,0.451,-0.629,1.741
+5958a65b,Western Electric 29A / Western Electric 29B,Purple,26,775,10,0.451,-0.629,1.741
 6c0ec943,Opnus Memolis,Black 4,,566,6,0.437,-0.374,2.455
 10968d37,Kaba Quattro / Kaba experT (21 or more pins),Black 2,,767,5,0.413,-0.329,1.7
 ae0d35bc,Baton 6000 series (not Abloy keyway),Blue,,74,2,0.408,-0.099,1.063
@@ -167,10 +167,10 @@ ff0be785,Elzett M,Red,,513,4,0.144,-1.373,1.315
 fc4de1ff,DOM ix Twido,Purple,,577,5,0.115,-1.342,3.79
 c6529d9c,Any SFIC format lock (**),Blue,,140,1,0.113,-0.014,0.372
 e1e595b9,Sargent Signature,Purple,,1159,14,0.079,-0.953,1.301
-a2bd7f1e,MIWA LB,Black 1,,774,5,0.072,-0.967,1.839
+a2bd7f1e,MIWA LB,Black 1,51,774,5,0.072,-0.967,1.839
 f1857cef,Lockman Megacross (with pyramid drivers),Black 1,,1765,19,0.072,-0.24,0.645
 67c4159c,Vachette VIP / Vachette VIP+,Blue,,434,3,0.069,-2.416,3.519
-594b1a1c,Gerda HSS,Brown,,566,8,0.065,-1.542,2.129
+594b1a1c,Gerda HSS,Brown,38,566,8,0.065,-1.542,2.129
 1ee01369,JPM 405,Brown,,396,3,0.056,-0.118,5.332
 f85f4ac0,Anbo X18u / Lex X18 / GLK X18 / Apec XS (Clavis Q18 clones),Brown,,609,4,0.055,-0.624,0.698
 bce6757d,EVVA GPI/ALS,Blue,,307,3,0.052,-1.85,1.248
@@ -217,7 +217,7 @@ fe088de0,Winkhaus Titan,Blue,,267,3,-0.218,-3.181,1.28
 265226b1,EVVA 3KS / EVVA 3KS+ / EVVA 4KS (without False gates or 1-3 mastered sliders),Red,,367,4,-0.218,-1.881,2.435
 58f2eac0,MIWA Magnetic Camlock,Purple,,1051,11,-0.234,-1.182,0.874
 3f49ccc1,TESA T80 / TESA TX80 / Nemef NF4 / Yale HS-K / Azbe HS-K,Purple,,1083,11,-0.238,-0.501,0.282
-533c7408,EVVA Dual (0 (zero) mastered elements),Black 2,,1266,14,-0.267,-1.212,0.919
+533c7408,EVVA Dual (0 (zero) mastered elements),Black 2,62,1266,14,-0.267,-1.212,0.919
 9982c0eb,"Lockman Megacross (9-pins, mushroom drivers)",Purple,,1217,16,-0.272,-0.76,0.352
 9659ad59,iNAHO Tierkey,Brown,,1470,15,-0.275,-0.909,0.376
 2929f922,Gerda Tytan ZX / Gerda Rim 6000,Brown,,613,5,-0.278,-1.489,1.738
@@ -247,7 +247,7 @@ c9494ee8,"IKON WSW (7 sliders, upgrade of WSW with 5 sliders)",Black 2,,1313,16,
 540a14c0,MG Serrature HS,Brown,,430,3,-0.477,-0.918,-0.062
 d3ad5a73,"ASSA d12 / ASSA P600 / ASSA Neptun 1900 / Ruko Merkur / TrioVing d12 level 1 / Ruko 1200 (barrel drivers, forked keypins, optional long pin)",Brown,,1304,21,-0.477,-1.025,0.136
 9aedb834,M&C Matrix,Purple,,1357,12,-0.481,-1.401,0.236
-da09d849,Abloy Classic,Brown,38,1266,23,-0.482,-1.196,0.176
+da09d849,Abloy Classic,Brown,,1266,23,-0.482,-1.196,0.176
 135ef1c0,BKS 88,Green,,87,1,-0.483,-0.608,-0.332
 df8081fa,MIWA DS,Blue,,1593,25,-0.483,-1.076,0.248
 131732a0,Winkhaus X-Tra (9-13 pins),Red,,311,2,-0.492,-0.675,-0.123
@@ -290,7 +290,7 @@ dd6a3683,DOM ix 10 kg / STS IX bola / BASI K10,Brown,,779,9,-0.772,-1.608,0.166
 174e20c0,Takigen Wavelock disc detainer / Clover Wavelock disc detainer (9 discs),Unranked,,34,1,-0.791,-1.093,-0.633
 3b797ff2,FAB NZS3,Red,,682,6,-0.795,-1.83,0.185
 112d0034,Robur 2391 Safe Deposit Lock (gins ≥ 3 chambers with matched milling),Red,,1740,24,-0.805,-1.249,-0.293
-104776ef,"ASSA Twin 6000 (gin drivers, 6 stacks with 5 side pins)",Black 2,40,2305,42,-0.807,-1.237,-0.396
+104776ef,"ASSA Twin 6000 (gin drivers, 6 stacks with 5 side pins)",Black 2,,2305,42,-0.807,-1.237,-0.396
 f048719a,Fichet-Bauche M2B / Fichet-Bauche M3B,Black 1,,737,7,-0.812,-1.57,0.013
 5cba063b,Robur Disc Detainer Safe Deposit Lock,Black 2,,292,4,-0.826,-2.258,-0.056
 18e1f45b,WEST 916 / WEST 955,Brown,,1837,24,-0.83,-1.391,-0.308
@@ -305,9 +305,9 @@ ab1cdc56,Chubb 110 (3g110) / Union 110 (3g110) (5 lever),Red,26,123,2,-0.912,-3.
 91f40022,MIWA PR (11 unmastered elements),Black 3,,954,10,-0.956,-1.766,0.049
 d64be6f7,Izis,Brown,,839,9,-0.968,-2.044,0.349
 dd764207,VSR 3-row,Brown,,131,1,-0.983,-1.107,-0.781
-f29a212f,NATO Mersey (14 lever),Black 5,72,66,3,-1.011,-2.765,1.187
+f29a212f,NATO Mersey (14 lever),Black 5,82,66,3,-1.011,-2.765,1.187
 8c2983b5,EVVA DPI / EVVA DPS / EVVA DPX / EVVA EPS (slider version),Purple,,1406,13,-1.016,-2.167,-0.078
-ab1e901f,"Australian Lock Co. BiLock (12 sliders, 0 mastered)",Black 2,,1928,31,-1.018,-1.62,-0.462
+ab1e901f,"Australian Lock Co. BiLock (12 sliders, 0 mastered)",Black 2,62,1928,31,-1.018,-1.62,-0.462
 109531f4,GOAL V18 / GOAL GP (≥17 pins),Black 2,,1740,28,-1.025,-1.431,-0.523
 63b2e02b,GOAL V18 / GOAL GP (14-16 pins),Black 1,,337,8,-1.041,-2.005,-0.219
 6dd5a34b,Ruko Combi 900,Purple,,92,1,-1.045,-1.234,-0.89
@@ -341,7 +341,7 @@ c8c0ee06,Kryptonite Disk Detainer,Blue,,316,8,-1.333,-2.354,-0.392
 b13f4b57,Any SFIC with security pins (**),Brown,,611,7,-1.405,-3.382,0.036
 6b06f591,DOM ix Saturn / INN Key Smart,Red,,2008,32,-1.426,-2.16,-0.752
 826c31e0,Medeco Original / Medeco Biaxial / Medeco M3 / Chubb Biaxial (≥ 5 pins ******),Purple,,2418,41,-1.442,-2.499,-0.795
-55053299,"ASSA Twin Exclusive / ASSA Twin 6000 (6 barrel drivers, 5 side pins)",Black 1,40,2008,37,-1.446,-1.979,-0.968
+55053299,"ASSA Twin Exclusive / ASSA Twin 6000 (6 barrel drivers, 5 side pins)",Black 1,,2008,37,-1.446,-1.979,-0.968
 4c544aa2,Dorma DC3003,Blue,,530,6,-1.454,-2.178,-0.13
 be22f5f1,M&C Condor / M&C Move,Purple,,1459,17,-1.469,-2.255,-0.756
 55511995,TrioVing 508 / Ving Vingcard 55## (with trampoline pins),Blue,,803,10,-1.471,-2.847,-0.294
@@ -370,7 +370,7 @@ b35bf986,"US Star Tech ""Hi Security""",Purple,,204,1,-1.821,-2.029,-1.738
 479f1d73,Securemme K5,Purple,,204,1,-1.821,-2.029,-1.738
 81fbd528,American Lock 5200,Green,,281,5,-1.841,-5.992,0.349
 5c2f5101,"Kaba 8 (2 row and 3 row, <9 pins)",Blue,,45,1,-1.847,-2.076,-1.684
-1459e2c6,"ASSA Desmo (8 sliders, no mastered pins)",Brown,,1840,36,-1.869,-2.493,-1.331
+1459e2c6,"ASSA Desmo (8 sliders, no mastered pins)",Brown,45,1840,36,-1.869,-2.493,-1.331
 08b5986d,IKON SK6 / IKON SK6 Sperrnocke / IKON SK6 Sperrrippe (requires 360° picking),Blue,,51,2,-1.883,-2.703,-1.657
 41f9efa2,Kwikset Smartkey (Gens I & II),Purple,,1209,17,-1.92,-2.685,-1.461
 9d7faa15,Fontaine Dynaxis,Red,,11,1,-1.944,-2.512,-1.757
@@ -392,7 +392,7 @@ d9c48db1,Dorma DC4300 / Elite DC4300,Blue,,155,1,-2.711,-2.964,-2.566
 da54208c,EVVA DPS (pin-tumbler version),Blue,,88,1,-2.774,-3.0,-2.685
 33d6e0df,Australian Lock Co. Galaxy,Brown,,123,2,-2.8,-5.651,-2.29
 f97700ff,ABUS D6,Green,,70,1,-2.899,-3.328,-2.755
-74c225d1,PACLOCK PL410,Blue,,604,6,-2.919,-6.144,-1.644
+74c225d1,PACLOCK PL410,Blue,14,604,6,-2.919,-6.144,-1.644
 e8901d1c,"Eagle ""Supr-Security"" (without shutter)",Purple,,205,1,-3.181,-3.523,-3.136
 54dc69e8,"Kenaurd Dimple Lock (pin-in-pin, 5 pins)",Blue,,550,7,-3.214,-4.467,-1.979
 86703028,Union Strongbolt (2100) (5 lever),Blue,26,35,1,-3.318,-3.943,-3.245

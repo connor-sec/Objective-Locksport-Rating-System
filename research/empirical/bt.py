@@ -2,6 +2,7 @@
 import json, csv, collections, random, sys
 import numpy as np
 import os
+from ranks import spearman  # used by analyze.py, through "from bt import *"
 HERE=os.path.dirname(os.path.abspath(__file__))
 ROOT=os.path.normpath(os.path.join(HERE,'..','..'))
 D={x['id']:x for x in json.load(open(os.path.join(ROOT,'data','lpu_snapshot.json'),encoding='utf-8'))}
@@ -59,5 +60,3 @@ def ncomp(W):
     n=np.zeros(L)
     for (a,b),c in W.items(): n[a]+=c; n[b]+=c
     return n
-def spearman(x,y):
-    rx=np.argsort(np.argsort(x)); ry=np.argsort(np.argsort(y)); return np.corrcoef(rx,ry)[0,1]
