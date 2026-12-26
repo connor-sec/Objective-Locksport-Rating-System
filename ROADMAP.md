@@ -4,7 +4,7 @@ OLRS is in development and not sponsored. This is the plan, not a promise, and i
 
 ## Now: a web page to look up locks and find your level
 
-**Status:** built, in review. Not published yet.
+**Status:** built, in `index.html`. Turning on GitHub Pages will put it online.
 
 Two views in one page:
 

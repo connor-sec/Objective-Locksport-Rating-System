@@ -9,7 +9,7 @@ These are the author's own OLRS files that are not superseded specs: working lis
 | `OLRS_bench_tests.md` | Bench test protocols BT-1 and BT-2 |
 | `OLRS_sample_records.md` | Appendix B: sample records (164 raw records) |
 | `OLRS_scoring_worklist.md` / `.csv` | Appendix E: the scoring worklist (236 locks) |
-| `OLRS_explainer.html` | "OLRS — How hard is this lock?" explainer page. The score table is `docs/index.html`. |
+| `OLRS_explainer.html` | "OLRS — How hard is this lock?" explainer page. The score table is `index.html`, in the repo root. |
 | `mk_worksheets.py` | Worksheet pack generator, rev 2 |
 | `blackbelt_locks.csv` / `.json` | Black-belt lock list with mechanisms and features (96 locks) |
 | `lock_list_27.json` | List of 27 LPU entries (id, name, version) |

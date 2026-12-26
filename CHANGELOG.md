@@ -8,6 +8,8 @@ From 3.0.0 onward the version numbers are semantic versions. A rule change is a 
 
 No rule change. No score moved.
 
+- Web page: `index.html` replaces `docs/index.html`. It estimates a picker's title from their best 15 locks and looks up any lock. It reads the score files directly.
+- `ROADMAP.md` added.
 - Bench test BT-3 is designed and its decision rule is fixed: are two sidebar rows independent? See section 5 of `research/empirical/data_collection_design.md`. R9 keeps multiplying until it is run (`OPEN_QUESTIONS.md` question 10).
 
 ## 3.3.7: 2026-12-26, 8-slider BiLock rows

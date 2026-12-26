@@ -36,7 +36,8 @@ The top 15 exact scores are NATO Mersey 14 (82), MIWA WR (78), Abloy Protec2 (68
 | `data/lpu_snapshot.json` | Trimmed LPU belt-explorer data the scorer reads (see `data/README.md`). |
 | `research/` | Lever research, sprung-slider sources, source index, empirical study (pre-registration, results, design). |
 | `user-files/` | The author's original OLRS framework documents and scripts. |
-| `docs/index.html` | Static searchable score table. Not published with GitHub Pages. |
+| `index.html` | Web page: "What's my level?" and "Look up a lock". It reads the files in `data/` directly. Run `python3 -m http.server` in the repo root to open it locally. |
+| `ROADMAP.md` | What is being built, what is next, and what is waiting on testing. |
 | `VERSION`, `CITATION.cff` | 3.3.7. Author connor-sec. |
 | `LICENSE`, `LICENSE-DATA` | MIT for `src/` and `tests/`. CC BY 4.0 for data and docs. |
 

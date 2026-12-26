@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OLRS lock levels</title>
+<meta name="claude:search" content="Lock picking level calculator and lock score lookup for OLRS, the Objective Locksport Rating System. A person adds the locks they have picked and sees their points, estimated title and what the next title needs, under a cartoon skeleton key, with a 15-slot counter for their best 15 locks. A second view searches 876 locks by name, type and belt, with points and sources. White page, red headings, gray text.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#333;--soft:#666;--line:#d4d4d4;--panel:#f5f5f5;--red:#ce1126;--link:#cc3366}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.2;margin:0;color:var(--soft)}
+h1{font-size:40px;color:var(--red)}h2{font-size:32px}h3{font-size:24px}p{margin:0;max-width:70ch}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.band{padding:clamp(18px,2.4vw,30px) max(4vw,16px)}.in{max-width:1140px;margin:auto}
+.box{border:1px solid #666;box-shadow:1px 0 10px rgba(0,0,0,.5);padding:clamp(14px,2.4vw,28px);background:#fff}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 18px;border:0;background:var(--red);color:#fff;font-weight:500;cursor:pointer}
+button:hover{background:#a80d1e}
+button.plain{background:none;color:var(--link);padding:8px 10px}button.plain:hover{text-decoration:underline}
+input[type=search],select{width:100%;min-height:48px;padding:8px 14px;border:1px solid #666;border-radius:0;background:#fff;font-size:17px}
+:focus-visible{outline:3px solid #333;outline-offset:2px}
+.soft{color:var(--soft)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{display:grid;justify-items:center;gap:6px;margin-bottom:clamp(16px,2.4vw,28px);text-align:center}
+.nav b{font-size:44px;font-weight:700;line-height:1.1;color:var(--red)}
+.nav span{color:#333}.nav div{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px}
+.nav a{color:var(--red);font-weight:600;padding:10px 0;border-bottom:3px solid transparent}
+.nav a:hover{text-decoration:none;border-color:var(--line)}.nav a[aria-current]{border-color:var(--red)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px 48px;align-items:end}
+.pick{position:relative}.pick label{display:block;font-weight:500;margin-bottom:6px}
+#hits{position:absolute;z-index:5;left:0;right:0;top:100%;margin:4px 0 0;padding:0;list-style:none;max-height:340px;overflow:auto;background:#fff;border:1px solid #666;box-shadow:1px 0 10px rgba(0,0,0,.5)}
+#hits li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--line)}
+#hits li b{color:var(--red)}
+#hits li[aria-selected=true],#hits li:hover{background:var(--panel)}
+#hits li.none{cursor:default;display:block}
+.key{display:block;width:100%;max-width:800px;height:auto;margin:clamp(14px,2vw,24px) auto 0}
+#slots{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;max-width:none;margin-top:12px;color:var(--soft)}
+#slot-bar{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px}#slot-bar i{height:12px;background:#e3e3e3}#slot-bar i.on{background:var(--red)}
+.say{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:end;margin-top:16px;color:var(--soft)}
+.big{font-weight:500;line-height:1.1;color:var(--red);font-size:clamp(34px,5.6vw,58px)}
+.sum{text-align:right}.sum .big{display:block}
+@media(max-width:700px){.head{grid-template-columns:minmax(0,1fr)}h1{font-size:34px}h2{font-size:28px}}
+</style>
+<header class="band"><div class="in">
+  <nav class="nav" aria-label="Pages"><b>OLRS</b><span>Objective Locksport Rating System</span><div><a href="#level" id="tab-level">My level</a><a href="#locks" id="tab-locks">Look up a lock</a></div></nav>
+
+  <div id="view-level" class="box">
+    <div class="head">
+      <div><h1>What’s my level?</h1><p style="margin-top:8px">Add the locks you’ve picked. Your best 15 count.</p></div>
+      <div class="pick">
+        <label for="add">Add a lock</label>
+        <input id="add" type="search" autocomplete="off" placeholder="Try BiLock, Abloy or Master Lock" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list">
+        <ul id="hits" role="listbox" aria-label="Matching locks" hidden></ul>
+      </div>
+    </div>
+    <img class="key" src="assets/key.webp" width="1616" height="600" alt="An old skeleton key">
+    <p id="slots"><span id="slot-n">0 of 15 locks</span><span id="slot-bar" aria-hidden="true"></span></p>
+    <div class="say" aria-live="polite">
+      <div><p id="kind">Estimated level</p><div class="big" id="title">Loading…</div></div>
+      <div class="sum"><p id="unit">points</p><span class="big" id="total">0</span></div>
+    </div>
+  </div>
+
+  <div id="view-locks-head" hidden>
+    <h1>Look up a lock</h1>
+    <p id="cover" style="margin-top:8px"></p>
+  </div>
+</div></header>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px 56px;align-items:start}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}
+#eg{background:var(--panel);padding:10px 14px;margin-top:12px}
+.mine{list-style:none;margin:12px 0 0;padding:0}
+.mine li{display:grid;grid-template-columns:minmax(0,1fr) 58px 44px;gap:4px 12px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+.mine .pt{font-size:24px;font-weight:500;color:var(--red);text-align:right}
+.mine .out .pt{color:var(--soft);text-decoration:line-through;font-size:20px}
+.mine small{display:block;color:var(--soft);font-size:14px}
+.mine button{padding:0;width:44px;background:none;color:var(--soft);font-size:24px;font-weight:400}.mine button:hover{background:var(--panel);color:var(--red)}
+.need{list-style:none;margin:14px 0 0;padding:0}
+.need li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:9px 0;border-top:1px solid var(--line)}
+.need svg{width:22px;height:22px;margin-top:2px;color:var(--red)}.need li.ok{color:var(--soft)}
+.need label{display:contents;cursor:pointer}.need input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--red)}
+.ladder{list-style:none;margin:18px 0 0;padding:0}
+.ladder li{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:2px 20px;padding:12px 14px;border-top:1px solid var(--line)}
+.ladder b{font-size:19px;font-weight:500;line-height:1.2;color:var(--soft)}
+.ladder li.on{background:var(--red);color:#fff;border-color:transparent}.ladder li.on b{color:#fff}
+.ladder .bar{height:8px;background:var(--red);margin-top:6px;max-width:100%}
+.ladder li.on .bar{background:#fff}
+.rules{columns:2 320px;column-gap:56px;margin:14px 0 0;padding:0;list-style:none}.rules li{break-inside:avoid;padding:0 0 12px}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.find{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:520px){.ladder li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="view-level-body">
+  <section class="band"><div class="in two">
+    <div>
+      <div class="row"><h2>Your locks</h2><span><button class="plain" id="copy" type="button">Copy list</button><button class="plain" id="clear" type="button">Clear all</button></span></div>
+      <p id="eg" hidden>This is an example. Add your first lock and it will be replaced with your own list.</p>
+      <p id="undo" hidden>List cleared. <button class="plain" id="back" type="button">Undo</button></p>
+      <ul class="mine" id="mine"></ul>
+      <div id="waiting" hidden><h3 style="margin-top:26px">Not scored yet</h3><p class="soft" style="margin-top:4px">These don’t count as zero. They’ll count once the lock has a score.</p><ul class="mine" id="wait"></ul></div>
+    </div>
+    <div><h2 id="next"></h2><ul class="need" id="need"></ul></div>
+  </div></section>
+  <section class="band"><div class="in box">
+    <h2>The seven titles</h2><ul class="ladder" id="ladder"></ul>
+  </div></section>
+  <section class="band"><div class="in">
+    <h2>What counts</h2>
+    <ul class="rules">
+      <li>A lock is worth its Lock Difficulty Score, from 0 to 100. Your points are your best 15 locks added up.</li>
+      <li>If a score is a range, such as 35–45, the lower number counts.</li>
+      <li>Only your best two locks from one product line count, so two BiLocks at most.</li>
+      <li>Picking the same lock a second time is worth half. After that it’s worth nothing.</li>
+      <li>From Craftsman up, you set one pin, lever, disc or slider at a time. Raked, bumped or jiggled opens, and Lishi tools, still earn points but can’t count toward those titles.</li>
+      <li>Only locks with a score count toward the number of locks and types you need.</li>
+      <li>The lock types are pin tumbler, dimple, lever, disc detainer, slider and wafer. Each lock counts for one type.</li>
+      <li>This is an estimate from what you enter. Nobody has checked your opens, and the title levels are provisional.</li>
+      <li>Only pick locks you own or have permission to pick.</li>
+    </ul>
+  </div></section>
+</main>
+
+<style>
+.find{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:14px}
+.find label{display:grid;gap:5px;font-weight:600}
+#n{margin:18px 0 6px}
+#list details{border-top:1px solid var(--line)}
+#list summary{display:grid;grid-template-columns:minmax(0,1fr) 9em 6em 5em;gap:4px 18px;align-items:center;padding:12px 4px;cursor:pointer;list-style:none}
+#list summary::-webkit-details-marker{display:none}
+#list summary:hover{background:var(--panel)}
+#list .nm{font-weight:600}#list .pt{font-size:24px;font-weight:500;color:var(--red);text-align:right}
+#list .pt.no{font-size:14px;line-height:1.2;font-weight:400;color:var(--soft)}
+.more{padding:4px 4px 20px;display:grid;gap:10px}.more ul{margin:4px 0 0;padding-left:20px}.more li{overflow-wrap:anywhere}
+@media(max-width:720px){.find{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.find label:first-child{grid-column:1/-1}.find{grid-template-columns:repeat(3,minmax(0,1fr))}#list summary{grid-template-columns:minmax(0,1fr) 5em}#list .ty,#list .be{grid-column:1;grid-row:auto;font-size:14px;color:var(--soft)}#list .pt{grid-column:2;grid-row:1/span 3}}
+</style>
+<main id="view-locks" hidden>
+  <section class="band"><div class="in">
+    <div class="find">
+      <label for="q">Search<input id="q" type="search" autocomplete="off" placeholder="Maker or model"></label>
+      <label for="f-show">Show<select id="f-show"><option value="scored">With points</option><option value="all">All locks</option><option value="un">Not scored yet</option></select></label>
+      <label for="f-type">Type<select id="f-type"><option value="">Any type</option></select></label>
+      <label for="f-belt">LPU belt<select id="f-belt"><option value="">Any belt</option></select></label>
+    </div>
+    <p id="n" class="soft" aria-live="polite"></p>
+    <div id="list"></div>
+    <button id="show" type="button" hidden style="margin-top:16px">Show 50 more</button>
+  </div></section>
+</main>
+
+<footer class="band" style="border-top:1px solid var(--line)"><div class="in">
+  <p><b>In development. Not sponsored.</b> OLRS is a work in progress, and no company or organization sponsors it. Scores are drafts that haven’t been proven against real picking times. <a href="https://github.com/connor-sec/Objective-Locksport-Rating-System">See the formula, data and sources on GitHub</a>, or <a href="https://github.com/connor-sec/Objective-Locksport-Rating-System/issues">report a wrong score</a>.</p>
+  <p class="soft" style="margin-top:8px">Lock names and belts come from the Lock Pickers United belt explorer. Your list stays in this browser.</p>
+</div></footer>
+
+<script id="logic">
+// Title rules. Source: archive/v2.3-research/OLRS_section_4_v2.md, with the Grandmaster threshold of 760 from README.md.
+const OLRS = {
+  TITLES: [
+    { name: 'Apprentice', points: 0, opens: 1, types: 1, gates: [] },
+    { name: 'Journeyman', points: 70, opens: 3, types: 1, gates: [[1, 12]] },
+    { name: 'Craftsman', points: 180, opens: 5, types: 2, gates: [], single: true },
+    { name: 'Candidate Master', points: 320, opens: 8, types: 2, gates: [], single: true, gut: true },
+    { name: 'Federated Master', points: 500, opens: 10, types: 3, gates: [[3, 38]], single: true, gut: true },
+    { name: 'International Master', points: 720, opens: 12, types: 4, gates: [[2, 52]], single: true, gut: true },
+    { name: 'Grandmaster', points: 760, opens: 15, types: 4, gates: [[3, 55], [1, 68]], single: true, gut: true },
+  ],
+  TYPE: { 'Pin-tumbler': 'Pin tumbler', 'Dimple': 'Dimple', 'Lever': 'Lever', 'Lever/sidebar': 'Lever', 'Disc detainer': 'Disc detainer', 'Slider': 'Slider', 'Wafer': 'Wafer' },
+  BEST: 15,
+
+  csv(text) {
+    const rows = []; let row = [], cur = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c !== '"') cur += c; else if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(cur); cur = ''; }
+      else if (c === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+      else if (c !== '\r') cur += c;
+    }
+    if (cur || row.length) { row.push(cur); rows.push(row); }
+    const head = rows.shift();
+    return rows.filter(r => r.length > 1).map(r => Object.fromEntries(head.map((h, i) => [h, r[i] || ''])));
+  },
+
+  // Same grouping as product_lines() in src/olrs.py, plus the two lines the framework names.
+  lines(snapshot) {
+    const up = {}, find = a => { up[a] ??= a; while (up[a] !== a) a = up[a]; return a; };
+    const key = m => {
+      const k = ((m.make || '') + ' ' + (m.model || '')).trim().toLowerCase();
+      return /^master lock #[1-8]$/.test(k) ? 'master lock #1-#8' : /^abus 55(\/|$)/.test(k) ? 'abus 55 series' : k;
+    };
+    for (const x of snapshot) { const k = x.makeModels.map(key); for (const o of k.slice(1)) up[find(o)] = find(k[0]); }
+    return Object.fromEntries(snapshot.map(x => [x.id, find(key(x.makeModels[0]))]));
+  },
+
+  // One record per score row. A split row has the LPU id plus a suffix, so it takes the type of the lock it came from.
+  locks(scores, snapshot) {
+    const by = Object.fromEntries(snapshot.map(x => [x.id, x])), line = OLRS.lines(snapshot);
+    return scores.map(r => {
+      const base = by[r.lpu_id] ? r.lpu_id : r.lpu_id.split('-')[0], mech = by[base]?.lockingMechanisms || [];
+      const has = r.status !== 'UNSCORED' && r.LDS !== '';
+      return {
+        id: r.lpu_id, name: r.lock, belt: r.belt, line: by[r.lpu_id] ? line[r.lpu_id] : r.lock.toLowerCase(),
+        type: mech.map(m => OLRS.TYPE[m]).find(Boolean) || '', points: has ? +r.LDS : null, high: has ? +(r.LDS_high || r.LDS) : null,
+        rows: r.rows, blocker: r.blocker === 'y', note: r.missing_input, sources: r.sources, provisional: r.provisional === 'yes', lpuOnly: r.lpu_only === 'yes',
+      };
+    });
+  },
+
+  // opens: lock records, repeats allowed. said: { single, gut } are the picker's own statements.
+  rate(opens, said = {}) {
+    const seen = {}, perLine = {};
+    const items = opens.filter(l => l.points !== null).map(lock => {
+      const nth = seen[lock.id] = (seen[lock.id] || 0) + 1;
+      return { lock, nth, value: nth === 1 ? lock.points : nth === 2 ? lock.points / 2 : 0, why: nth > 2 ? 'repeat' : '' };
+    }).sort((a, b) => b.value - a.value || a.lock.name.localeCompare(b.lock.name));
+    let kept = 0;
+    for (const it of items) {
+      if (it.why) continue;
+      const n = perLine[it.lock.line] = (perLine[it.lock.line] || 0) + 1;
+      if (n > 2) it.why = 'line'; else if (++kept > OLRS.BEST) it.why = 'best15';
+    }
+    const counted = items.filter(i => !i.why), total = counted.reduce((s, i) => s + i.value, 0);
+    const distinct = [...new Map(items.map(i => [i.lock.id, i.lock])).values()];
+    const types = new Set(distinct.map(l => l.type).filter(Boolean));
+    const needs = t => [
+      { ok: total >= t.points, text: `${t.points} points`, have: `you have ${OLRS.num(total)}` },
+      { ok: distinct.length >= t.opens, text: `${t.opens} different scored ${t.opens === 1 ? 'lock' : 'locks'}`, have: `you have ${distinct.length}` },
+      { ok: types.size >= t.types, text: `${t.types} lock ${t.types === 1 ? 'type' : 'types'}`, have: types.size ? `you have ${[...types].join(', ').toLowerCase()}` : 'you have none' },
+      ...t.gates.map(([n, p]) => { const h = distinct.filter(l => l.points >= p).length; return { ok: h >= n, text: `${n} ${n === 1 ? 'lock' : 'locks'} worth ${p} or more`, have: `you have ${h}` }; }),
+      ...(t.single ? [{ ok: !!said.single, ask: 'single', text: 'I picked these one pin, lever, disc or slider at a time' }] : []),
+      ...(t.gut ? [{ ok: !!said.gut, ask: 'gut', text: 'I have taken a lock apart and put it back together' }] : []),
+    ];
+    let level = -1;
+    while (level + 1 < OLRS.TITLES.length && needs(OLRS.TITLES[level + 1]).every(x => x.ok)) level++;
+    const next = OLRS.TITLES[level + 1] || null;
+    return { items, counted, total, level, title: OLRS.TITLES[level]?.name || '', next, needs: next ? needs(next) : [] };
+  },
+  num: n => Number.isInteger(n) ? String(n) : n.toFixed(1),
+};
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const flat = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, ' ').trim();
+const KEY = 'olrs-my-locks', EXAMPLE = ['ab1cdc56', '1459e2c6', '8ad36e8a', '594b1a1c', '2ae1e0b8', '0b1a28ce', 'c800618f', '0f7eb0f2'];
+const pts = l => l.points === null ? '' : l.high > l.points ? `${l.points}–${l.high}` : String(l.points);
+let all = [], by = {}, mine = [], said = {}, example = false, before = null, hits = [], at = -1, limit = 50;
+
+const WHY = [
+  [/^n \(part count not stated/, 'No source found yet says how many parts are inside.'],
+  [/^per-row part counts/, 'No source found yet says how many parts are in each row.'],
+  [/^pin\/dimple shape not stated/, 'No source found yet says what shape the pins are.'],
+  [/^pin-in-pin/, 'No source found yet gives both the inner and outer pin counts.'],
+  [/^mechanism has no position count/, 'The formula doesn’t cover this kind of mechanism yet.'],
+  [/^locking mechanism not listed/, 'The kind of mechanism isn’t recorded.'],
+  [/^shape of (\w+) row not stated/, 'No source found yet says what shape the parts are.'],
+  [/^n \(LPU gives a range/, 'The part count is only given as an open-ended range.'],
+];
+const why = l => (WHY.find(([r]) => r.test(l.note)) || [])[1] || 'Missing: ' + l.note;
+
+function save() { try { localStorage.setItem(KEY, JSON.stringify({ ids: mine, said })); } catch {} }
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.ids)) { mine = s.ids.filter(i => by[i]); said = s.said || {}; return; } } catch {}
+  mine = EXAMPLE.filter(i => by[i]); said = { single: true }; example = true;
+}
+
+const REASON = { line: 'Not counted: only two from one product line', best15: 'Not counted: outside your best 15', repeat: 'Not counted: third time or more' };
+const OK = '<svg viewBox="0 0 22 22" aria-label="Done"><circle cx="11" cy="11" r="10" fill="currentColor"/><path d="M6 11.5l3.4 3.4L16 8" fill="none" stroke="var(--bg)" stroke-width="2.4"/></svg>';
+const TODO = '<svg viewBox="0 0 22 22" aria-label="Still needed"><circle cx="11" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+
+function draw() {
+  const res = OLRS.rate(mine.map(i => by[i]), said), wait = mine.filter(i => by[i].points === null);
+  $('slot-n').textContent = `${res.counted.length} of 15 locks`;
+  $('slot-bar').innerHTML = Array.from({ length: 15 }, (_, i) => `<i class="${i < res.counted.length ? 'on' : ''}"></i>`).join('');
+  $('kind').textContent = example ? 'Estimated level (example list)' : 'Estimated level';
+  $('title').textContent = res.title || 'No title yet'; $('total').textContent = OLRS.num(res.total);
+  $('eg').hidden = !example; $('undo').hidden = !before;
+  const line = (l, big, note, out) => `<li class="${out ? 'out' : ''}"><div>${esc(l.name)}<small>${esc(note)}</small></div><div class="pt">${big}</div><button type="button" data-rm="${esc(l.id)}" aria-label="Remove ${esc(l.name)}">×</button></li>`;
+  $('mine').innerHTML = res.items.map(it => {
+    const l = it.lock, bits = [l.type || 'Other type'];
+    if (l.high > l.points) bits.push(`Scored ${pts(l)}, the lower number counts`);
+    if (it.nth === 2) bits.push('Second time, worth half');
+    if (it.why) bits.push(REASON[it.why]);
+    return line(l, OLRS.num(it.why ? l.points : it.value), bits.join('. '), it.why);
+  }).join('') || (wait.length ? '' : '<li style="display:block">Nothing here yet. Search for a lock above to start.</li>');
+  $('waiting').hidden = !wait.length;
+  $('wait').innerHTML = wait.map(i => line(by[i], '–', why(by[i]))).join('');
+  $('next').textContent = res.next ? `To reach ${res.next.name}` : 'You’ve reached the top title';
+  $('need').innerHTML = res.needs.map(n => n.ask
+    ? `<li class="${n.ok ? 'ok' : ''}"><label for="say-${n.ask}"><input type="checkbox" id="say-${n.ask}" data-say="${n.ask}" ${n.ok ? 'checked' : ''}><span>${esc(n.text)}</span></label></li>`
+    : `<li class="${n.ok ? 'ok' : ''}">${n.ok ? OK : TODO}<span>${esc(n.text)}${n.ok ? '' : `, ${esc(n.have)}`}</span></li>`).join('');
+  $('ladder').innerHTML = OLRS.TITLES.map((t, i) => {
+    const more = [`${t.opens} ${t.opens === 1 ? 'lock' : 'locks'}`, `${t.types} ${t.types === 1 ? 'type' : 'types'}`, ...t.gates.map(([n, p]) => `${n} worth ${p}+`)];
+    if (t.name === 'Craftsman') more.push('one part at a time from here up');
+    if (t.name === 'Candidate Master') more.push('take one lock apart and rebuild it');
+    return `<li class="${i === res.level ? 'on' : ''}"><div><b>${t.name}</b><div class="bar" style="width:${Math.max(1, t.points / 7.6)}%"></div></div><div><b>${t.points} points</b><br>${more.join(', ')}</div></li>`;
+  }).join('');
+}
+
+function add(id) {
+  if (example) { mine = []; said = {}; example = false; }
+  before = null; mine.push(id); save(); draw();
+}
+function search(text, list = all) {
+  const w = flat(text).split(' ').filter(Boolean);
+  return w.length ? list.filter(l => w.every(x => l.find.includes(x))) : list;
+}
+function close() { $('hits').hidden = true; $('add').setAttribute('aria-expanded', 'false'); $('add').removeAttribute('aria-activedescendant'); at = -1; }
+function suggest() {
+  const v = $('add').value; if (!flat(v)) return close();
+  // "bilock 8" means 8 sliders before 7-8 mastered.
+  const num = (flat(v).match(/\b\d+\b/g) || []).map(x => new RegExp(`\\b${x} (pin|lever|slider|disc|wafer)`)), fit = l => num.filter(r => r.test(l.find)).length;
+  hits = search(v).sort((a, b) => (b.points !== null) - (a.points !== null) || fit(b) - fit(a) || a.name.localeCompare(b.name)).slice(0, 40);
+  $('hits').innerHTML = hits.map((l, i) => `<li role="option" id="hit-${i}" data-i="${i}" aria-selected="${i === at}"><span>${esc(l.name)}</span><b>${l.points === null ? '<span class="soft" style="font-weight:400">Not scored yet</span>' : pts(l)}</b></li>`).join('')
+    || '<li class="none">No lock found. Try just the maker’s name.</li>';
+  $('hits').hidden = false; $('add').setAttribute('aria-expanded', 'true');
+}
+function choose(i) { if (!hits[i]) return; add(hits[i].id); $('add').value = ''; close(); $('add').focus(); }
+
+function browse() {
+  const show = $('f-show').value, type = $('f-type').value, belt = $('f-belt').value;
+  const list = search($('q').value).filter(l => (show === 'all' || (show === 'scored') === (l.points !== null)) && (!type || l.type === type) && (!belt || l.belt === belt))
+    .sort((a, b) => (b.points ?? -1) - (a.points ?? -1) || a.name.localeCompare(b.name));
+  $('n').textContent = list.length ? `${list.length} ${list.length === 1 ? 'lock' : 'locks'}` : show === 'scored' ? 'No scored lock matches. Set Show to “All locks” to see the ones without points.' : 'No lock matches.';
+  $('list').innerHTML = list.slice(0, limit).map(l => {
+    const src = l.sources.split('; ').filter(Boolean).map(s => `<li>${linkify(s)}</li>`).join('');
+    const body = l.points === null ? `<p>${esc(why(l))}</p>` : `<p><b>What was scored:</b> ${esc(l.rows)}${l.blocker ? ', plus a blocker' : ''}</p>`
+      + (l.high > l.points ? `<p>The part count varies, so this lock scores between ${l.points} and ${l.high}. The lower number counts toward your level.</p>` : '')
+      + (l.provisional ? '<p>Provisional: part of this score is waiting on a bench test.</p>' : '') + (l.lpuOnly ? '<p>At least one detail comes only from Lock Pickers United.</p>' : '');
+    return `<details><summary><span class="nm">${esc(l.name)}</span><span class="ty">${esc(l.type || 'Other type')}</span><span class="be">LPU ${esc(l.belt)}</span><span class="pt ${l.points === null ? 'no' : ''}">${l.points === null ? 'Not scored yet' : pts(l)}</span></summary><div class="more">${body}${src ? `<div><b>Sources</b><ul>${src}</ul></div>` : ''}<div><button type="button" data-add="${esc(l.id)}">Add to my level</button></div></div></details>`;
+  }).join('');
+  $('show').hidden = list.length <= limit;
+}
+function decode(s) { try { return decodeURI(s); } catch { return s; } }
+function linkify(s) { return s.split(/(https?:\/\/[^\s"<>]+)/).map((x, i) => i % 2 ? `<a href="${esc(x)}">${esc(decode(x))}</a>` : esc(x)).join(''); }
+
+function route() {
+  const locks = location.hash === '#locks';
+  $('view-level').hidden = $('view-level-body').hidden = locks; $('view-locks').hidden = $('view-locks-head').hidden = !locks;
+  for (const t of ['level', 'locks']) $('tab-' + t).toggleAttribute('aria-current', (t === 'locks') === locks);
+  if (all.length && !locks) draw();
+}
+
+$('add').addEventListener('input', () => { at = -1; suggest(); });
+$('add').addEventListener('focus', suggest);
+$('add').addEventListener('blur', () => setTimeout(close, 150));
+$('add').addEventListener('keydown', e => {
+  if (e.key === 'Escape') return close();
+  if (e.key === 'Enter') { e.preventDefault(); return choose(Math.max(0, at)); }
+  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' || !hits.length) return;
+  e.preventDefault(); at = (at + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length; suggest();
+  $('add').setAttribute('aria-activedescendant', 'hit-' + at); $('hit-' + at).scrollIntoView({ block: 'nearest' });
+});
+$('hits').addEventListener('mousedown', e => { const li = e.target.closest('[data-i]'); if (li) { e.preventDefault(); choose(+li.dataset.i); } });
+document.addEventListener('click', e => {
+  const rm = e.target.closest('[data-rm]'), ad = e.target.closest('[data-add]');
+  if (rm) { mine.splice(mine.lastIndexOf(rm.dataset.rm), 1); before = null; if (example) example = false; save(); draw(); }
+  if (ad) { add(ad.dataset.add); ad.textContent = 'Added'; setTimeout(() => ad.textContent = 'Add to my level', 1500); }
+});
+$('need').addEventListener('change', e => { said[e.target.dataset.say] = e.target.checked; if (!example) save(); const id = e.target.id; draw(); $(id)?.focus(); });
+$('clear').addEventListener('click', () => { if (!mine.length) return; before = example ? null : { mine, said }; mine = []; said = {}; example = false; save(); draw(); });
+$('back').addEventListener('click', () => { if (before) { ({ mine, said } = before); before = null; save(); draw(); } });
+$('copy').addEventListener('click', async () => {
+  const r = OLRS.rate(mine.map(i => by[i]), said);
+  const text = `OLRS estimated level: ${r.title || 'none yet'}, ${OLRS.num(r.total)} points\n` + r.counted.map(i => `${OLRS.num(i.value)}  ${i.lock.name}`).join('\n');
+  try { await navigator.clipboard.writeText(text); $('copy').textContent = 'Copied'; } catch { $('copy').textContent = 'Couldn’t copy'; }
+  setTimeout(() => $('copy').textContent = 'Copy list', 1500);
+});
+for (const id of ['q', 'f-show', 'f-type', 'f-belt']) $(id).addEventListener('input', () => { limit = 50; browse(); });
+$('show').addEventListener('click', () => { limit += 50; browse(); });
+addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
+
+route();
+const get = f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r; });
+Promise.all([get('data/olrs_scores.csv').then(r => r.text()), get('data/olrs_scores_other_belts.csv').then(r => r.text()), get('data/lpu_snapshot.json').then(r => r.json())]).then(([a, b, snap]) => {
+  all = OLRS.locks([...OLRS.csv(a), ...OLRS.csv(b)], snap); by = Object.fromEntries(all.map(l => [l.id, l]));
+  for (const l of all) l.find = flat(l.name);
+  const opt = (id, v) => $(id).insertAdjacentHTML('beforeend', v.map(x => `<option>${esc(x)}</option>`).join(''));
+  opt('f-type', [...new Set(all.map(l => l.type).filter(Boolean))].sort());
+  opt('f-belt', ['White', 'Yellow', 'Orange', 'Green', 'Blue', 'Purple', 'Brown', 'Red', 'Black 1', 'Black 2', 'Black 3', 'Black 4', 'Black 5'].filter(x => all.some(l => l.belt === x)));
+  $('cover').textContent = `${all.filter(l => l.points !== null).length} of ${all.length} locks have points so far. The rest are waiting for a source.`;
+  load(); draw(); browse();
+}).catch(() => { $('title').textContent = 'Couldn’t load the scores'; $('cover').textContent = 'Couldn’t load the scores. Reload the page to try again.'; });
+}
+</script>
+</body>
+</html>
