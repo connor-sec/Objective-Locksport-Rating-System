@@ -2,6 +2,8 @@
 
 OLRS gives a lock a **Lock Difficulty Score (LDS, 0–100)**. The score is computed from the lock's published construction: part counts, part shapes, rows and blockers. Taste and votes are not inputs. Every input has to cite a source. If an input has no source, the lock stays **UNSCORED** and the missing input is named. Nothing is estimated.
 
+> **In development. Not sponsored.** OLRS is a work in progress, and no company or organization sponsors it.
+>
 > **Status: provisional.** The LDS is a hypothesis to be tested, not a standard.
 > On the public LPU evidence that exists, the correlation between the fitted difficulty and the LDS is **0.12**, and the 95% interval **−0.08 to 0.34** crosses zero (`research/empirical/results.md`). That check does not support the score.
 > The bench study in `research/empirical/data_collection_design.md` is the main step from here to a credible number. Treat every score as a draft and challenge it.
@@ -35,7 +37,7 @@ The top 15 exact scores are NATO Mersey 14 (82), MIWA WR (78), Abloy Protec2 (68
 | `research/` | Lever research, sprung-slider sources, source index, empirical study (pre-registration, results, design). |
 | `user-files/` | The author's original OLRS framework documents and scripts. |
 | `docs/index.html` | Static searchable score table. Not published with GitHub Pages. |
-| `VERSION`, `CITATION.cff` | 3.1.0. Author connor-sec. |
+| `VERSION`, `CITATION.cff` | 3.3.6. Author connor-sec. |
 | `LICENSE`, `LICENSE-DATA` | MIT for `src/` and `tests/`. CC BY 4.0 for data and docs. |
 
 Run it:
