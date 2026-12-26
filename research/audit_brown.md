@@ -16,7 +16,7 @@ Reproduction: `python3 src/olrs.py --verify` checks the ledger. Rules used are v
 | Score that moved | — | none |
 | Top 15 / threshold 760 | 903, reached | unchanged |
 
-The top 15 is the Black and Red exact scores only. These Brown scores do not enter it. ASSA Desmo (`1459e2c6`) is 45. Gerda HSS (`594b1a1c`) is 38. No other belt's LDS moved.
+The top 15 is the Black and Red exact scores only. These Brown scores do not enter it. ASSA Desmo (`1459e2c6`) is 45. Gerda HSS (`594b1a1c`) is 38. No other belt's LDS moved in this pass.
 
 ## Per lock
 
@@ -40,7 +40,7 @@ The top 15 is the Black and Red exact scores only. These Brown scores do not ent
 | `93c49314` | ASSA Desmo RCX | UNSCORED | no | UNSCORED (decision 2026-11-19). LPU version: 10 sliders. The 8-slider Desmo false gates are not copied onto the RCX. |
 | `fd7b514a` | ASSA Twin Combi / ASSA 1800 / ASSA 4800 | UNSCORED | no | No new published count that the rules can score. Missing: mechanism has no position count in table: Sidebar |
 | `9ed006d4` | Australian Lock Co. BiLock | 32–37 | yes | No change. 32-37 provisional, lpu_only yes. 2 x 6 is Lockwiki. Mastered 5-6 is the LPU version. |
-| `0b1a28ce` | Australian Lock Co. BiLock | 24–31 | yes | No change. 24-31 provisional, lpu_only yes. 8 sliders are one row. Mastered 0-2 is the LPU version. |
+| `0b1a28ce` | Australian Lock Co. BiLock | 35–45 | yes | No change in this pass. 3.3.7 moved it from 24-31 to 35-45: two rows of 4, not one row of 8. Provisional, lpu_only yes. Mastered 0-2 is the LPU version. |
 | `33d6e0df` | Australian Lock Co. Galaxy | UNSCORED | no | No new published count that the rules can score. Missing: n (part count not stated) |
 | `39bf479d` | BKS Multipin | UNSCORED | no | No new published count that the rules can score. Missing: n (part count not stated) |
 | `9b00fb5e` | Bricard Chifral / ABUS EP10 / CISA RS3 | UNSCORED | no | No new published count that the rules can score. Missing: n (part count not stated) |

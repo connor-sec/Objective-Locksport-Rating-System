@@ -41,7 +41,7 @@ No Purple row states two ranked pin shapes in one row. `122b5621` (ASSA Guidelin
 | `e2742f70` | ASSA Desmo | UNSCORED | no | UNSCORED. The overview has not seen how mastering changes the false gates. The unmastered 8-slider gates are not copied. Mastered count is 1-3. |
 | `122b5621` | ASSA Guideline | UNSCORED | no | No published count or shape that the rules can score. Missing: per-row part counts / row relationship for multi-mechanism lock (Pin-tumbler+Sidepins) |
 | `f70b9b33` | Australian Lock Co. BiLock | 24–28 | yes | No change. 24-28 provisional, lpu_only yes. 12 sliders, mastered 7-8, are the LPU version. |
-| `1ca633a8` | Australian Lock Co. BiLock | 15–19 | yes | No change. 15-19 provisional, lpu_only yes. 8 sliders, mastered 3-4, are the LPU version. |
+| `1ca633a8` | Australian Lock Co. BiLock | 24–28 | yes | No change in this pass. 3.3.7 moved it from 15-19 to 24-28: two rows of 4, not one row of 8. Provisional, lpu_only yes. 8 sliders, mastered 3-4, are the LPU version. |
 | `f3666121` | Avocet ABS / ERA Professional Cylinder / Federal Lock U-systems (UCF/UCH/UCS/UUS)-3100 / Thirard Federal S / Thirard Federal 2 | UNSCORED | no | No published count or shape that the rules can score. Missing: per-row part counts / row relationship for multi-mechanism lock (Dimple+Magnet) |
 | `e7f6d089` | BASI T250 / Titan T250 / Picard VTX / UCEM T200 | UNSCORED | no | No published count or shape that the rules can score. Missing: per-row part counts / row relationship for multi-mechanism lock (Dimple+Slider) |
 | `8f004bf0` | Bricard Chifral / ABUS EP10 / CISA RS3 | UNSCORED | no | No published count or shape that the rules can score. Missing: n (LPU gives a range: all versions, <15 pins) |

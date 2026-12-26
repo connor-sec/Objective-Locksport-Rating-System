@@ -4,10 +4,10 @@ message: If you use this scoring system or these scores, please cite them as bel
 type: dataset
 authors:
   - name: connor-sec
-version: 3.3.6
-date-released: 2026-11-19
+version: 3.3.7
+date-released: 2026-12-26
 repository-code: https://github.com/connor-sec/Objective-Locksport-Rating-System
 abstract: >-
   Lock Difficulty Score (LDS), a 0–100 score computed from a lock's published
-  construction. Version 3.3.6 scores seven White Master locks at LDS 2.
+  construction. Version 3.3.7 enters the 8-slider BiLock as two rows of 4.
   The top 15 stays 903.

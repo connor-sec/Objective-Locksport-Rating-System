@@ -21,7 +21,7 @@ FOUND = {
     '8625f848': 'UNSCORED (decision 2026-11-19). Both counts recorded, neither picked: snapshot "7 lever"; Safe Ventures lists a pick for the "3007 8 & 11 Lever". No false-gate source.',
     'b9b7ba7c': 'UNSCORED (decision 2026-11-19). Both counts recorded: snapshot "7 lever"; Niche Locks lists the A71111 as "8 Lever". No false-gate source. The control lever is not an R17 blocker.',
     '58cbc037': 'UNSCORED (decision 2026-11-19). Kept as levers. The wafer recode of the 0- and 1-mastered rows is not copied. Mastered count is still a range.',
-    '0b1a28ce': 'No change. 24-31 provisional, lpu_only yes. 8 sliders are one row. Mastered 0-2 is the LPU version.',
+    '0b1a28ce': 'No change in this pass. 3.3.7 moved it from 24-31 to 35-45: two rows of 4, not one row of 8. Provisional, lpu_only yes. Mastered 0-2 is the LPU version.',
     '9ed006d4': 'No change. 32-37 provisional, lpu_only yes. 2 x 6 is Lockwiki. Mastered 5-6 is the LPU version.',
     '19fce24d': 'No change. 41, lpu_only yes. 18 dimple spools are the LPU version. No independent source found.',
     '93e4cf5f': 'No change. 26, lpu_only yes. 5 levers and false gates are LPU. No independent source found.',
@@ -89,7 +89,7 @@ def build_report():
     a('| Score that moved | — | none |')
     a('| Top 15 / threshold 760 | 903, reached | unchanged |')
     a('')
-    a('The top 15 is the Black and Red exact scores only. These Brown scores do not enter it. ASSA Desmo (`1459e2c6`) is 45. Gerda HSS (`594b1a1c`) is 38. No other belt\'s LDS moved.')
+    a('The top 15 is the Black and Red exact scores only. These Brown scores do not enter it. ASSA Desmo (`1459e2c6`) is 45. Gerda HSS (`594b1a1c`) is 38. No other belt\'s LDS moved in this pass.')
     a('')
     a('## Per lock')
     a('')

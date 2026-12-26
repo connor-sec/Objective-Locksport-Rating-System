@@ -8,7 +8,7 @@ OLRS gives a lock a **Lock Difficulty Score (LDS, 0–100)**. The score is compu
 > On the public LPU evidence that exists, the correlation between the fitted difficulty and the LDS is **0.16** over 36 locks, and the 95% interval **−0.03 to 0.37** crosses zero (`research/empirical/results.md`). That check does not support the score.
 > The bench study in `research/empirical/data_collection_design.md` is the main step from here to a credible number. Treat every score as a draft and challenge it.
 
-Current version: **3.3.6** (data). 3.3.0 ranks a mushroom pin with a spool, at rank 3. When a source states how many pins of each rank are in one row, R29 uses one s and f_eff = sum(n_i × f_i) / A, then the usual row formula with n = A − mastered. A one-type row is unchanged. 3.3.6 scores seven White Master locks at LDS 2. History is in `CHANGELOG.md`. Open decisions that remain are in `OPEN_QUESTIONS.md`. The rules are in `RULES.md`.
+Current version: **3.3.7** (data). 3.3.0 ranks a mushroom pin with a spool, at rank 3. When a source states how many pins of each rank are in one row, R29 uses one s and f_eff = sum(n_i × f_i) / A, then the usual row formula with n = A − mastered. A one-type row is unchanged. 3.3.6 scores seven White Master locks at LDS 2. 3.3.7 enters the 8-slider BiLock as two rows of 4. History is in `CHANGELOG.md`. Open decisions that remain are in `OPEN_QUESTIONS.md`. The rules are in `RULES.md`.
 
 ## Current numbers (v3)
 
@@ -37,7 +37,7 @@ The top 15 exact scores are NATO Mersey 14 (82), MIWA WR (78), Abloy Protec2 (68
 | `research/` | Lever research, sprung-slider sources, source index, empirical study (pre-registration, results, design). |
 | `user-files/` | The author's original OLRS framework documents and scripts. |
 | `docs/index.html` | Static searchable score table. Not published with GitHub Pages. |
-| `VERSION`, `CITATION.cff` | 3.3.6. Author connor-sec. |
+| `VERSION`, `CITATION.cff` | 3.3.7. Author connor-sec. |
 | `LICENSE`, `LICENSE-DATA` | MIT for `src/` and `tests/`. CC BY 4.0 for data and docs. |
 
 Run it:

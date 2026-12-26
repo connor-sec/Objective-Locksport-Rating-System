@@ -4,9 +4,18 @@ All score changes are listed as old → new. Summary lines use the same rules ea
 
 From 3.0.0 onward the version numbers are semantic versions. A rule change is a minor version. A data correction is a patch. The v1, v2, and v3 headings below are the pre-semver series.
 
-## Unreleased
+## 3.3.7: 2026-12-26, 8-slider BiLock rows
 
-No rule change. No score moved. Both score files are unchanged.
+Approved by Connor. No rule change. The patch version moves 3.3.6 → 3.3.7. Top 15 stays 903. Two LDS moved.
+
+| id | Lock | 3.3.6 | 3.3.7 |
+|---|---|---:|---:|
+| 0b1a28ce | BiLock 8, 0–2 mastered | 24–31 | 35–45 |
+| 1ca633a8 | BiLock 8, 3–4 mastered | 15–19 | 24–28 |
+
+Both were one row of 8. They are now 2 × 4. The Australian Lock Company brochure gives its 8 and 12 pin designs two sidebars, says each row of pins has its own sidebar, and says the pins have false holes. The 4 per row is derived, not quoted. Security Snobs says the short 8 pin key lacks 2 cuts on each side, and the 12 pin has 6 per side. Both rows stay provisional, and `lpu_only` stays yes because the mastered count is only from LPU. No archive copy of the two pages was made.
+
+The changes below moved no score.
 
 - The LPU reader no longer reads a negated shape as that shape: "no spools" and "no serrated pins" are not shapes, and "does not have false gates" is not a false gate.
 - `gin`, `barrel`, and the unranked shapes match from the start of a word. "Original" is not a gin driver, and "interactive element" is not an active element. `shark-fin` matches `shark fin`.

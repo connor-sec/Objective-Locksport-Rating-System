@@ -1,6 +1,6 @@
 # Auditing an OLRS score
 
-Version 3.3.6. The rules are `RULES.md`. The inputs are `data/inputs.csv`. The scores are `data/olrs_scores.csv` (Black and Red, 178 rows) and `data/olrs_scores_other_belts.csv` (other belts, 698 rows). A `SCORED_RANGE` row publishes `LDS_low` and `LDS_high`; `LDS` is the lower one. `lpu_only=yes` means the score uses an input that only an LPU page states. `provisional=yes` means the score uses the sprung-slider rule, which is waiting on a bench test.
+Version 3.3.7. The rules are `RULES.md`. The inputs are `data/inputs.csv`. The scores are `data/olrs_scores.csv` (Black and Red, 178 rows) and `data/olrs_scores_other_belts.csv` (other belts, 698 rows). A `SCORED_RANGE` row publishes `LDS_low` and `LDS_high`; `LDS` is the lower one. `lpu_only=yes` means the score uses an input that only an LPU page states. `provisional=yes` means the score uses the sprung-slider rule, which is waiting on a bench test.
 
 ## Check one row
 

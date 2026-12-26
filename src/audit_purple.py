@@ -25,7 +25,7 @@ FOUND = {
     '23919b4e': 'No change. 26, lpu_only yes. 5 levers and false gates are the LPU version.',
     'ef221c67': 'No change. 17, lpu_only yes. 5 pin gin and a matching sleeve are the LPU version.',
     'f70b9b33': 'No change. 24-28 provisional, lpu_only yes. 12 sliders, mastered 7-8, are the LPU version.',
-    '1ca633a8': 'No change. 15-19 provisional, lpu_only yes. 8 sliders, mastered 3-4, are the LPU version.',
+    '1ca633a8': 'No change in this pass. 3.3.7 moved it from 15-19 to 24-28: two rows of 4, not one row of 8. Provisional, lpu_only yes. 8 sliders, mastered 3-4, are the LPU version.',
     '1f3a8ff9': 'No change. 31, lpu_only yes. 6 levers and false gates are the LPU version.',
     'bb317675': 'No change. 26, lpu_only yes. 5 levers and false gates are the LPU version.',
     '37914cb6': 'No change. 37, lpu_only yes. 7 levers and false gates are the LPU version.',

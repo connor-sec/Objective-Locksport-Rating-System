@@ -1,6 +1,6 @@
 # OLRS rules (canonical spec)
 
-Version **3.3.6**. The last rule change was 3.3.0 (2026-11-19). 3.3.1 to 3.3.6 changed data only. The scorer is `src/olrs.py`. The numbers it publishes are `data/olrs_scores.csv` and `data/olrs_scores_other_belts.csv`. 3.0.0 was the audit package of the unmodified v3 scores. 3.1.0 changed four rules, 3.2.0 added R27, and 3.3.0 added R28 and R29. Those changes are marked below.
+Version **3.3.7**. The last rule change was 3.3.0 (2026-11-19). 3.3.1 to 3.3.7 did not change the rules. The scorer is `src/olrs.py`. The numbers it publishes are `data/olrs_scores.csv` and `data/olrs_scores_other_belts.csv`. 3.0.0 was the audit package of the unmodified v3 scores. 3.1.0 changed four rules, 3.2.0 added R27, and 3.3.0 added R28 and R29. Those changes are marked below.
 
 Each rule has a stable id. A dispute cites the id (`AUDIT.md`).
 

@@ -377,6 +377,9 @@ COLS=['lpu_id','belt','lock','rows','mastered','adjustments','blocker','bits','L
 def write(fn, rows):
     with open(fn,'w',newline='',encoding='utf-8') as f:
         w=csv.DictWriter(f,COLS,extrasaction='ignore'); w.writeheader(); w.writerows(rows)
+# 8-pin BiLock. The manufacturer states two rows and two sidebars. 4 per row is derived, not quoted: 6 per side less 2.
+BILOCK8_SRC='https://www.australianlock.com.au/ts1643001722/attachments/Page/39/BiLock%20Ultimate%20Master%20Keying%20Systems%20-%20BR7.pdf; https://securitysnobs.com/BiLock-Brand-Info.html'
+BILOCK8_NOTE='PROVISIONAL. Manufacturer: the 8 and 12 pin designs have two sidebars and false gates, and each row of pins has its own sidebar. 4 per row is derived: the dealer says the short key lacks 2 cuts on each side, and the 12 pin has 6 per side. Mastered count is the LPU version.'
 # ---------------- sourced overrides: v2 (inputs from the author's own OLRS files, 2026-11-10) ----------------
 WSF='user file mk_worksheets.py (OLRS worksheet pack rev 2)'
 CAT='user file lds_v22.py (LDS v2.2 reference CATALOGUE)'
@@ -451,6 +454,12 @@ V3 = {
  'ab1e901f': lambda L: S([(6,'slider',6),(6,'slider',6)],'6 slider false gate x 6 slider false gate','0','sprung slider ranked by gate shape (provisional)',False,
      L+'; '+LW2+'BiLock_NG; '+LW2+'BiLock_FG; https://www.lockpickingforensics.com/articles/bilock.pdf',
      'PROVISIONAL. Datagram & King, Beating the BiLock: 12 pins, two rows of 6, false gates, spring-biased.'),
+ '0b1a28ce': lambda L: from_bounds([apply_mastered([(4,'slider',6),(4,'slider',6)],0), apply_mastered([(4,'slider',6),(4,'slider',6)],2)],
+     '2 x 4 slider false gate, mastered 0 to 2','0-2','sprung slider ranked by gate shape (provisional)',False,
+     L+'; '+BILOCK8_SRC, BILOCK8_NOTE),
+ '1ca633a8': lambda L: from_bounds([apply_mastered([(4,'slider',6),(4,'slider',6)],3), apply_mastered([(4,'slider',6),(4,'slider',6)],4)],
+     '2 x 4 slider false gate, mastered 3 to 4','3-4','sprung slider ranked by gate shape (provisional)',False,
+     L+'; '+BILOCK8_SRC, BILOCK8_NOTE),
  'e3058619': lambda L: from_bounds([apply_mastered([(6,'slider',6),(6,'slider',6)],1), apply_mastered([(6,'slider',6),(6,'slider',6)],2)],
      '2 x 6 slider false gate, mastered 1 to 2','1-2','sprung slider ranked by gate shape (provisional)',False,
      L+'; '+LW2+'BiLock_NG; https://www.lockpickingforensics.com/articles/bilock.pdf', 'PROVISIONAL. Mastered count is the LPU version.'),
