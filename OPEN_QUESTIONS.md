@@ -38,3 +38,8 @@ These are decisions not yet made. Comment on the matching issue, or open one. Ea
    - IKON WSW: side-pin shape
    - EVVA ICS: slider count
 9. **Validation.** No public data on failed attempts exists, so the LDS has not been tested against outcomes. The proposed bench study is in `research/empirical/data_collection_design.md`.
+10. **Two rows: add, merge, or multiply?** Waiting for a bench test. Decision 2026-12-26, Connor: no change until the bench study.
+   - Today every row is multiplied (R9). The first README said rows that can be held independently are merged by adding n. If rows are fully independent, the formula's own logic is to add their effort instead.
+   - For BiLock 12 unmastered these give 62 (multiply), 47 (merge), and 29 (add effort).
+   - No source says whether one row stays set while the other is picked. The manufacturer's "independent" means each row has its own sidebar.
+   - The test is BT-3, in section 5 of `research/empirical/data_collection_design.md`. Its decision rule is already fixed.

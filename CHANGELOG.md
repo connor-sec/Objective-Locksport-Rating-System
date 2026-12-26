@@ -4,6 +4,12 @@ All score changes are listed as old → new. Summary lines use the same rules ea
 
 From 3.0.0 onward the version numbers are semantic versions. A rule change is a minor version. A data correction is a patch. The v1, v2, and v3 headings below are the pre-semver series.
 
+## Unreleased
+
+No rule change. No score moved.
+
+- Bench test BT-3 is designed and its decision rule is fixed: are two sidebar rows independent? See section 5 of `research/empirical/data_collection_design.md`. R9 keeps multiplying until it is run (`OPEN_QUESTIONS.md` question 10).
+
 ## 3.3.7: 2026-12-26, 8-slider BiLock rows
 
 Approved by Connor. No rule change. The patch version moves 3.3.6 → 3.3.7. Top 15 stays 903. Two LDS moved.

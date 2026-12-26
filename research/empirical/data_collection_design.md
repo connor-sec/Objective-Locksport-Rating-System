@@ -39,6 +39,68 @@ so the data can show where LDS is wrong.
 - Ranking all ~1,100 LPU entries this way is not realistic; use the bench data to calibrate the LDS, then use logs (section 1)
   to move individual locks.
 
+## 5. BT-3: are two sidebar rows independent?
+
+Added 2026-12-26, before any data. It follows BT-1 and BT-2 in `user-files/OLRS_bench_tests.md`. The decision rule below is fixed now and
+is not changed after a lock has been picked. The main bench study does not answer this question: its targets are lever locks and the
+Fichet 450, and its log does not record whether one row stays set.
+
+**Question.** When a lock has two rows, each with its own sidebar, can a picker finish one row and have it stay set while doing the other?
+"Each row has its own sidebar" does not answer this. Until it is answered, the scorer multiplies the rows (R9).
+
+**What the formula predicts.** R is the time for the full lock divided by the time for the two rows picked alone, added together.
+The R column assumes time is proportional to P, which is itself untested.
+
+| How rows combine | Two rows of 4: LDS (R) | Two rows of 6: LDS (R) |
+|---|---|---|
+| Effort adds, P = P_row1 + P_row2 (fully independent) | 20 (1) | 29 (1) |
+| One merged row, n added (the first README) | 31 (4.8) | 47 (13) |
+| Effort multiplies (today) | 45 (33) | 62 (104) |
+
+**Locks.** At least one from each maker, no mastered parts, false gates confirmed by gutting. Only locks the tester owns or has permission to use.
+
+- ASSA Desmo, 8 sliders. Two rows of 4, no springs.
+- BiLock, 8 or 12 pins. Two rows of 4 or 6, sprung. Use the FG. If only an NG is available, take its moving element out of play in every
+  configuration. An 8 pin lock also confirms the 4 per row that 3.3.7 derives. Photograph the plug and key.
+
+**Configurations.** Each picker does all three on each lock, in random order.
+
+- **A.** Row 1 only. Row 2 is emptied and its sidebar stays in.
+- **B.** Row 2 only. Row 1 is emptied and its sidebar stays in.
+- **C.** The full lock.
+
+Before any timing, empty both rows and confirm the plug turns freely. If an empty row's sidebar still blocks the plug, take that sidebar out
+for A and B. Re-pin to a new code between configurations, so an earlier open does not give away the next one. Same tools throughout.
+
+**Record.** The section 1 attempt row, plus: configuration; time to open; and in C, the number of times a finished row lost at least one
+part while the other row was being picked. The picker calls out "row set" and "row lost" on video. Cap each attempt at 45 active minutes.
+
+**Result.** R = T_C / (T_A + T_B) for each picker and lock. Average log R over pickers, with a 95% interval. If C is not opened by the
+cap, R is a lower limit and is treated as right-censored. If A or B is not opened by the cap, there is no R for that picker. Report how often.
+
+**Decision rule, fixed in advance.** The cutoff is R = 2: the full lock takes twice as long as its two rows picked separately.
+
+| Result | Reading | Model |
+|---|---|---|
+| Both locks: the whole interval is below 2 | The rows are independent | Propose P = P_row1 + P_row2 for these locks. This is a rule change and a minor version. |
+| Both locks: the whole interval is above 2 | The rows interfere with each other | R9 stands. Multiplying stays. |
+| The locks disagree | It belongs to the product, not to two-sidebar locks in general | Decide per lock, with the result cited. |
+| Either interval includes 2 | Not settled | R9 stands. Add pickers. Do not report a verdict. |
+
+An interval above 2 does not say whether multiplying or one merged row is the better model. Telling those apart needs time to be
+proportional to P. That is left to the fit in section 3. The count of lost rows helps explain a result. It does not decide one.
+
+**Sample size (estimate).** With the section 4 residual sd of 0.7, the sd of log R is about 0.86. Telling R = 1 from R = 2 at 80% power
+takes about 13 pickers who finish all three configurations on a lock. The pilot should check that sd.
+
+**Cost of each outcome, stated in advance.** If the rows are independent, BiLock 12 unmastered goes 62 → 29 and leaves the top 15, and its
+reference check has to be re-based. BiLock 8 with none mastered goes 45 → 20, and ASSA Desmo 8 goes 45 → 20. If they interfere, nothing moves.
+
+**Scope.** The answer covers BiLock and ASSA Desmo. It is not copied to EVVA 3KS, EVVA Dual, MIWA WR, Fichet 450, or locks that pair a pin row
+with a sidebar row, such as ASSA Twin v10. Each of those needs its own test or a source.
+
+Publish the result either way.
+
 ## TOOOL collection note
 
 TOOOL is the natural host for the log and the bench, and nothing here has been started with them.
