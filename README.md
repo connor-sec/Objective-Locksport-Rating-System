@@ -26,7 +26,7 @@ The top 15 exact scores are NATO Mersey 14 (82), MIWA WR (78), Abloy Protec2 (68
 
 | Path | What |
 |---|---|
-| `RULES.md` | Canonical spec. Numbered rules (R1, R2, …). This README does not restate them. |
+| `RULES.md` | Canonical spec. Numbered rules (R1, R2, …). This README gives only the short version. |
 | `AUDIT.md` | How to check a row, what counts as a source, how to file a dispute, how versions work. |
 | `src/olrs.py` | The scorer: formula, reference checks, LPU-tag reader, sourced overrides, CSV writer, `--verify`. Standard library only. |
 | `data/olrs_scores.csv`, `data/olrs_scores_other_belts.csv` | Current scores (v3). One row per LPU entry, with sources. |
@@ -48,9 +48,39 @@ python3 src/olrs.py --verify   # rebuild scores from data/inputs.csv and diff
 python3 src/olrs.py            # rescore and rewrite data/olrs_scores*.csv
 ```
 
-## The rules
+## How a score is calculated
 
-Everything that determines a score is in [`RULES.md`](RULES.md): the formula, the s table, the f/rank table, how rows and blockers combine, the v3 adjustments, and the UNSCORED conditions. Open decisions are marked OPEN there. How to audit a row is in [`AUDIT.md`](AUDIT.md).
+For each row of parts:
+
+- **n** is the active parts, minus mastered parts.
+- **s** is the positions per part, for example 6 for a pin or a disc, 5 for a lever, and 4 for a slider.
+- **f** is how much feedback the part's shape gives. 1 is full feedback and 0 is none.
+
+```
+q = (1 + f) / 2
+c = s^(1 − f) × (log2 s)^f
+P = c × (1 − q^n) / (q^n × (1 − q))
+P = c × n    (used instead when f = 1)
+
+P_total = every row's P multiplied together, then × 4 if there is a blocker
+LDS = round(100 × (log2(P_total) − 3) / 20), kept within 0 to 100
+```
+
+| Rank | Shape | f |
+|---|---|---|
+| 1 | Standard | 1.000 |
+| 2 | Serrated | 0.833 |
+| 3 | Spool, mushroom | 0.667 |
+| 4 | T-pin, T-spool | 0.500 |
+| 5 | Barrel or gin with matched countermilling | 0.333 |
+| 6 | False gate | 0.167 |
+| 7 | Magnetic, or reached by an adjustment | 0 |
+
+**Example, Abloy Protec2:** 11 discs, s = 6, rank 7 so f = 0, with a blocker. P_total = 6 × 4,094 × 4 = 98,256, so the LDS is 68.
+
+**What is assumed, not measured:** the f values, the × 4 for a blocker, and multiplying rows together. The bench study is meant to test them.
+
+[`RULES.md`](RULES.md) is the full spec: the whole s table, the adjustments, mixed pin rows, and when a lock stays UNSCORED. If this section and `RULES.md` differ, `RULES.md` is correct. Open decisions are marked OPEN there. How to audit a row is in [`AUDIT.md`](AUDIT.md).
 
 Sprung sliders are ranked by gate shape, and that rule is **provisional**. See below.
 

@@ -24,7 +24,7 @@ def test_q_and_c_and_p_when_f_is_below_one():
     assert olrs.prow(n, 'disc', 6) == pytest.approx(p)
 
 def test_merge_is_one_row_whose_n_is_the_sum():
-    # f = 1, so P is linear in n. README merge (add n) equals one row of the sum.
+    # f = 1, so P is linear in n. The first README's merge (add n) equals one row of the sum.
     # The scorer has no separate merge operation; a merged lock is entered as that one row.
     assert olrs.prow(10, 'pin', 1) == pytest.approx(olrs.prow(4, 'pin', 1) + olrs.prow(6, 'pin', 1))
 

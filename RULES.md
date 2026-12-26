@@ -26,7 +26,7 @@ Sidepins use the slider row (s = 4). `src/olrs.py` maps LPU "Sidepins" to slider
 
 **R5. Manufacturer override of s.** A table value is replaced only by a cited manufacturer figure for that lock. A teardown depth count is not a manufacturer figure. The Western Electric 30C keeps table s = 5; Matt Blaze's 6 depths are not used.
 
-**R6. Shape rank and feedback f.** The worst sourced shape in the row sets the rank. f is the decimal literal in `src/olrs.py` and in the README table (not a repeating fraction):
+**R6. Shape rank and feedback f.** The worst sourced shape in the row sets the rank. f is the decimal literal in `src/olrs.py` (not a repeating fraction). The README repeats this table:
 
 | rank | shape | f |
 |---|---|---|
@@ -51,7 +51,7 @@ Sidepins use the slider row (s = 4). `src/olrs.py` maps LPU "Sidepins" to slider
 
 **R9. More than one row.** The scorer multiplies. P = P_row1 · P_row2 · … . Separate sidebars and rows that are released together are entered as separate rows and multiplied.
 
-**DISAGREEMENT (merge).** The README also says rows that can be held set independently are merged by adding their n and treating them as one row. `src/olrs.py` has no merge operation. It always multiplies the rows it is given. Where a published score is a single row (both NATO Mersey entries are one lever row, not two), that is how the input was entered. This spec does not pick a side. `--verify` multiplies the rows in `data/inputs.csv`, which are the rows the scorer used.
+**Merge, undecided.** The first README said rows that can be held set independently are merged by adding their n and treating them as one row. The current README does not say that. `src/olrs.py` has no merge operation. It always multiplies the rows it is given. Where a published score is a single row (both NATO Mersey entries are one lever row, not two), that is how the input was entered. Whether such rows should be added instead of multiplied has not been decided. `--verify` multiplies the rows in `data/inputs.csv`, which are the rows the scorer used.
 
 **R10. Blocker.** A blocker is a part that gives no feedback until everything else is set. It multiplies P by 4. On an LPU page, the tags "Disc controller" and "Interactive element" count as a blocker. No such tag means no blocker, unless R17 applies to that lock. The tag is not inferred from the brand.
 
@@ -99,15 +99,15 @@ Then q = (1 + f_eff) / 2, c = s^(1 − f_eff) × (log2 s)^f_eff, and P = c × n 
 
 A shape with no rank (torpedo, shark fin, anti-picking pins, tapered, tree, counter milling alone, overmilling, and the other R19 shapes) makes the row UNSCORED if it is one of the stated pins. Serrated pins keep rank 2. Serrated sliders and levers stay outside the rank table. Barrel or gin pins use the rank-table entry: rank 5 only with matched countermilling. Spool and mushroom together are rank 3, not a mix. `lpu_only` is yes when any of the pin counts or shapes comes only from LPU.
 
-**DISAGREEMENT (which strings count).** The README list was: torpedo, shark-fin, Magic DOM, interlocking, tree and tapered drivers, trampoline, mushroom, bottlenose, forked, graduated spools, rotating gated or finger pins, sprung sliders, opposing overset, pyramid, trap elements, butterfly and profile discs, active elements. R28 took mushroom out of that list.
+**DISAGREEMENT (which strings count).** The list in the first README was: torpedo, shark-fin, Magic DOM, interlocking, tree and tapered drivers, trampoline, mushroom, bottlenose, forked, graduated spools, rotating gated or finger pins, sprung sliders, opposing overset, pyramid, trap elements, butterfly and profile discs, active elements. R28 took mushroom out of that list.
 
-The scorer's `UNRANKED` list also matches these strings, which the README does not name: recessed, anti-bump pin, as pins, pfaffenhain, dom torpedos, trap pin. It matches each string from the start of a word, with a space or a hyphen, so `shark-fin` matches and "interactive element" does not match `active element`. It matches `finger pin` and `fingerpin` even when the word "rotating" is absent. R27 overrides that token: those pins are sliders, not an unranked shape.
+The scorer's `UNRANKED` list also matches these strings, which that list does not name: recessed, anti-bump pin, as pins, pfaffenhain, dom torpedos, trap pin. It matches each string from the start of a word, with a space or a hyphen, so `shark-fin` matches and "interactive element" does not match `active element`. It matches `finger pin` and `fingerpin` even when the word "rotating" is absent. R27 overrides that token: those pins are sliders, not an unranked shape.
 
 **R27. Rotating finger pins. Resolved 2026-11-19, approved by Connor.** A rotating finger pin is a slider, the same treatment already used for ASSA Twin v10's non-rotating finger pins. The rank is the slider gate rank: a stated false gate is rank 6. A score that uses this rule is `provisional=yes`. If the gate shape is not stated, or any other input is not sourced, the lock stays UNSCORED and the missing input is named. Rotating gated pins (Medeco) are not this rule. Anti-picking pins stay outside the rank table.
 
 On 2026-11-19 the Black rows that name rotating finger pins (ASSA Twin Combi, Ruko Combi, IKON SK6) did not have every other input. Twin Combi's finger pins are serrated, which is not a slider rank. The gin-driver Twin Combi row has no pin count. IKON SK6's drivers are tapered, which stays unranked, and the published counts conflict. None of them received a score. Twin v10 stays 55 and is not marked provisional. That score predates R27.
 
-**Finger pins, resolved.** The README list put finger pins with the unranked shapes. R27 picks the slider side. The other strings in that disagreement are unchanged.
+**Finger pins, resolved.** The list in the first README put finger pins with the unranked shapes. R27 picks the slider side. The other strings in that disagreement are unchanged.
 
 **R20. Other reasons a row is UNSCORED.** Any one of these is enough. The score file names one missing input.
 

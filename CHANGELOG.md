@@ -13,6 +13,7 @@ No rule change. No score moved. Both score files are unchanged.
 - R29 is enforced for every pin rank, not only mushroom. A row that states more than one rank is UNSCORED unless a sourced override gives the count of each type.
 - R20 is enforced when an open-ended count also contains a range. "Up to 6-7 pins" is UNSCORED.
 - The checks also run on every push to `main`.
+- Docs: the README shows the formula, the f table, and a worked example. `RULES.md` no longer says the current README has a merge rule or a list of unranked shapes. Both were in the first README only. Whether rows held independently should be merged is still undecided.
 
 ## 3.3.6: 2026-11-19, White Master locks scored
 
